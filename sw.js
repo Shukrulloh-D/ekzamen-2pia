@@ -3,7 +3,7 @@ const VERSION = "v5";
 const CACHE = "ekz2pia-" + VERSION;
 const FILES = [
   "./", "index.html", "styles.css", "app.js", "manifest.json",
-  "data/exams.js", "data/philosophy.js", "data/programming.js", "data/web.js", "data/databases.js",
+  "data/exams.js", "data/philosophy.js", "data/diagrams.js", "data/programming.js", "data/programming-cpp.js", "data/web.js", "data/databases.js",
   "icons/icon-192.png", "icons/icon-512.png",
 ];
 
