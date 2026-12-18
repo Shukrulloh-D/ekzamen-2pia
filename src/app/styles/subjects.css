@@ -1,0 +1,20 @@
+/* Свой цвет у каждого предмета. Любой блок с data-subject="…" перекрашивает всё внутри. */
+[data-subject='philosophy'] {
+  --subject: #7c5cff; --subject-soft: #ebe5ff; --subject-ink: #4b2fd1; --on-accent: #ffffff;
+}
+[data-subject='programming'] {
+  --subject: #22c27a; --subject-soft: #d6f7e6; --subject-ink: #0b7a47; --on-accent: #0f1f17;
+}
+[data-subject='web'] {
+  --subject: #3d8bff; --subject-soft: #dde9ff; --subject-ink: #1b5fd0; --on-accent: #ffffff;
+}
+[data-subject='databases'] {
+  --subject: #ffb020; --subject-soft: #fff0cc; --subject-ink: #8a5a00; --on-accent: #241800;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-subject='philosophy'] { --subject-soft: #2c2452; --subject-ink: #b9a8ff; }
+  [data-subject='programming'] { --subject-soft: #163a2a; --subject-ink: #7fe3b2; }
+  [data-subject='web'] { --subject-soft: #1a2c4d; --subject-ink: #9cc2ff; }
+  [data-subject='databases'] { --subject-soft: #3d2f10; --subject-ink: #ffd27a; }
+}

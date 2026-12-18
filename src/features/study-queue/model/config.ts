@@ -1,0 +1,64 @@
+import type { StudyMode } from '@/shared/config/routes';
+
+/** Какие вопросы брать в тест. */
+export type QuestionPool = 'all' | 'new' | 'unlearned' | 'mistakes';
+export type QuestionOrder = 'random' | 'sequential';
+/** learn — ответ сразу с пояснением; exam — как на экзамене, итог в конце. */
+export type CheckMode = 'learn' | 'exam';
+
+export interface StudyConfig {
+  mode: StudyMode;
+  /** Сколько вопросов (0 — все подходящие). */
+  count: number;
+  /** Диапазон номеров вопросов, включительно. */
+  from: number;
+  to: number;
+  pool: QuestionPool;
+  order: QuestionOrder;
+  check: CheckMode;
+}
+
+/** Обычная «умная» сессия: не больше стольких вопросов за раз. */
+export const SMART_SESSION_SIZE = 20;
+
+export const defaultCustomConfig = (maxNumber: number): StudyConfig => ({
+  mode: 'custom',
+  count: 20,
+  from: 1,
+  to: maxNumber,
+  pool: 'all',
+  order: 'random',
+  check: 'learn',
+});
+
+const pick = <T extends string>(value: string | null, allowed: readonly T[], fallback: T): T =>
+  allowed.includes(value as T) ? (value as T) : fallback;
+
+const int = (value: string | null, fallback: number) => {
+  const n = Number.parseInt(value ?? '', 10);
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
+};
+
+export function configFromSearch(mode: StudyMode, params: URLSearchParams): StudyConfig {
+  return {
+    mode,
+    count: int(params.get('count'), mode === 'custom' ? 20 : 0),
+    from: int(params.get('from'), 1),
+    to: int(params.get('to'), Number.MAX_SAFE_INTEGER),
+    pool: pick(params.get('pool'), ['all', 'new', 'unlearned', 'mistakes'] as const, 'all'),
+    order: pick(params.get('order'), ['random', 'sequential'] as const, 'random'),
+    check: pick(params.get('check'), ['learn', 'exam'] as const, 'learn'),
+  };
+}
+
+export function configToSearch(config: StudyConfig): string {
+  const params = new URLSearchParams({
+    count: String(config.count),
+    from: String(config.from),
+    to: String(config.to),
+    pool: config.pool,
+    order: config.order,
+    check: config.check,
+  });
+  return params.toString();
+}

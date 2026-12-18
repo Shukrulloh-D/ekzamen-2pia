@@ -1,0 +1,7 @@
+.group { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 14px; border-radius: 99px; border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+  font: 700 14px var(--font-body); cursor: pointer;
+}
+.active { background: var(--ink); color: var(--bg); }

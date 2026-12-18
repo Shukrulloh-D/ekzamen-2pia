@@ -1,0 +1,13 @@
+.header { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; }
+.back {
+  flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px;
+  border: 2px solid var(--ink); background: var(--card); box-shadow: 2px 2px 0 var(--ink);
+}
+.back:active { transform: translate(2px, 2px); box-shadow: none; }
+.icon {
+  flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px;
+  background: var(--subject, var(--accent)); color: var(--on-accent); border: 2px solid var(--ink); transform: rotate(-4deg);
+}
+.text { min-width: 0; }
+.title { margin: 0; font: 800 clamp(20px, 5vw, 26px)/1.15 var(--font-display); letter-spacing: -.01em; }
+.subtitle { color: var(--muted); font-size: 14px; margin-top: 2px; }

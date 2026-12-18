@@ -1,0 +1,6 @@
+.main {
+  max-width: var(--page-w); margin: 0 auto;
+  padding: 18px 16px max(32px, env(safe-area-inset-bottom));
+  animation: enter .25s ease;
+}
+@keyframes enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
