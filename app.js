@@ -184,7 +184,7 @@ function startSession(id, mode) {
       if (!ok) b.classList.add("wrong");
       document.getElementById("after").innerHTML = `
         <div class="explain ${ok ? "ok" : "no"}"><b>${ok ? "Верно!" : "Неверно."}</b> ${esc(q.explain || "")}</div>
-        ${q.note ? `<div class="note">⚠ ${esc(q.note)}</div>` : ""}
+        ${q.note ? `<div class="note">💡 ${esc(q.note)}</div>` : ""}
         <button class="btn wide" id="nextBtn">Дальше →</button>`;
       const nb = document.getElementById("nextBtn");
       nb.onclick = () => done(q, ok ? "good" : "bad");
