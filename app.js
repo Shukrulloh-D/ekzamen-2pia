@@ -160,7 +160,7 @@ function startSession(id, mode) {
     if (i >= queue.length) return finish();
     const q = queue[i];
     const ex = examById(q.exam);
-    const head = `<div class="progress-line"><span>${i + 1} / ${queue.length}</span>${id === "all" ? `<span class="muted">${esc(ex.name)}</span>` : ""}</div>`;
+    const head = `<div class="progress-line"><span>${i + 1} / ${queue.length}${q.n ? ` · № ${q.n}` : ""}</span>${id === "all" ? `<span class="muted">${esc(ex.name)}</span>` : ""}</div>`;
     if (q.options) showTest(q, head); else showCard(q, head);
   }
   function done(q, res) {
@@ -184,6 +184,7 @@ function startSession(id, mode) {
       if (!ok) b.classList.add("wrong");
       document.getElementById("after").innerHTML = `
         <div class="explain ${ok ? "ok" : "no"}"><b>${ok ? "Верно!" : "Неверно."}</b> ${esc(q.explain || "")}</div>
+        ${q.note ? `<div class="note">⚠ ${esc(q.note)}</div>` : ""}
         <button class="btn wide" id="nextBtn">Дальше →</button>`;
       const nb = document.getElementById("nextBtn");
       nb.onclick = () => done(q, ok ? "good" : "bad");
