@@ -1,5 +1,5 @@
 // Офлайн-кэш. При изменении файлов увеличьте VERSION, чтобы телефоны получили обновление.
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = "ekz2pia-" + VERSION;
 const FILES = [
   "./", "index.html", "styles.css", "app.js", "manifest.json",
