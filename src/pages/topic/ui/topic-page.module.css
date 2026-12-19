@@ -26,3 +26,7 @@
 }
 .navLink { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-weight: 600; }
 .position { font-size: 13px; color: var(--muted); }
+
+/* Мягкий ховер: видно, что сюда можно нажать. */
+.mode, .navLink { transition: border-color .15s ease, background .15s ease; }
+@media (hover: hover) { .mode:hover, .navLink:hover { border-color: var(--accent); background: var(--accent-soft); } }

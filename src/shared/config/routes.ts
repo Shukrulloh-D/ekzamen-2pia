@@ -1,6 +1,6 @@
 /** Все адреса приложения в одном месте. Используется hash-роутинг (#/…), чтобы работать офлайн и на любом хостинге. */
 /** cram — «последний день»: самые сложные и давно не повторённые вопросы. */
-export type StudyMode = 'smart' | 'mistakes' | 'all' | 'mixed' | 'custom' | 'cram';
+export type StudyMode = 'smart' | 'mistakes' | 'all' | 'custom' | 'cram';
 
 export const routes = {
   home: () => '/',

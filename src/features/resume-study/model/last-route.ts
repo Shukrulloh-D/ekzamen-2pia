@@ -2,19 +2,23 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { readJson, writeJson } from '@/shared/lib';
 
-const KEY = 'ekz2pia-last-route-v1';
-/** Какие страницы считаются «местом обучения», куда можно вернуться. */
-const STUDY_PAGES = /^\/(study|notes|ticket|answers|test|topic)\//;
+const KEY = 'ekz2pia-last-routes-v1';
+/** Учебные страницы предмета: /study/:examId/…, /notes/:examId, /topic/:examId/… и т. д. */
+const STUDY_PAGE = /^\/(study|notes|ticket|answers|test|topic)\/([^/]+)/;
 
-/** Запоминает последнюю учебную страницу (вызывается один раз в layout). */
+type LastRoutes = Record<string, string>;
+
+/** Запоминает последнюю учебную страницу каждого предмета (вызывается один раз в layout). */
 export function useRememberStudyRoute() {
   const { pathname, search } = useLocation();
   useEffect(() => {
-    if (STUDY_PAGES.test(pathname)) writeJson(KEY, pathname + search);
+    const match = STUDY_PAGE.exec(pathname);
+    if (!match) return;
+    writeJson(KEY, { ...readJson<LastRoutes>(KEY, {}), [match[2]]: pathname + search });
   }, [pathname, search]);
 }
 
-/** Последняя учебная страница или undefined, если человек ещё не занимался. */
-export function lastStudyRoute(): string | undefined {
-  return readJson<string | undefined>(KEY, undefined);
+/** Где человек остановился в этом предмете, или undefined, если ещё не занимался. */
+export function lastStudyRoute(examId: string): string | undefined {
+  return readJson<LastRoutes>(KEY, {})[examId];
 }

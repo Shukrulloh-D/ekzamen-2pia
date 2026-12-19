@@ -77,11 +77,6 @@ export function resetProgress(ids: string[]) {
   commit({ records });
 }
 
-/** Заменить весь прогресс (импорт из файла). */
-export function replaceProgress(records: Record<string, ProgressRecord>) {
-  commit({ records });
-}
-
 export function getProgress(): ProgressState {
   return state;
 }

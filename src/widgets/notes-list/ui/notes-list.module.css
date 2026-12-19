@@ -17,3 +17,7 @@ details[open] > summary .chevron { }
 }
 .q { line-height: 1.35; }
 .open { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; color: var(--accent); font-weight: 600; }
+
+/* Мягкий ховер: видно, что сюда можно нажать. */
+.item, .guide { transition: border-color .2s ease; }
+@media (hover: hover) { .item:hover, .guide:hover { border-color: var(--subject, var(--accent)); } .open:hover { text-decoration: underline; } }

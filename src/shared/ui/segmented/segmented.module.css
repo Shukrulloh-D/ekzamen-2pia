@@ -5,3 +5,7 @@
   font: 500 15px var(--font-body); cursor: pointer;
 }
 .active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* Мягкий ховер: видно, что сюда можно нажать. */
+.pill { transition: border-color .15s ease, background .15s ease; }
+@media (hover: hover) { .pill:not(.active):hover { border-color: var(--accent); background: var(--accent-soft); } }

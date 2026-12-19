@@ -5,7 +5,7 @@
   background: var(--accent-soft); color: var(--accent);
 }
 .name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.when { font-weight: 700; }
+.when { font-weight: 700; font-variant-numeric: tabular-nums; }
 .calm { background: var(--accent-soft); color: var(--accent); }
 .soon { background: #f2c14e; color: #2a1d00; }
 .close { background: #f08a4b; color: #2a1200; }
@@ -15,4 +15,7 @@
   50% { box-shadow: 0 0 0 6px rgb(229 72 77 / 0); }
 }
 @media (max-width: 400px) { .chip { font-size: 12px; padding: 5px 8px; } }
-@media (max-width: 340px) { .name { display: none; } }
+
+
+.chip { transition: transform .15s ease, filter .15s ease; }
+@media (hover: hover) { a.chip:hover { transform: translateY(-1px); filter: brightness(1.12); } }

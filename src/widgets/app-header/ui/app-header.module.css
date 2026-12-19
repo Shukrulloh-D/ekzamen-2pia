@@ -1,10 +1,21 @@
 .header { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top); background: rgb(14 19 27 / .85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); color: var(--ink); }
 .inner {
-  max-width: var(--page-w); margin: 0 auto; height: var(--header-h);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px;
+  max-width: var(--page-w); margin: 0 auto; min-height: var(--header-h);
+  display: flex; align-items: center; gap: 8px 12px; padding: 0 16px;
 }
 .logo { font: 700 17px var(--font-body); white-space: nowrap; }
 @media (max-width: 400px) { .logo { font-size: 15px; } }
 .right { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .stats { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--muted); }
+.stats { transition: background .15s ease, color .15s ease; }
 .stats:hover { color: var(--ink); background: var(--card); }
+.clock { margin-left: auto; min-width: 0; }
+.right { flex: none; gap: 2px; }
+/* На узком экране часы уходят на вторую строку шапки, во всю ширину. */
+@media (max-width: 520px) {
+  .inner { flex-wrap: wrap; padding-bottom: 10px; }
+  .logo { line-height: var(--header-h); }
+  .right { margin-left: auto; }
+  .clock { order: 3; flex: 1 0 100%; margin: 0; }
+  .clock > * { width: 100%; justify-content: center; padding: 7px 12px; font-size: 14px; }
+}
