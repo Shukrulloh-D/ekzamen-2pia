@@ -1,8 +1,10 @@
 import { CircleCheck, CircleX, Home, Repeat, RotateCcw } from 'lucide-react';
+import { useState } from 'react';
 import type { TestItem } from '@/entities/question';
 import { questionLabel } from '@/entities/question';
 import { plural } from '@/shared/lib';
 import { Button, Card, LinkButton } from '@/shared/ui';
+import { pickMood } from '../model/mood';
 import type { SessionAnswer } from '../model/types';
 import styles from './session-result.module.css';
 
@@ -21,7 +23,7 @@ export function SessionResult({ answers, backTo, mistakesTo, onRestart }: Sessio
   const partial = firstTry.filter((a) => a.grade === 'partial').length;
   const bad = firstTry.length - good - partial;
   const percent = firstTry.length ? Math.round((good / firstTry.length) * 100) : 0;
-  const mood = moodOf(percent);
+  const [mood] = useState(() => pickMood(percent)); // фраза не меняется при перерисовке
   const wrongTests = firstTry.filter((a): a is SessionAnswer & { question: TestItem } => a.grade === 'bad' && a.question.kind === 'test');
 
   return (
@@ -68,12 +70,4 @@ export function SessionResult({ answers, backTo, mistakesTo, onRestart }: Sessio
 function dedupe(answers: SessionAnswer[]): SessionAnswer[] {
   const seen = new Set<string>();
   return answers.filter((a) => (seen.has(a.question.id) ? false : (seen.add(a.question.id), true)));
-}
-
-function moodOf(percent: number) {
-  if (percent >= 90) return { emoji: '🏆', text: 'Легенда. Преподу будет нечего спросить.' };
-  if (percent >= 75) return { emoji: '🔥', text: 'Отлично! Ещё пара кругов — и это твоё.' };
-  if (percent >= 50) return { emoji: '💪', text: 'Половина есть. Ошибки — самое ценное, разбери их.' };
-  if (percent >= 25) return { emoji: '🌱', text: 'Начало положено. Каждый круг даётся легче.' };
-  return { emoji: '🫠', text: 'Бывает. Зато теперь видно, что учить.' };
 }

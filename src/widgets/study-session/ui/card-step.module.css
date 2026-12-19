@@ -1,6 +1,10 @@
 .step { display: grid; gap: 16px; }
-.question { margin: 0; font: 700 clamp(18px, 4.6vw, 21px)/1.35 var(--font-body); }
-.hint { margin: 0; display: flex; gap: 8px; align-items: flex-start; color: var(--muted); }
+.question {
+  margin: 0; padding: 18px 16px; border-radius: var(--radius); text-align: center;
+  background: var(--subject-soft, var(--accent-soft)); color: var(--ink);
+  font: 700 19px/1.4 var(--font-body); white-space: pre-wrap;
+}
+.hint { margin: 0; display: flex; gap: 8px; align-items: flex-start; justify-content: center; text-align: center; color: var(--muted); }
 .hint svg { flex: none; margin-top: 2px; }
 .grade {
   position: sticky; bottom: 0; display: grid; gap: 8px; padding: 12px 0 max(8px, env(safe-area-inset-bottom));

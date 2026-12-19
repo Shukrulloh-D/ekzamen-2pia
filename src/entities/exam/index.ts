@@ -5,3 +5,4 @@ export { daysUntil, daysLabel, formatExamDate, urgencyOf, type Urgency } from '.
 export { ExamIcon } from './ui/exam-icon';
 export { CountdownChip } from './ui/countdown-chip';
 export { useExamParam } from './lib/use-exam-param';
+export { ExamTimer } from './ui/exam-timer';
