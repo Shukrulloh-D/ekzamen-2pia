@@ -16,17 +16,3 @@ export function computeStats(ids: string[], progress: ProgressState, now = Date.
   const total = ids.length;
   return { total, learned, due, fresh, mistakes, percent: total ? Math.round((learned / total) * 100) : 0 };
 }
-
-/** Сколько дней подряд (до сегодня или вчера включительно) человек занимался. */
-export function computeStreak(activeDays: string[], now = new Date()): number {
-  const days = new Set(activeDays);
-  const cursor = new Date(now);
-  const key = () => cursor.toLocaleDateString('sv-SE');
-  if (!days.has(key())) cursor.setDate(cursor.getDate() - 1); // сегодня ещё не занимался — серия жива до вечера
-  let streak = 0;
-  while (days.has(key())) {
-    streak++;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-  return streak;
-}

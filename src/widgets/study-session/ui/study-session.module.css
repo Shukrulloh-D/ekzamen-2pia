@@ -2,10 +2,10 @@
 .top { display: flex; align-items: center; gap: 12px; }
 .close {
   flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
-  border: 2px solid var(--ink); background: var(--card);
+  border: 1px solid var(--line); background: var(--card);
 }
 .bar { flex: 1; }
-.counter { font: 800 14px var(--font-display); min-width: 52px; text-align: right; }
+.counter { font: 700 14px var(--font-display); min-width: 52px; text-align: right; }
 .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-weight: 700; min-height: 18px; }
-.subject { color: var(--subject-ink, var(--ink)); background: var(--subject-soft, var(--accent-soft)); padding: 1px 8px; border-radius: 99px; }
+.subject { color: var(--subject-ink, var(--ink)); background: var(--accent-soft); padding: 1px 8px; border-radius: 99px; }
 .again { color: var(--bad); }

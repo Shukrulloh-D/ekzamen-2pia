@@ -7,18 +7,18 @@
 }
 .heading::before {
   content: ''; width: 10px; height: 10px; border-radius: 3px;
-  background: var(--subject, var(--accent)); transform: rotate(45deg); flex: none;
+  background: var(--accent); flex: none;
 }
 .list, .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .list li { position: relative; padding-left: 20px; }
 .list li::before {
   content: ''; position: absolute; left: 4px; top: .6em; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--subject, var(--accent));
+  background: var(--accent);
 }
 .steps li { display: flex; gap: 10px; align-items: flex-start; }
 .stepNum {
   flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
-  font: 700 12px var(--font-display); background: var(--subject-soft, var(--accent-soft)); color: var(--subject-ink, var(--ink));
+  font: 700 12px var(--font-display); background: var(--accent-soft); color: var(--subject-ink, var(--ink));
 }
 .mark {
   background: linear-gradient(transparent 55%, var(--marker) 55%);

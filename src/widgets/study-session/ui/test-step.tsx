@@ -59,7 +59,7 @@ export function TestStep({ question, check, onDone }: TestStepProps) {
       {answered && (
         <div className={styles.after}>
           <div className={cn(styles.verdict, isRight ? styles.verdictOk : styles.verdictNo)}>
-            <b>{isRight ? pickPraise(question.id) : 'Мимо.'}</b> {question.explain}
+            <b>{isRight ? 'Верно!' : 'Неверно.'}</b> {question.explain}
           </div>
           {question.note && (
             <div className={styles.note}>
@@ -73,12 +73,4 @@ export function TestStep({ question, check, onDone }: TestStepProps) {
       )}
     </div>
   );
-}
-
-const PRAISE = ['Верно!', 'Точно!', 'Есть!', 'В яблочко!', 'Красиво!', 'Так держать!'];
-/** Похвала меняется от вопроса к вопросу, но для одного вопроса всегда одна и та же. */
-function pickPraise(id: string): string {
-  let hash = 0;
-  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) | 0;
-  return PRAISE[Math.abs(hash) % PRAISE.length];
 }

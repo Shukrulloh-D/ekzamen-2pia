@@ -10,11 +10,11 @@ import { StudySession } from '@/widgets/study-session';
 const MODES: readonly StudyMode[] = ['smart', 'mistakes', 'all', 'mixed', 'custom'];
 
 const TITLES: Record<StudyMode, string> = {
-  smart: 'Учим с умом',
+  smart: 'Учить',
   mistakes: 'Работа над ошибками',
-  all: 'Марафон',
-  mixed: 'Микс',
-  custom: 'Свой тест',
+  all: 'Все вопросы',
+  mixed: 'Смешанная тренировка',
+  custom: 'Тест',
 };
 
 export function StudyPage() {

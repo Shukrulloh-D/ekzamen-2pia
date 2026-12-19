@@ -1,5 +1,3 @@
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/unbounded';
 import './styles/global.css';
 import './styles/subjects.css';
 import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router';

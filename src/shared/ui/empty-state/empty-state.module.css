@@ -1,4 +1,4 @@
 .empty { text-align: center; padding: 28px 12px; display: grid; gap: 10px; justify-items: center; }
 .emoji { font-size: 56px; line-height: 1; }
-.title { margin: 0; font: 800 20px var(--font-display); }
+.title { margin: 0; font: 700 20px var(--font-display); }
 .text { color: var(--muted); max-width: 36ch; display: grid; gap: 12px; justify-items: center; }

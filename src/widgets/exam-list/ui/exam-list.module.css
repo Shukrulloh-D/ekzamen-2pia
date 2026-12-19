@@ -1,24 +1,15 @@
-.list { display: grid; gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tile {
-  display: grid; gap: 12px; padding: 16px; border-radius: var(--radius-lg);
-  background: var(--card); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--subject);
-  transform: rotate(var(--tilt, 0deg)); transition: transform .15s ease, box-shadow .15s ease;
+  aspect-ratio: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
 }
-.tile:hover { transform: rotate(0) translateY(-2px); box-shadow: 7px 7px 0 var(--subject); }
-.tile:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--subject); }
-.past { opacity: .5; filter: grayscale(.6); }
-.head { display: flex; align-items: center; gap: 12px; }
+.tile:active { opacity: .85; }
+.past { opacity: .5; }
 .icon {
-  flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-  background: var(--subject); color: var(--on-accent); border: 2px solid var(--ink);
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 6px;
+  background: var(--subject-soft); color: var(--subject);
 }
-.titles { flex: 1; min-width: 0; }
-.name { font: 800 18px/1.2 var(--font-display); }
-.tagline { color: var(--muted); font-size: 14px; }
-.chevron { color: var(--muted); flex: none; }
-.facts { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; color: var(--muted); align-items: center; }
-.facts span { display: inline-flex; align-items: center; gap: 4px; }
-.type { padding: 2px 8px; border-radius: 99px; background: var(--subject-soft); color: var(--subject-ink); font-weight: 700; }
-.days { margin-left: auto; font-weight: 800; color: var(--ink); }
-.stats { font-size: 13px; color: var(--muted); }
-.stats b { color: var(--ink); }
+.name { font-weight: 700; font-size: 14px; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.when { font-size: 13px; color: var(--muted); }
+.bottom { margin-top: auto; display: grid; gap: 4px; }
+.stats { font-size: 12px; color: var(--muted); }

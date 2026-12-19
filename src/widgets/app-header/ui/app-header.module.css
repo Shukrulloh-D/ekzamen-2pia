@@ -1,19 +1,6 @@
-.header {
-  position: sticky; top: 0; z-index: 10;
-  padding-top: env(safe-area-inset-top);
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 2px solid var(--ink);
-}
+.header { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top); background: var(--accent); color: #fff; }
 .inner {
   max-width: var(--page-w); margin: 0 auto; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px;
 }
-.logo { display: flex; align-items: center; gap: 8px; flex: none; }
-.logoMark {
-  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px;
-  background: var(--accent); color: var(--on-accent); border: 2px solid var(--ink);
-  font: 900 13px var(--font-display); transform: rotate(-6deg); box-shadow: 2px 2px 0 var(--ink);
-}
-.logoText { font: 800 18px var(--font-display); letter-spacing: -.02em; }
-@media (max-width: 340px) { .logoText { display: none; } }
+.logo { font: 700 18px var(--font-body); white-space: nowrap; }

@@ -1,24 +1,20 @@
-.page { display: grid; gap: 18px; }
-.info { display: grid; gap: 14px; }
-.facts { display: grid; gap: 6px; font-size: 14px; }
+.page { display: grid; gap: 14px; }
+.info { display: grid; gap: 12px; }
+.facts { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 .facts span { display: flex; align-items: flex-start; gap: 8px; }
+.facts b { color: var(--ink); }
 .facts svg { flex: none; margin-top: 2px; }
 .warn { margin: 0; display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .action {
-  display: grid; gap: 4px; align-content: start; padding: 14px; border-radius: var(--radius);
-  background: var(--card); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
-  transition: transform .08s ease, box-shadow .08s ease;
+  aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+  padding: 12px; text-align: center; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
 }
-.action:active { transform: translate(4px, 4px); box-shadow: none; }
-.big { grid-column: 1 / -1; background: var(--subject); color: var(--on-accent); padding: 18px; }
-.big .actionHint { color: inherit; opacity: .85; }
-.big .actionIcon { background: var(--card); color: var(--subject-ink); }
-.disabled { opacity: .45; pointer-events: none; box-shadow: none; }
+.action:active { opacity: .85; }
+.disabled { opacity: .45; pointer-events: none; }
 .actionIcon {
-  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 6px;
-  background: var(--subject-soft); color: var(--subject-ink); border: 2px solid var(--ink);
+  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 4px;
+  background: var(--subject-soft); color: var(--subject);
 }
-.actionTitle { font: 800 16px/1.2 var(--font-display); }
-.big .actionTitle { font-size: 20px; }
-.actionHint { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.actionTitle { font-weight: 700; font-size: 16px; }
+.actionHint { font-size: 13px; color: var(--muted); line-height: 1.3; }

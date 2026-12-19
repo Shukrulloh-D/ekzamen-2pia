@@ -1,5 +1,2 @@
-.card {
-  background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius-lg);
-  padding: 18px; box-shadow: 4px 4px 0 var(--ink);
-}
-.tinted { background: var(--subject-soft, var(--accent-soft)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.tinted { background: var(--card); }

@@ -1,18 +1,18 @@
 .notes { display: grid; gap: 14px; }
-.guide, .item { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); }
+.guide, .item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .guide { background: var(--subject-soft); }
 .guide summary, .summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 14px; font-weight: 700;
 }
 .guide summary::-webkit-details-marker, .summary::-webkit-details-marker { display: none; }
 .chevron { margin-left: auto; flex: none; color: var(--muted); transition: transform .2s; }
-details[open] > summary .chevron { transform: rotate(180deg); }
+details[open] > summary .chevron { }
 .guideBody, .body { padding: 0 14px 16px; }
 .part { display: grid; gap: 10px; }
-.partTitle { margin: 10px 2px 0; font: 800 16px var(--font-display); display: flex; align-items: center; gap: 8px; }
+.partTitle { margin: 10px 2px 0; font: 700 16px var(--font-display); display: flex; align-items: center; gap: 8px; }
 .partTitle::after { content: ''; flex: 1; height: 2px; background: var(--line); }
 .num {
   flex: none; min-width: 34px; height: 28px; padding: 0 6px; border-radius: 9px; display: grid; place-items: center;
-  font: 800 13px var(--font-display); background: var(--subject); color: var(--on-accent);
+  font: 700 13px var(--font-display); background: var(--subject); color: var(--on-accent);
 }
 .q { line-height: 1.35; }

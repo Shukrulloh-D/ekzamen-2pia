@@ -8,15 +8,10 @@ import { Segmented, type SegmentedOption } from '@/shared/ui';
 import styles from './answer-sheet.module.css';
 
 type View = 'full' | 'compact';
-type Filter = 'all' | 'mistakes';
 
 const VIEW_OPTIONS: SegmentedOption<View>[] = [
   { value: 'full', label: <><Eye size={16} /> Все варианты</> },
   { value: 'compact', label: <><EyeOff size={16} /> Только ответ</> },
-];
-const FILTER_OPTIONS: SegmentedOption<Filter>[] = [
-  { value: 'all', label: 'Все вопросы' },
-  { value: 'mistakes', label: 'Мои ошибки' },
 ];
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -25,21 +20,15 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 export function AnswerSheet({ questions }: { questions: TestItem[] }) {
   const [query, setQuery] = useState('');
   const [view, setView] = useState<View>('full');
-  const [filter, setFilter] = useState<Filter>('all');
   const deferredQuery = useDeferredValue(query);
   const progress = useProgress();
 
-  const visible = questions.filter(
-    (q) => matchesQuery(q, deferredQuery) && (filter === 'all' || progress.records[q.id]?.lastWrong),
-  );
+  const visible = questions.filter((q) => matchesQuery(q, deferredQuery));
 
   return (
     <div className={styles.sheet}>
       <SearchInput value={query} onChange={setQuery} placeholder="Номер или слово: Кант, буддизм, 120…" />
-      <div className={styles.controls}>
-        <Segmented label="Вид" options={VIEW_OPTIONS} value={view} onChange={setView} />
-        <Segmented label="Фильтр" options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
-      </div>
+      <Segmented label="Вид" options={VIEW_OPTIONS} value={view} onChange={setView} />
       <div className={styles.count}>
         {visible.length} {plural(visible.length, 'вопрос', 'вопроса', 'вопросов')}
       </div>
