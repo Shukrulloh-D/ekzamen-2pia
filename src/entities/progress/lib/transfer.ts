@@ -1,3 +1,4 @@
+import type { ActivityState } from '../model/activity';
 import type { ProgressRecord } from '../model/types';
 
 /** Формат файла переноса прогресса на другое устройство. */
@@ -6,10 +7,12 @@ interface ProgressFile {
   version: 1;
   exportedAt: string;
   records: Record<string, ProgressRecord>;
+  /** Статистика по дням, тесты, избранное (есть в файлах с этапа 2). */
+  activity?: ActivityState;
 }
 
-export function serializeProgress(records: Record<string, ProgressRecord>): string {
-  const file: ProgressFile = { app: 'ekzamen-2pia', version: 1, exportedAt: new Date().toISOString(), records };
+export function serializeProgress(records: Record<string, ProgressRecord>, activity: ActivityState): string {
+  const file: ProgressFile = { app: 'ekzamen-2pia', version: 1, exportedAt: new Date().toISOString(), records, activity };
   return JSON.stringify(file, null, 1);
 }
 
@@ -20,7 +23,7 @@ const isRecord = (value: unknown): value is ProgressRecord => {
 };
 
 /** Разбирает файл прогресса. Бросает ошибку с понятным текстом, если файл не тот. */
-export function parseProgress(text: string): Record<string, ProgressRecord> {
+export function parseProgress(text: string): { records: Record<string, ProgressRecord>; activity?: ActivityState } {
   let data: unknown;
   try {
     data = JSON.parse(text);
@@ -35,5 +38,6 @@ export function parseProgress(text: string): Record<string, ProgressRecord> {
   for (const [id, record] of Object.entries(file.records)) {
     if (isRecord(record)) records[id] = record;
   }
-  return records;
+  const activity = file.activity && typeof file.activity === 'object' ? file.activity : undefined;
+  return { records, activity };
 }

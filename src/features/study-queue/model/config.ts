@@ -1,7 +1,7 @@
 import type { StudyMode } from '@/shared/config/routes';
 
 /** Какие вопросы брать в тест. */
-export type QuestionPool = 'all' | 'new' | 'unlearned' | 'mistakes';
+export type QuestionPool = 'all' | 'new' | 'unlearned' | 'mistakes' | 'favorites';
 export type QuestionOrder = 'random' | 'sequential';
 /** learn — ответ сразу с пояснением; exam — как на экзамене, итог в конце. */
 export type CheckMode = 'learn' | 'exam';
@@ -16,10 +16,14 @@ export interface StudyConfig {
   pool: QuestionPool;
   order: QuestionOrder;
   check: CheckMode;
+  /** Ограничение по времени в минутах (0 — без ограничения). */
+  minutes: number;
 }
 
 /** Обычная «умная» сессия: не больше стольких вопросов за раз. */
 export const SMART_SESSION_SIZE = 20;
+/** «Последний день»: столько самых важных вопросов. */
+export const CRAM_SESSION_SIZE = 30;
 
 export const defaultCustomConfig = (maxNumber: number): StudyConfig => ({
   mode: 'custom',
@@ -29,6 +33,7 @@ export const defaultCustomConfig = (maxNumber: number): StudyConfig => ({
   pool: 'all',
   order: 'random',
   check: 'learn',
+  minutes: 0,
 });
 
 const pick = <T extends string>(value: string | null, allowed: readonly T[], fallback: T): T =>
@@ -45,9 +50,10 @@ export function configFromSearch(mode: StudyMode, params: URLSearchParams): Stud
     count: int(params.get('count'), mode === 'custom' ? 20 : 0),
     from: int(params.get('from'), 1),
     to: int(params.get('to'), Number.MAX_SAFE_INTEGER),
-    pool: pick(params.get('pool'), ['all', 'new', 'unlearned', 'mistakes'] as const, 'all'),
+    pool: pick(params.get('pool'), ['all', 'new', 'unlearned', 'mistakes', 'favorites'] as const, 'all'),
     order: pick(params.get('order'), ['random', 'sequential'] as const, 'random'),
     check: pick(params.get('check'), ['learn', 'exam'] as const, 'learn'),
+    minutes: int(params.get('minutes'), 0),
   };
 }
 
@@ -59,6 +65,7 @@ export function configToSearch(config: StudyConfig): string {
     pool: config.pool,
     order: config.order,
     check: config.check,
+    minutes: String(config.minutes),
   });
   return params.toString();
 }

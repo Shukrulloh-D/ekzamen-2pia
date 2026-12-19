@@ -13,7 +13,7 @@
   font: 700 13px var(--font-display); background: var(--subject); color: var(--on-accent);
 }
 .numWrong { background: var(--bad); }
-.q { font-weight: 700; line-height: 1.4; }
+.q { flex: 1; font-weight: 700; line-height: 1.4; }
 .options { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .option { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 10px; font-size: 15px; line-height: 1.4; color: var(--muted); }
 .letter { flex: none; font: 700 12px/1.7 var(--font-display); width: 16px; }

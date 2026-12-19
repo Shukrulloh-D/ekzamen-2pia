@@ -1,6 +1,6 @@
 import { Download, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { getProgress, parseProgress, replaceProgress, serializeProgress } from '@/entities/progress';
+import { getActivity, getProgress, parseProgress, replaceActivity, replaceProgress, serializeProgress } from '@/entities/progress';
 import { Button, Card } from '@/shared/ui';
 import styles from './progress-transfer.module.css';
 
@@ -10,7 +10,7 @@ export function ProgressTransfer() {
   const [message, setMessage] = useState('');
 
   const exportFile = () => {
-    const blob = new Blob([serializeProgress(getProgress().records)], { type: 'application/json' });
+    const blob = new Blob([serializeProgress(getProgress().records, getActivity())], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = `ekzamen-2pia-progress-${new Date().toLocaleDateString('sv-SE')}.json`;
@@ -22,10 +22,11 @@ export function ProgressTransfer() {
   const importFile = async (file: File | undefined) => {
     if (!file) return;
     try {
-      const records = parseProgress(await file.text());
+      const { records, activity } = parseProgress(await file.text());
       const count = Object.keys(records).length;
       if (!window.confirm(`Заменить прогресс на этом устройстве данными из файла (${count} вопросов)?`)) return;
       replaceProgress(records);
+      if (activity) replaceActivity({ days: activity.days ?? {}, tests: activity.tests ?? [], favorites: activity.favorites ?? [] });
       setMessage(`Готово: загружен прогресс по ${count} вопросам.`);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Не удалось прочитать файл.');

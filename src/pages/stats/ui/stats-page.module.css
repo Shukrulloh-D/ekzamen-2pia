@@ -1,0 +1,11 @@
+.page { display: grid; gap: 14px; }
+.section { display: grid; gap: 12px; }
+.title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; }
+.icon { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--subject-soft); color: var(--subject); }
+.mastery { margin-left: auto; color: var(--subject, var(--accent)); }
+.tests { margin: 0; font-size: 14px; color: var(--muted); }
+.tests b { color: var(--ink); }
+.blocks { display: grid; gap: 10px; }
+.block { display: grid; gap: 4px; }
+.blockRow { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.hint { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }

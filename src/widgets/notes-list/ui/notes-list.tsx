@@ -1,7 +1,9 @@
-import { ChevronDown, Compass } from 'lucide-react';
+import { ChevronDown, Compass, Maximize2 } from 'lucide-react';
+import { Link } from 'react-router';
 import { useDeferredValue, useState } from 'react';
 import { AnswerBody, partTitle, RichText, type TradItem } from '@/entities/question';
 import { matchesQuery, SearchInput } from '@/features/search-questions';
+import { routes } from '@/shared/config/routes';
 import { EmptyState } from '@/shared/ui';
 import styles from './notes-list.module.css';
 
@@ -56,7 +58,14 @@ function NoteItem({ question }: { question: TradItem }) {
         <ChevronDown size={18} className={styles.chevron} aria-hidden />
       </summary>
       {/* Ответ рендерится только когда открыт — страница с 64 билетами остаётся лёгкой. */}
-      {open && <div className={styles.body}><AnswerBody question={question} /></div>}
+      {open && (
+        <div className={styles.body}>
+          <AnswerBody question={question} />
+          <Link to={routes.topic(question.examId, question.id)} className={styles.open}>
+            <Maximize2 size={14} /> Открыть отдельно: «Понять тему» и «Расскажи преподавателю»
+          </Link>
+        </div>
+      )}
     </details>
   );
 }

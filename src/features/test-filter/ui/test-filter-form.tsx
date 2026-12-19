@@ -2,7 +2,7 @@ import { Play } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import type { ExamId } from '@/entities/exam';
-import { useProgress } from '@/entities/progress';
+import { useActivity, useProgress } from '@/entities/progress';
 import type { Question } from '@/entities/question';
 import { buildQueue, configToSearch, defaultCustomConfig, type CheckMode, type QuestionPool, type StudyConfig } from '@/features/study-queue';
 import { routes } from '@/shared/config/routes';
@@ -21,6 +21,14 @@ const POOL_OPTIONS: SegmentedOption<QuestionPool>[] = [
   { value: 'all', label: 'Случайные' },
   { value: 'unlearned', label: 'Не выученные' },
   { value: 'mistakes', label: 'Только ошибки' },
+  { value: 'favorites', label: 'Избранные' },
+];
+
+const MINUTE_OPTIONS: SegmentedOption<number>[] = [
+  { value: 0, label: 'Без лимита' },
+  { value: 10, label: '10 мин' },
+  { value: 20, label: '20 мин' },
+  { value: 40, label: '40 мин' },
 ];
 
 const CHECK_OPTIONS: SegmentedOption<CheckMode>[] = [
@@ -37,13 +45,14 @@ interface TestFilterFormProps {
 export function TestFilterForm({ examId, questions }: TestFilterFormProps) {
   const navigate = useNavigate();
   const progress = useProgress();
+  const { favorites } = useActivity();
   const maxNumber = useMemo(() => Math.max(...questions.map((q) => q.n ?? 0), questions.length), [questions]);
   const [config, setConfig] = useState<StudyConfig>(() => defaultCustomConfig(maxNumber));
   const update = (patch: Partial<StudyConfig>) => setConfig((current) => ({ ...current, ...patch }));
 
   const available = useMemo(
-    () => buildQueue(questions, { ...config, count: 0, order: 'sequential' }, progress).length,
-    [questions, config, progress],
+    () => buildQueue(questions, { ...config, count: 0, order: 'sequential' }, progress, favorites).length,
+    [questions, config, progress, favorites],
   );
   const willGet = config.count > 0 ? Math.min(config.count, available) : available;
 
@@ -87,7 +96,13 @@ export function TestFilterForm({ examId, questions }: TestFilterFormProps) {
 
       <Card className={styles.section}>
         <h2 className={styles.title}>Проверка</h2>
-        <Segmented label="Проверка" options={CHECK_OPTIONS} value={config.check} onChange={(check) => update({ check })} />
+        <Segmented label="Проверка" options={CHECK_OPTIONS} value={config.check} onChange={(check) => update({ check, minutes: check === 'learn' ? 0 : config.minutes })} />
+        {config.check === 'exam' && (
+          <>
+            <p className={styles.hint}>Без подсказок, можно отметить «Не уверен», оценка и разбор ошибок в конце.</p>
+            <Segmented label="Время" options={MINUTE_OPTIONS} value={config.minutes} onChange={(minutes) => update({ minutes })} />
+          </>
+        )}
       </Card>
 
       <Button wide icon={<Play size={18} />} disabled={willGet === 0} onClick={() => navigate(routes.study(examId, 'custom', configToSearch(config)))}>

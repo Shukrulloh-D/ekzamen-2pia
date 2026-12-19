@@ -1,10 +1,11 @@
-import { X } from 'lucide-react';
-import { useState } from 'react';
+import { Flag, Timer, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { examStartMs, findExam } from '@/entities/exam';
 import { gradeQuestion, type Grade } from '@/entities/progress';
 import { questionLabel, type Question } from '@/entities/question';
 import type { CheckMode } from '@/features/study-queue';
+import { cn } from '@/shared/lib';
 import { EmptyState, LinkButton, ProgressBar } from '@/shared/ui';
 import type { SessionAnswer } from '../model/types';
 import { CardStep } from './card-step';
@@ -16,6 +17,8 @@ interface StudySessionProps {
   /** Собирает новую очередь (вызывается при старте и при «Ещё раунд»). */
   makeQueue: () => Question[];
   check: CheckMode;
+  /** Ограничение по времени в минутах для режима «как на экзамене» (0 — без лимита). */
+  minutes?: number;
   /** Смешанная сессия по нескольким предметам — показываем, откуда вопрос. */
   showSubject?: boolean;
   backTo: string;
@@ -23,18 +26,28 @@ interface StudySessionProps {
   allTo?: string;
 }
 
-/** Прохождение очереди вопросов: тесты и карточки билетов вперемешку, ошибки возвращаются в конец один раз. */
-export function StudySession({ makeQueue, check, showSubject, backTo, mistakesTo, allTo }: StudySessionProps) {
+/**
+ * Прохождение очереди вопросов.
+ * «Учусь»: ответ сразу, ошибки возвращаются в конец один раз.
+ * «Как на экзамене»: без подсказок, таймер, отметка «Не уверен», оценка в конце.
+ */
+export function StudySession({ makeQueue, check, minutes = 0, showSubject, backTo, mistakesTo, allTo }: StudySessionProps) {
   const [queue, setQueue] = useState(makeQueue);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<SessionAnswer[]>([]);
   const [retried, setRetried] = useState<Set<string>>(() => new Set());
+  const [flagged, setFlagged] = useState<Set<string>>(() => new Set());
+  const [deadline, setDeadline] = useState(() => (minutes > 0 ? Date.now() + minutes * 60_000 : 0));
+  const [timeUp, setTimeUp] = useState(false);
 
   const restart = () => {
     setQueue(makeQueue());
     setIndex(0);
     setAnswers([]);
     setRetried(new Set());
+    setFlagged(new Set());
+    setDeadline(minutes > 0 ? Date.now() + minutes * 60_000 : 0);
+    setTimeUp(false);
   };
 
   if (queue.length === 0) {
@@ -46,11 +59,23 @@ export function StudySession({ makeQueue, check, showSubject, backTo, mistakesTo
     );
   }
 
-  if (index >= queue.length) {
-    return <SessionResult answers={answers} backTo={backTo} mistakesTo={mistakesTo} onRestart={restart} />;
+  if (index >= queue.length || timeUp) {
+    return (
+      <SessionResult
+        answers={answers}
+        total={check === 'exam' ? queue.length : undefined}
+        examMode={check === 'exam'}
+        timeUp={timeUp}
+        flagged={queue.filter((q) => flagged.has(q.id))}
+        backTo={backTo}
+        mistakesTo={mistakesTo}
+        onRestart={restart}
+      />
+    );
   }
 
   const question = queue[index];
+  const isFlagged = flagged.has(question.id);
 
   const finishStep = (grade: Grade, chosen?: number) => {
     const exam = findExam(question.examId);
@@ -64,6 +89,14 @@ export function StudySession({ makeQueue, check, showSubject, backTo, mistakesTo
     setIndex((i) => i + 1);
     window.scrollTo({ top: 0 });
   };
+
+  const toggleFlag = () =>
+    setFlagged((set) => {
+      const next = new Set(set);
+      if (next.has(question.id)) next.delete(question.id);
+      else next.add(question.id);
+      return next;
+    });
 
   return (
     <div className={styles.session} data-subject={showSubject ? question.examId : undefined}>
@@ -80,6 +113,13 @@ export function StudySession({ makeQueue, check, showSubject, backTo, mistakesTo
         {showSubject && <span className={styles.subject}>{findExam(question.examId)?.name}</span>}
         {questionLabel(question) && <span>{questionLabel(question)}</span>}
         {retried.has(question.id) && answers.some((a) => a.question.id === question.id) && <span className={styles.again}>ещё раз</span>}
+        <span className={styles.spacer} />
+        {deadline > 0 && <Countdown deadline={deadline} onEnd={() => setTimeUp(true)} />}
+        {check === 'exam' && (
+          <button type="button" className={cn(styles.flag, isFlagged && styles.flagOn)} onClick={toggleFlag} aria-pressed={isFlagged}>
+            <Flag size={14} /> Не уверен
+          </button>
+        )}
       </div>
 
       {question.kind === 'test' ? (
@@ -88,5 +128,25 @@ export function StudySession({ makeQueue, check, showSubject, backTo, mistakesTo
         <CardStep key={`${question.id}-${index}`} question={question} onDone={(grade) => finishStep(grade)} />
       )}
     </div>
+  );
+}
+
+/** Оставшееся время экзамена; по нулю завершает сессию. */
+function Countdown({ deadline, onEnd }: { deadline: number; onEnd: () => void }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const left = Math.max(0, deadline - now);
+  useEffect(() => {
+    if (left === 0) onEnd();
+  }, [left, onEnd]);
+  const mm = String(Math.floor(left / 60_000)).padStart(2, '0');
+  const ss = String(Math.floor((left % 60_000) / 1000)).padStart(2, '0');
+  return (
+    <span className={cn(styles.clock, left < 60_000 && styles.clockLow)}>
+      <Timer size={14} /> {mm}:{ss}
+    </span>
   );
 }

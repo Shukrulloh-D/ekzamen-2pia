@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { readJson, writeJson } from '@/shared/lib';
+import { recordAnswer } from './activity';
 import type { Grade, ProgressRecord, ProgressState } from './types';
 
 // Ключ совпадает со старой версией сайта, чтобы прогресс не потерялся.
@@ -67,6 +68,7 @@ export function gradeQuestion(id: string, grade: Grade, deadline?: number) {
   record.due = due;
 
   commit({ records: { ...state.records, [id]: record } });
+  recordAnswer(grade === 'good' || grade === 'easy');
 }
 
 export function resetProgress(ids: string[]) {
