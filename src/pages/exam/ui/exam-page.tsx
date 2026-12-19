@@ -17,7 +17,6 @@ import { Link, Navigate } from "react-router";
 import {
   daysUntil,
   ExamIcon,
-  ExamTimer,
   formatExamDate,
   useExamParam,
   type Exam,
@@ -51,7 +50,7 @@ function actionsFor(exam: Exam, mistakes: number, hasGuide: boolean): Action[] {
     to: routes.study(id, "mistakes"),
     icon: Repeat,
     title: `Ошибки (${mistakes})`,
-    hint: mistakes ? "Повторить ошибки" : "Ошибок нет",
+    hint: mistakes ? "Вопросы, где ты ошибся. Добей их" : "Ошибок пока нет, красава",
     disabled: mistakes === 0,
   };
   if (exam.type === "test") {
@@ -60,19 +59,19 @@ function actionsFor(exam: Exam, mistakes: number, hasGuide: boolean): Action[] {
         to: routes.study(id, "smart"),
         icon: Sparkles,
         title: "Учить",
-        hint: "По 20 вопросов.Тут если не правильно ответил, то этот вопрос будет появляться чаще, а если правильно, то реже",
+        hint: "По 20 вопросов за раз. Ошибся — вопрос будет попадаться чаще, ответил верно — реже",
       },
       {
         to: routes.testSetup(id),
         icon: ListChecks,
         title: "Тест",
-        hint: "Сколько хочешь вопросов. Тут как в Ассистенте выбираешь фильтр сам.Обычно по 20 норм и ебашиш",
+        hint: "Сам выбираешь, сколько вопросов и какие, как в Ассистенте. Обычно 20 норм — выбрал и погнал",
       },
       {
         to: routes.answers(id),
         icon: ScrollText,
         title: "Все ответы",
-        hint: "Список с ответами. Тут списком все вопросы и ответы. Можно пролистывать и искать",
+        hint: "Все вопросы сразу с правильными ответами. Листай или ищи по слову",
       },
       mistakesAction,
     ];
@@ -82,21 +81,19 @@ function actionsFor(exam: Exam, mistakes: number, hasGuide: boolean): Action[] {
       to: routes.notes(id),
       icon: BookOpen,
       title: "Конспект",
-      hint: hasGuide
-        ? "Все ответы и советы по\n 52 вопросам + 12 задачек"
-        : "Все ответы",
+      hint: hasGuide ? "Ответы на 52 вопроса, 12 задачек и советы" : "Все ответы",
     },
     {
       to: routes.study(id, "smart"),
       icon: Layers,
       title: "Карточки",
-      hint: "Вспомни и проверь",
+      hint: "Вспомни ответ сам, потом открой и сверь",
     },
     {
       to: routes.ticket(id),
       icon: Ticket,
       title: "Билет",
-      hint: "Симуляция экзамена. Рандом билет из 3 вопросов и решаешь.",
+      hint: "Как на экзамене: случайный билет из 3 вопросов, отвечаешь сам",
     },
     mistakesAction,
   ];
@@ -121,7 +118,6 @@ export function ExamPage() {
       />
 
       <Card className={styles.info}>
-        <ExamTimer exam={exam} />
         <div className={styles.facts}>
           <span>
             <CalendarDays size={16} aria-hidden /> {formatExamDate(exam)},{" "}

@@ -40,7 +40,7 @@ const MINUTE_OPTIONS: SegmentedOption<number>[] = [
 
 const CHECK_OPTIONS: SegmentedOption<CheckMode>[] = [
   { value: "learn", label: "Сразу показывать ответ" },
-  { value: "exam", label: "Показывать в конце(как в экзаменах)" },
+  { value: "exam", label: "Ответы в конце, как на экзамене" },
 ];
 
 interface TestFilterFormProps {

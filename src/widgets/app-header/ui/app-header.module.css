@@ -17,5 +17,6 @@
   .logo { line-height: var(--header-h); }
   .right { margin-left: auto; }
   .clock { order: 3; flex: 1 0 100%; margin: 0; }
-  .clock > * { width: 100%; justify-content: center; padding: 7px 12px; font-size: 14px; }
+  .clock > * > button { width: 100%; justify-content: center; padding: 7px 12px; font-size: 14px; }
+  .clock > * > div { left: 0; right: 0; width: auto; min-width: 0; }
 }
