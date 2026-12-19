@@ -16,8 +16,6 @@ export type Grade = 'good' | 'partial' | 'bad';
 
 export interface ProgressState {
   records: Record<string, ProgressRecord>;
-  /** Дни, когда человек занимался (YYYY-MM-DD) — для серии «🔥 N дней подряд». */
-  activeDays: string[];
 }
 
 export interface ExamStats {

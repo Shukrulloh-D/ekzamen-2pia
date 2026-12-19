@@ -4,7 +4,6 @@ import type { Grade, ProgressRecord, ProgressState } from './types';
 
 // Ключи совпадают со старой версией сайта, чтобы прогресс не потерялся при переходе на React.
 const RECORDS_KEY = 'ekz2pia-progress-v1';
-const DAYS_KEY = 'ekz2pia-active-days-v1';
 
 const DAY_MS = 86_400_000;
 /** Через сколько дней повторить вопрос в коробке 1..5 (под сжатые сроки сессии). */
@@ -14,14 +13,12 @@ export const LEARNED_BOX = 4;
 
 let state: ProgressState = {
   records: readJson<Record<string, ProgressRecord>>(RECORDS_KEY, {}),
-  activeDays: readJson<string[]>(DAYS_KEY, []),
 };
 const listeners = new Set<() => void>();
 
 function commit(next: ProgressState) {
   state = next;
   writeJson(RECORDS_KEY, state.records);
-  writeJson(DAYS_KEY, state.activeDays);
   listeners.forEach((listener) => listener());
 }
 
@@ -29,8 +26,6 @@ function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
-
-const todayKey = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD в местном времени
 
 export const emptyRecord = (): ProgressRecord => ({ box: 0, due: 0, seen: 0, wrong: 0, lastWrong: false });
 
@@ -50,16 +45,13 @@ export function gradeQuestion(id: string, grade: Grade) {
     record.lastWrong = true;
   }
   record.due = Date.now() + BOX_INTERVAL_DAYS[record.box] * DAY_MS;
-
-  const today = todayKey();
-  const activeDays = state.activeDays.includes(today) ? state.activeDays : [...state.activeDays, today].slice(-60);
-  commit({ records: { ...state.records, [id]: record }, activeDays });
+  commit({ records: { ...state.records, [id]: record } });
 }
 
 export function resetProgress(ids: string[]) {
   const records = { ...state.records };
   ids.forEach((id) => delete records[id]);
-  commit({ ...state, records });
+  commit({ records });
 }
 
 export function getProgress(): ProgressState {

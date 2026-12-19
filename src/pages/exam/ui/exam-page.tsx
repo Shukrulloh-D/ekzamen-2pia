@@ -1,5 +1,5 @@
 import {
-  BookOpen, Brain, CalendarDays, CircleAlert, Dices, Layers, ListChecks, MapPin, Repeat, ScrollText, Sparkles, Ticket, Users,
+  BookOpen, CalendarDays, CircleAlert, Layers, ListChecks, MapPin, Repeat, ScrollText, Sparkles, Ticket, Users,
   type LucideIcon,
 } from 'lucide-react';
 import { Link, Navigate } from 'react-router';
@@ -17,7 +17,6 @@ interface Action {
   icon: LucideIcon;
   title: string;
   hint: string;
-  big?: boolean;
   disabled?: boolean;
 }
 
@@ -25,23 +24,21 @@ function actionsFor(exam: Exam, mistakes: number, hasGuide: boolean): Action[] {
   const id = exam.id;
   const mistakesAction: Action = {
     to: routes.study(id, 'mistakes'), icon: Repeat, title: `Ошибки (${mistakes})`,
-    hint: mistakes ? 'Добить то, что не далось' : 'Пока чисто', disabled: mistakes === 0,
+    hint: mistakes ? 'Повторить ошибки' : 'Ошибок нет', disabled: mistakes === 0,
   };
   if (exam.type === 'test') {
     return [
-      { to: routes.study(id, 'smart'), icon: Sparkles, title: 'Учить с умом', hint: 'Новые + то, что пора повторить', big: true },
-      { to: routes.testSetup(id), icon: ListChecks, title: 'Свой тест', hint: '10, 20, 100 или все 250' },
-      { to: routes.answers(id), icon: ScrollText, title: 'Все ответы', hint: 'Листай и запоминай' },
+      { to: routes.study(id, 'smart'), icon: Sparkles, title: 'Учить', hint: 'По 20 вопросов' },
+      { to: routes.testSetup(id), icon: ListChecks, title: 'Тест', hint: 'Сколько хочешь вопросов' },
+      { to: routes.answers(id), icon: ScrollText, title: 'Все ответы', hint: 'Список с ответами' },
       mistakesAction,
-      { to: routes.study(id, 'all'), icon: Dices, title: 'Марафон', hint: 'Все вопросы вперемешку' },
     ];
   }
   return [
-    { to: routes.notes(id), icon: BookOpen, title: 'Конспект', hint: hasGuide ? 'Все ответы + как сдавать' : 'Все ответы списком', big: true },
-    { to: routes.study(id, 'smart'), icon: Layers, title: 'Карточки', hint: 'Вспомни → проверь себя' },
-    { to: routes.ticket(id), icon: Ticket, title: 'Вытянуть билет', hint: 'Репетиция с таймером' },
+    { to: routes.notes(id), icon: BookOpen, title: 'Конспект', hint: hasGuide ? 'Все ответы и советы' : 'Все ответы' },
+    { to: routes.study(id, 'smart'), icon: Layers, title: 'Карточки', hint: 'Вспомни и проверь' },
+    { to: routes.ticket(id), icon: Ticket, title: 'Билет', hint: 'Репетиция экзамена' },
     mistakesAction,
-    { to: routes.study(id, 'all'), icon: Dices, title: 'Все вперемешку', hint: 'Без расписания повторов' },
   ];
 }
 
@@ -61,10 +58,10 @@ export function ExamPage() {
         title={exam.name}
         backTo={routes.home()}
         icon={<ExamIcon examId={exam.id} size={24} />}
-        subtitle={exam.type === 'test' ? 'Экзамен в форме теста' : 'Традиционный экзамен по билетам'}
+        subtitle={exam.type === 'test' ? 'Тест' : 'Билеты'}
       />
 
-      <Card tinted className={styles.info}>
+      <Card className={styles.info}>
         <div className={styles.facts}>
           <span><CalendarDays size={16} aria-hidden /> {formatExamDate(exam)}, {exam.time} · <b>{daysLabel(days)}</b></span>
           <span><MapPin size={16} aria-hidden /> {exam.room}</span>
@@ -76,7 +73,7 @@ export function ExamPage() {
             { value: stats.total, label: 'всего' },
             { value: stats.fresh, label: 'новых' },
             { value: stats.due, label: 'повторить' },
-            { value: stats.learned, label: 'выучено', icon: <Brain size={12} /> },
+            { value: stats.learned, label: 'выучено' },
           ]}
         />
       </Card>
@@ -95,10 +92,10 @@ export function ExamPage() {
               <Link
                 key={action.title}
                 to={action.to}
-                className={cn(styles.action, action.big && styles.big, action.disabled && styles.disabled)}
+                className={cn(styles.action, action.disabled && styles.disabled)}
                 aria-disabled={action.disabled || undefined}
               >
-                <span className={styles.actionIcon}><action.icon size={action.big ? 26 : 22} aria-hidden /></span>
+                <span className={styles.actionIcon}><action.icon size={22} aria-hidden /></span>
                 <span className={styles.actionTitle}>{action.title}</span>
                 <span className={styles.actionHint}>{action.hint}</span>
               </Link>

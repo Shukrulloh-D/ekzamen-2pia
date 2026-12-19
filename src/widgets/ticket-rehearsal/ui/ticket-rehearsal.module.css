@@ -1,8 +1,8 @@
 .rehearsal { display: grid; gap: 16px; }
 .ticket { background: var(--paper); background-image: repeating-linear-gradient(transparent 0 27px, var(--line) 27px 28px); }
 .ticketHead { display: flex; justify-content: space-between; align-items: center; }
-.ticketTitle { font: 800 20px var(--font-display); }
-.timer { display: inline-flex; align-items: center; gap: 6px; font: 800 20px var(--font-mono); padding: 4px 10px; border-radius: 10px; background: var(--subject-soft); }
+.ticketTitle { font: 700 20px var(--font-display); }
+.timer { display: inline-flex; align-items: center; gap: 6px; font: 700 20px var(--font-mono); padding: 4px 10px; border-radius: 10px; background: var(--subject-soft); }
 .over { background: var(--bad); color: #fff; }
 .hint { color: var(--muted); font-size: 14px; line-height: 1.5; }
 .questions { padding-left: 22px; font-weight: 700; display: grid; gap: 10px; line-height: 1.4; }

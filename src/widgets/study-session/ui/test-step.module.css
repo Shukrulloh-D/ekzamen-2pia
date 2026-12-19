@@ -3,22 +3,22 @@
 .options { display: grid; gap: 10px; }
 .option {
   display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
-  padding: 12px 14px; border-radius: 16px; border: 2px solid var(--ink); background: var(--card); color: var(--ink);
-  font: 500 16px/1.35 var(--font-body); cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+  padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font: 500 16px/1.35 var(--font-body); cursor: pointer;
   transition: transform .08s ease, box-shadow .08s ease, background .15s;
 }
-.option:not(:disabled):hover { background: var(--subject-soft, var(--accent-soft)); }
+.option:not(:disabled):hover { background: var(--accent-soft); }
 .option:not(:disabled):active { transform: translate(3px, 3px); box-shadow: none; }
 .option:disabled { cursor: default; }
 .letter {
   flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
-  font: 800 13px var(--font-display); border: 2px solid var(--ink); background: var(--bg);
+  font: 700 13px var(--font-display); border: 1px solid var(--line); background: var(--bg);
 }
 .text { flex: 1; }
 .mark { flex: none; }
-.right { background: var(--good-soft); border-color: var(--good); box-shadow: 3px 3px 0 var(--good); }
+.right { background: var(--good-soft); border-color: var(--good); }
 .right .letter { background: var(--good); color: #fff; border-color: var(--good); }
-.wrong { background: var(--bad-soft); border-color: var(--bad); box-shadow: 3px 3px 0 var(--bad); }
+.wrong { background: var(--bad-soft); border-color: var(--bad); }
 .wrong .letter { background: var(--bad); color: #fff; border-color: var(--bad); }
 .dim { opacity: .55; box-shadow: none; }
 .after { display: grid; gap: 12px; animation: rise .25s ease; }

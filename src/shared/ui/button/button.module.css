@@ -1,18 +1,15 @@
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 13px 18px; border-radius: 14px; border: 2px solid var(--ink);
-  font: 700 15px/1.2 var(--font-body); cursor: pointer; text-align: center;
-  box-shadow: 3px 3px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease;
+  padding: 14px 16px; border-radius: 12px; border: 0;
+  font: 600 16px/1.2 var(--font-body); cursor: pointer; text-align: center;
   color: var(--ink); background: var(--card);
 }
-.button:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
-.button:focus-visible { outline: 3px solid var(--subject, var(--accent)); outline-offset: 2px; }
+.button:active { opacity: .85; }
 .wide { display: flex; width: 100%; }
-.primary { background: var(--subject, var(--accent)); color: var(--on-accent); }
-.soft { background: var(--subject-soft, var(--accent-soft)); }
-.ghost { border-color: transparent; box-shadow: none; background: none; color: var(--muted); font-weight: 600; }
-.ghost:active { transform: none; }
+.primary { background: var(--accent); color: var(--on-accent); }
+.soft { background: var(--accent-soft); color: var(--accent); }
+.ghost { background: none; color: var(--muted); font-weight: 400; }
 .good { background: var(--good); color: #fff; }
-.partial { background: var(--partial); color: #1d1606; }
+.partial { background: var(--partial); color: #fff; }
 .bad { background: var(--bad); color: #fff; }
-.disabled { opacity: .45; pointer-events: none; }
+.disabled, .button:disabled { opacity: .45; pointer-events: none; }

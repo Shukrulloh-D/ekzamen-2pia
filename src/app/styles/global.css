@@ -1,30 +1,30 @@
-/* Дизайн-токены. Стиль — «тетрадь со стикерами»: кремовая бумага, чёрные контуры, сочные цвета предметов. */
+/* Дизайн-токены. Стиль спокойный, как в первой версии: светлый фон, белые карточки, синий акцент. */
 :root {
-  --bg: #fbf6ec;
-  --paper: #fffdf7;
+  --bg: #f4f6fa;
+  --paper: #ffffff;
   --card: #ffffff;
-  --ink: #1d1728;
-  --muted: #6f6880;
-  --line: #e9e1d2;
-  --accent: #ff6b4a;
-  --accent-soft: #ffe2d9;
+  --ink: #1b2330;
+  --muted: #6b7686;
+  --line: #e2e6ee;
+  --accent: #1f4e8c;
+  --accent-soft: #e8eef8;
   --on-accent: #ffffff;
-  --marker: #ffe066;
+  --marker: #fff1b8;
 
-  --good: #17a34a;
-  --good-soft: #d8f5e2;
-  --bad: #e5484d;
-  --bad-soft: #ffe0e0;
-  --partial: #f5b301;
-  --partial-soft: #fff1c7;
+  --good: #1e8e4e;
+  --good-soft: #e4f3ea;
+  --bad: #c63b3b;
+  --bad-soft: #fbe7e7;
+  --partial: #c98a12;
+  --partial-soft: #fbf0dc;
 
-  --radius: 16px;
-  --radius-lg: 22px;
-  --page-w: 680px;
-  --header-h: 60px;
+  --radius: 14px;
+  --radius-lg: 16px;
+  --page-w: 640px;
+  --header-h: 56px;
 
-  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Unbounded Variable', 'Manrope Variable', system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-body);
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   color-scheme: light;
@@ -32,51 +32,48 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #15121c;
-    --paper: #1c1826;
-    --card: #211c2c;
-    --ink: #efe9fb;
-    --muted: #a39cb5;
-    --line: #362f45;
-    --accent-soft: #3d2620;
-    --marker: #6b5a12;
-    --good-soft: #163824;
-    --bad-soft: #42191c;
-    --partial-soft: #3e3210;
+    --bg: #11161e;
+    --paper: #1b222d;
+    --card: #1b222d;
+    --ink: #e6eaf0;
+    --muted: #94a0b2;
+    --line: #2b3442;
+    --accent: #5b8fd6;
+    --accent-soft: #233249;
+    --on-accent: #ffffff;
+    --marker: #4a4214;
+    --good-soft: #17301f;
+    --bad-soft: #3a1c1c;
+    --partial-soft: #3a2f14;
     color-scheme: dark;
   }
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100dvh;
-  font: 500 16px/1.5 var(--font-body); color: var(--ink);
-  background-color: var(--bg);
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-font-smoothing: antialiased;
+  font: 16px/1.45 var(--font-body); color: var(--ink); background: var(--bg);
   -webkit-tap-highlight-color: transparent;
 }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
-::selection { background: var(--marker); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--subject, var(--accent)); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
 /* Схемы к билетам (SVG из diagrams.ts) подстраиваются под тему. */
 .dg { display: block; width: 100%; height: auto; }
 .dg text { fill: var(--ink); font: 11.5px var(--font-body); }
 .dg text.small { font-size: 10px; fill: var(--muted); }
 .dg text.mono { font-family: var(--font-mono); }
-.dg .box { fill: var(--card); stroke: var(--subject, var(--accent)); stroke-width: 1.3; }
-.dg .hl { fill: var(--subject-soft, var(--accent-soft)); stroke: var(--subject, var(--accent)); stroke-width: 1.3; }
-.dg .acc-box { fill: var(--subject, var(--accent)); stroke: var(--subject, var(--accent)); }
-.dg .acc-box + text { fill: var(--on-accent); }
-.dg .acc { fill: var(--subject, var(--accent)); }
+.dg .box { fill: var(--card); stroke: var(--accent); stroke-width: 1.3; }
+.dg .hl { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+.dg .acc-box { fill: var(--accent); stroke: var(--accent); }
+.dg .acc-box + text { fill: #fff; }
+.dg .acc { fill: var(--accent); }
 .dg .ln { stroke: var(--muted); stroke-width: 1.4; }
-.dg .bar-fill { fill: var(--subject, var(--accent)); opacity: .75; }
+.dg .bar-fill { fill: var(--accent); opacity: .75; }
 .dg .curve { stroke: var(--bad); stroke-width: 2; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

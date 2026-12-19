@@ -12,6 +12,4 @@ export interface Exam {
   room: string;
   type: ExamType;
   teachers: string;
-  /** Короткая подпись на карточке предмета. */
-  tagline: string;
 }

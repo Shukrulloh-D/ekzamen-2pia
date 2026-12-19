@@ -28,25 +28,23 @@ export default defineConfig({
       injectRegister: false, // регистрируем сами в src/app/pwa
       includeAssets: ['icons/*.png'],
       manifest: {
-        name: 'Зачётка — экзамены 2 ПИА',
-        short_name: 'Зачётка',
+        name: 'Экзамены 2 ПИА — зимняя сессия',
+        short_name: 'Экзамены',
         description: 'Подготовка к зимней сессии: тесты, билеты, конспекты',
         lang: 'ru',
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        background_color: '#fbf6ec',
-        theme_color: '#fbf6ec',
+        background_color: '#f4f6fa',
+        theme_color: '#1f4e8c',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
         ],
       },
       workbox: {
-        // Всё приложение (код + вопросы + шрифты) кэшируется при первом заходе — дальше работает без сети.
+        // Всё приложение (код + вопросы) кэшируется при первом заходе — дальше работает без сети.
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
-        // Шрифты: только кириллица и латиница, остальные алфавиты не нужны офлайн.
-        globIgnores: ['**/*-{greek,vietnamese,latin-ext}-*.woff2'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
       },

@@ -3,20 +3,20 @@
 .count { font-size: 13px; color: var(--muted); font-weight: 700; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .item {
-  padding: 14px; border-radius: var(--radius); background: var(--card); border: 2px solid var(--ink);
+  padding: 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
   display: grid; gap: 10px; content-visibility: auto; contain-intrinsic-size: auto 260px;
   scroll-margin-top: calc(var(--header-h) + 70px);
 }
 .qRow { display: flex; gap: 10px; align-items: flex-start; }
 .num {
   flex: none; min-width: 36px; height: 28px; padding: 0 6px; border-radius: 9px; display: grid; place-items: center;
-  font: 800 13px var(--font-display); background: var(--subject); color: var(--on-accent);
+  font: 700 13px var(--font-display); background: var(--subject); color: var(--on-accent);
 }
 .numWrong { background: var(--bad); }
 .q { font-weight: 700; line-height: 1.4; }
 .options { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .option { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 10px; font-size: 15px; line-height: 1.4; color: var(--muted); }
-.letter { flex: none; font: 800 12px/1.7 var(--font-display); width: 16px; }
+.letter { flex: none; font: 700 12px/1.7 var(--font-display); width: 16px; }
 .correct { background: var(--good-soft); color: var(--ink); font-weight: 700; }
 .correct svg { flex: none; color: var(--good); margin-top: 1px; }
 .check { margin-left: auto; }
@@ -25,5 +25,5 @@
 .toTop {
   position: fixed; right: max(16px, calc(50vw - var(--page-w) / 2 + 16px)); bottom: max(16px, env(safe-area-inset-bottom));
   width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; cursor: pointer;
-  background: var(--subject, var(--accent)); color: var(--on-accent); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  background: var(--accent); color: var(--on-accent); border: 1px solid var(--line);
 }

@@ -11,7 +11,7 @@ export function TestSetupPage() {
   if (!exam) return <Navigate to={routes.home()} replace />;
   return (
     <div data-subject={exam.id}>
-      <PageHeader title="Свой тест" subtitle={exam.name} backTo={routes.exam(exam.id)} icon={<ListChecks size={24} />} />
+      <PageHeader title="Тест" subtitle={exam.name} backTo={routes.exam(exam.id)} icon={<ListChecks size={24} />} />
       <TestFilterForm examId={exam.id} questions={getQuestions(exam.id)} />
     </div>
   );
