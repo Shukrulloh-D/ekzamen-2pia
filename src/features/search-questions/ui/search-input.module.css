@@ -1,0 +1,9 @@
+.wrap {
+  position: sticky; top: calc(var(--header-h) + 8px); z-index: 5;
+  display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  background: var(--card); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink);
+}
+.icon { color: var(--muted); flex: none; }
+.input { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: 500 16px var(--font-body); padding: 12px 0; outline: none; }
+.input::-webkit-search-cancel-button { display: none; }
+.clear { border: 0; background: var(--accent-soft); color: var(--ink); border-radius: 8px; width: 28px; height: 28px; display: grid; place-items: center; cursor: pointer; }

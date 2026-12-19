@@ -1,0 +1,9 @@
+.step { display: grid; gap: 16px; }
+.question { margin: 0; font: 700 clamp(18px, 4.6vw, 21px)/1.35 var(--font-body); }
+.hint { margin: 0; display: flex; gap: 8px; align-items: flex-start; color: var(--muted); }
+.hint svg { flex: none; margin-top: 2px; }
+.grade {
+  position: sticky; bottom: 0; display: grid; gap: 8px; padding: 12px 0 max(8px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 30%);
+}
+.gradeLabel { font-weight: 700; text-align: center; color: var(--muted); font-size: 14px; }

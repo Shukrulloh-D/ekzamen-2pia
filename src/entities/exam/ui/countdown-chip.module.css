@@ -1,0 +1,24 @@
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  padding: 6px 10px; border-radius: 99px; border: 2px solid var(--ink);
+  font: 600 13px/1 var(--font-body); white-space: nowrap; color: var(--ink);
+}
+.name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.when { font-family: var(--font-display); font-weight: 800; }
+.calm { background: #c9f0dc; color: #1d1728; }
+.soon { background: #ffe39a; color: #1d1728; }
+.close { background: #ffb38a; color: #1d1728; }
+.panic { background: #ff5d5d; color: #fff; animation: pulse 1.6s ease-in-out infinite; }
+.panic .icon { animation: shake 1.6s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 93 93 / .6); }
+  50% { box-shadow: 0 0 0 6px rgb(255 93 93 / 0); }
+}
+@keyframes shake {
+  0%, 60%, 100% { transform: rotate(0); }
+  70% { transform: rotate(-14deg); }
+  80% { transform: rotate(14deg); }
+  90% { transform: rotate(-8deg); }
+}
+@media (prefers-reduced-motion: reduce) { .panic, .panic .icon { animation: none; } }
+@media (max-width: 380px) { .name { display: none; } }
