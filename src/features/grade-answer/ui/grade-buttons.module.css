@@ -1,2 +1,13 @@
-.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.row button { padding-inline: 6px; font-size: 14px; }
+.row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.button {
+  display: grid; gap: 2px; justify-items: center; padding: 12px 4px 10px; cursor: pointer;
+  border-radius: 12px; border: 1px solid var(--line); border-bottom-width: 3px; background: var(--card);
+  font: 600 15px var(--font-body); color: var(--ink);
+}
+.button:active { transform: translateY(1px); }
+.label { font-weight: 700; }
+.hint { font-size: 11px; color: var(--muted); }
+.again { border-bottom-color: var(--bad); } .again .label { color: var(--bad); }
+.hard { border-bottom-color: var(--partial); } .hard .label { color: var(--partial); }
+.good { border-bottom-color: var(--accent); } .good .label { color: var(--accent); }
+.easy { border-bottom-color: var(--good); } .easy .label { color: var(--good); }

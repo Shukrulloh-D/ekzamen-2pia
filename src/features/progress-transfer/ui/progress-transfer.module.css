@@ -1,0 +1,5 @@
+.card { display: grid; gap: 10px; }
+.title { margin: 0; font-size: 16px; font-weight: 700; }
+.text, .message { margin: 0; font-size: 14px; color: var(--muted); }
+.message { color: var(--ink); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

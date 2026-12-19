@@ -1,4 +1,4 @@
-.step { display: grid; gap: 16px; }
+.step { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .question {
   margin: 0; padding: 18px 16px; border-radius: var(--radius); text-align: center;
   background: var(--subject-soft, var(--accent-soft)); color: var(--ink);

@@ -10,9 +10,12 @@ export interface ProgressRecord {
   wrong: number;
   /** Последний ответ был неверным — вопрос в «работе над ошибками». */
   lastWrong: boolean;
+  /** Когда последний раз отвечал, мс. Нет у записей из старой версии. */
+  last?: number;
 }
 
-export type Grade = 'good' | 'partial' | 'bad';
+/** Самооценка: не знал / сложно / почти знал (или верно в тесте) / знаю хорошо. */
+export type Grade = 'again' | 'hard' | 'good' | 'easy';
 
 export interface ProgressState {
   records: Record<string, ProgressRecord>;
@@ -26,4 +29,6 @@ export interface ExamStats {
   mistakes: number;
   /** Процент выученного, 0–100. */
   percent: number;
+  /** Процент освоения с учётом частично выученных, 0–100. */
+  mastery: number;
 }

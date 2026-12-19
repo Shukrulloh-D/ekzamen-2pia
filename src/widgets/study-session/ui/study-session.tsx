@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { findExam } from '@/entities/exam';
+import { examStartMs, findExam } from '@/entities/exam';
 import { gradeQuestion, type Grade } from '@/entities/progress';
 import { questionLabel, type Question } from '@/entities/question';
 import type { CheckMode } from '@/features/study-queue';
@@ -53,10 +53,11 @@ export function StudySession({ makeQueue, check, showSubject, backTo, mistakesTo
   const question = queue[index];
 
   const finishStep = (grade: Grade, chosen?: number) => {
-    gradeQuestion(question.id, grade);
+    const exam = findExam(question.examId);
+    gradeQuestion(question.id, grade, exam && examStartMs(exam));
     setAnswers((list) => [...list, { question, grade, chosen }]);
     // В режиме «учусь» ошибка вернётся в конец очереди — закрепить сразу.
-    if (grade === 'bad' && check === 'learn' && !retried.has(question.id)) {
+    if (grade === 'again' && check === 'learn' && !retried.has(question.id)) {
       setRetried((set) => new Set(set).add(question.id));
       setQueue((list) => [...list, question]);
     }
@@ -82,7 +83,7 @@ export function StudySession({ makeQueue, check, showSubject, backTo, mistakesTo
       </div>
 
       {question.kind === 'test' ? (
-        <TestStep key={`${question.id}-${index}`} question={question} check={check} onDone={(chosen) => finishStep(chosen === question.answer ? 'good' : 'bad', chosen)} />
+        <TestStep key={`${question.id}-${index}`} question={question} check={check} onDone={(chosen) => finishStep(chosen === question.answer ? 'good' : 'again', chosen)} />
       ) : (
         <CardStep key={`${question.id}-${index}`} question={question} onDone={(grade) => finishStep(grade)} />
       )}
