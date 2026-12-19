@@ -67,11 +67,12 @@ export function ExamPage() {
           <span><MapPin size={16} aria-hidden /> {exam.room}</span>
           <span><Users size={16} aria-hidden /> {exam.teachers}</span>
         </div>
-        <ProgressBar value={stats.percent} label="Выучено" />
+        <ProgressBar value={stats.mastery} label="Освоено" />
         <StatGrid
           items={[
             { value: stats.total, label: 'вопросов' },
             { value: stats.learned, label: 'выучено' },
+            { value: `${stats.mastery}%`, label: 'освоено' },
           ]}
         />
       </Card>

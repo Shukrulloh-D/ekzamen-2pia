@@ -19,12 +19,12 @@ interface SessionResultProps {
 export function SessionResult({ answers, backTo, mistakesTo, onRestart }: SessionResultProps) {
   // Повторно заданные (после ошибки) вопросы считаем по первой попытке.
   const firstTry = dedupe(answers);
-  const good = firstTry.filter((a) => a.grade === 'good').length;
-  const partial = firstTry.filter((a) => a.grade === 'partial').length;
+  const good = firstTry.filter((a) => a.grade === 'good' || a.grade === 'easy').length;
+  const partial = firstTry.filter((a) => a.grade === 'hard').length;
   const bad = firstTry.length - good - partial;
   const percent = firstTry.length ? Math.round((good / firstTry.length) * 100) : 0;
   const [mood] = useState(() => pickMood(percent)); // фраза не меняется при перерисовке
-  const wrongTests = firstTry.filter((a): a is SessionAnswer & { question: TestItem } => a.grade === 'bad' && a.question.kind === 'test');
+  const wrongTests = firstTry.filter((a): a is SessionAnswer & { question: TestItem } => a.grade === 'again' && a.question.kind === 'test');
 
   return (
     <div className={styles.result}>

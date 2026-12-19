@@ -11,6 +11,11 @@ export function daysUntil(exam: Exam, now = new Date()): number {
   return Math.round((examDay.getTime() - today.getTime()) / DAY_MS);
 }
 
+/** Начало экзамена в мс (местное время). */
+export function examStartMs(exam: Exam): number {
+  return new Date(`${exam.date}T${exam.time}:00`).getTime();
+}
+
 /** «через 5 дней», «завтра», «сегодня!», «сдан». */
 export function daysLabel(days: number): string {
   if (days < 0) return 'сдан';

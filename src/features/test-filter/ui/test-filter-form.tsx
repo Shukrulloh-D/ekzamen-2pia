@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import type { ExamId } from '@/entities/exam';
 import { useProgress } from '@/entities/progress';
 import type { Question } from '@/entities/question';
-import { buildQueue, configToSearch, defaultCustomConfig, type CheckMode, type StudyConfig } from '@/features/study-queue';
+import { buildQueue, configToSearch, defaultCustomConfig, type CheckMode, type QuestionPool, type StudyConfig } from '@/features/study-queue';
 import { routes } from '@/shared/config/routes';
 import { plural } from '@/shared/lib';
 import { Button, Card, Segmented, type SegmentedOption } from '@/shared/ui';
@@ -13,9 +13,14 @@ import styles from './test-filter-form.module.css';
 const COUNT_OPTIONS: SegmentedOption<number>[] = [
   { value: 10, label: '10' },
   { value: 20, label: '20' },
-  { value: 50, label: '50' },
-  { value: 100, label: '100' },
+  { value: 30, label: '30' },
   { value: 0, label: 'Все' },
+];
+
+const POOL_OPTIONS: SegmentedOption<QuestionPool>[] = [
+  { value: 'all', label: 'Случайные' },
+  { value: 'unlearned', label: 'Не выученные' },
+  { value: 'mistakes', label: 'Только ошибки' },
 ];
 
 const CHECK_OPTIONS: SegmentedOption<CheckMode>[] = [
@@ -47,6 +52,11 @@ export function TestFilterForm({ examId, questions }: TestFilterFormProps) {
       <Card className={styles.section}>
         <h2 className={styles.title}>Сколько вопросов</h2>
         <Segmented label="Сколько вопросов" options={COUNT_OPTIONS} value={config.count} onChange={(count) => update({ count })} />
+      </Card>
+
+      <Card className={styles.section}>
+        <h2 className={styles.title}>Какие вопросы</h2>
+        <Segmented label="Какие вопросы" options={POOL_OPTIONS} value={config.pool} onChange={(pool) => update({ pool })} />
       </Card>
 
       <Card className={styles.section}>

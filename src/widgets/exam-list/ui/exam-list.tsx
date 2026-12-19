@@ -30,8 +30,11 @@ function ExamTile({ exam }: { exam: Exam }) {
       <div className={styles.name}>{exam.name}</div>
       <div className={styles.when}>{shortDate} · {shortDays(days)}</div>
       <div className={styles.bottom}>
-        <ProgressBar value={stats.percent} label={`Выучено по предмету «${exam.name}»`} />
-        <div className={styles.stats}>{stats.learned}/{stats.total}</div>
+        <div className={styles.statsRow}>
+          <b className={styles.percent}>{stats.mastery}%</b>
+          <span className={styles.stats}>{stats.learned}/{stats.total} выучено</span>
+        </div>
+        <ProgressBar value={stats.mastery} label={`Освоено по предмету «${exam.name}»`} />
       </div>
     </Link>
   );

@@ -1,12 +1,5 @@
 /* У каждого предмета свой цвет иконки — чтобы плитки различались с первого взгляда. */
-[data-subject='philosophy'] { --subject: #6d4fd8; --subject-soft: #efeafd; --subject-ink: #5a3cc4; }
-[data-subject='programming'] { --subject: #1e8e4e; --subject-soft: #e4f3ea; --subject-ink: #1e8e4e; }
-[data-subject='web'] { --subject: #2f6fd0; --subject-soft: #e6eefb; --subject-ink: #2f6fd0; }
-[data-subject='databases'] { --subject: #c98a12; --subject-soft: #fbf0dc; --subject-ink: #a06c08; }
-
-@media (prefers-color-scheme: dark) {
-  [data-subject='philosophy'] { --subject: #9b85f0; --subject-soft: #2a2546; --subject-ink: #b9a8ff; }
-  [data-subject='programming'] { --subject: #4cc07e; --subject-soft: #17301f; --subject-ink: #7fe3b2; }
-  [data-subject='web'] { --subject: #6ea3ef; --subject-soft: #1d2b44; --subject-ink: #9cc2ff; }
-  [data-subject='databases'] { --subject: #e3a93a; --subject-soft: #3a2f14; --subject-ink: #ffd27a; }
-}
+[data-subject='philosophy'] { --subject: #a58bff; --subject-soft: rgb(165 139 255 / .15); --subject-ink: #c4b5ff; }
+[data-subject='programming'] { --subject: #34c77b; --subject-soft: rgb(52 199 123 / .15); --subject-ink: #7fe3b2; }
+[data-subject='web'] { --subject: #5aa9ff; --subject-soft: rgb(90 169 255 / .15); --subject-ink: #9cc8ff; }
+[data-subject='databases'] { --subject: #f2b84b; --subject-soft: rgb(242 184 75 / .15); --subject-ink: #ffd27a; }

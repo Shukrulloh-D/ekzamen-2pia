@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { cn } from '@/shared/lib';
-import { urgencyOf } from '../lib/days';
+import { examStartMs, urgencyOf } from '../lib/days';
 import type { Exam } from '../model/types';
 import styles from './exam-timer.module.css';
 
@@ -8,11 +8,6 @@ const SECOND = 1000;
 const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
-
-/** Время начала экзамена в местном времени. */
-function examStart(exam: Exam): Date {
-  return new Date(`${exam.date}T${exam.time}:00`);
-}
 
 /** Посекундный отсчёт до начала экзамена: дни, часы, минуты, секунды. */
 export function ExamTimer({ exam }: { exam: Exam }) {
@@ -22,7 +17,7 @@ export function ExamTimer({ exam }: { exam: Exam }) {
     return () => window.clearInterval(timer);
   }, []);
 
-  const left = examStart(exam).getTime() - now;
+  const left = examStartMs(exam) - now;
   if (left <= 0) {
     return <div className={cn(styles.timer, styles.done)}>Экзамен уже начался или прошёл</div>;
   }

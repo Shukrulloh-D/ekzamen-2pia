@@ -1,5 +1,6 @@
 import { Dices, Eye, Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { examStartMs, findExam } from '@/entities/exam';
 import { gradeQuestion, type Grade } from '@/entities/progress';
 import { AnswerBody, type TradItem } from '@/entities/question';
 import { GradeButtons } from '@/features/grade-answer';
@@ -42,7 +43,8 @@ export function TicketRehearsal({ questions }: { questions: TradItem[] }) {
   };
 
   const grade = (id: string, value: Grade) => {
-    gradeQuestion(id, value);
+    const exam = findExam(questions[0]?.examId);
+    gradeQuestion(id, value, exam && examStartMs(exam));
     setGraded((g) => ({ ...g, [id]: value }));
   };
 

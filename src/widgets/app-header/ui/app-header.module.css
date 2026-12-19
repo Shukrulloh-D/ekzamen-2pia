@@ -1,4 +1,4 @@
-.header { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top); background: var(--accent); color: #fff; }
+.header { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top); background: rgb(14 19 27 / .85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); color: var(--ink); }
 .inner {
   max-width: var(--page-w); margin: 0 auto; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px;

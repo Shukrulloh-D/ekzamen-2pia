@@ -6,7 +6,7 @@
 .facts svg { flex: none; margin-top: 2px; }
 .warn { margin: 0; display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); }
 .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.action {
+.action { box-shadow: var(--shadow);
   aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
   padding: 12px; text-align: center; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
 }
