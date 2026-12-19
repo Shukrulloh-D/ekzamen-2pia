@@ -2,7 +2,7 @@ import { ArrowUp, CircleCheck, Eye, EyeOff, Lightbulb } from 'lucide-react';
 import { useDeferredValue, useState } from 'react';
 import { Link } from 'react-router';
 import { useProgress } from '@/entities/progress';
-import type { TestItem } from '@/entities/question';
+import { ExplanationBox, type TestItem } from '@/entities/question';
 import { matchesQuery, SearchInput } from '@/features/search-questions';
 import { FavoriteButton } from '@/features/toggle-favorite';
 import { routes } from '@/shared/config/routes';
@@ -61,6 +61,12 @@ export function AnswerSheet({ questions }: { questions: TestItem[] }) {
                 <CircleCheck size={18} aria-hidden />
                 <span>{q.options[q.answer]}</span>
               </div>
+            )}
+            {q.explanation && view === 'full' && (
+              <details className={styles.explain}>
+                <summary>Объяснение простыми словами</summary>
+                <ExplanationBox explanation={q.explanation} />
+              </details>
             )}
             {q.note && (
               <div className={styles.note}><Lightbulb size={16} aria-hidden /> <span>{q.note}</span></div>

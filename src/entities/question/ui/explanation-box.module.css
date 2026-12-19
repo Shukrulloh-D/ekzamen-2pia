@@ -1,0 +1,6 @@
+.box { display: grid; gap: 8px; }
+.simple { padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); line-height: 1.5; }
+.simple p { margin: 0; }
+.label { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.remember { display: flex; gap: 8px; align-items: flex-start; padding: 10px 14px; border-radius: 12px; background: var(--partial-soft); font-size: 14px; line-height: 1.45; }
+.remember svg { flex: none; margin-top: 2px; color: var(--partial); }

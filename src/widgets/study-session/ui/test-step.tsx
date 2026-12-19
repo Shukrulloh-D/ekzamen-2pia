@@ -1,6 +1,6 @@
 import { ArrowRight, CircleCheck, CircleX, Lightbulb } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import type { TestItem } from '@/entities/question';
+import { ExplanationBox, type TestItem } from '@/entities/question';
 import type { CheckMode } from '@/features/study-queue';
 import { cn, shuffle } from '@/shared/lib';
 import { Button } from '@/shared/ui';
@@ -61,6 +61,7 @@ export function TestStep({ question, check, onDone }: TestStepProps) {
           <div className={cn(styles.verdict, isRight ? styles.verdictOk : styles.verdictNo)}>
             <b>{isRight ? 'Верно!' : 'Неверно.'}</b> {question.explain}
           </div>
+          {question.explanation && <ExplanationBox explanation={question.explanation} />}
           {question.note && (
             <div className={styles.note}>
               <Lightbulb size={18} aria-hidden /> <span>{question.note}</span>
