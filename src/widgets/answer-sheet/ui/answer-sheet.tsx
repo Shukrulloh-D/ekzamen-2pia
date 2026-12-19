@@ -24,6 +24,7 @@ export function AnswerSheet({ questions }: { questions: TestItem[] }) {
   const progress = useProgress();
 
   const visible = questions.filter((q) => matchesQuery(q, deferredQuery));
+  const hasMistakes = questions.some((q) => progress.records[q.id]?.lastWrong);
 
   return (
     <div className={styles.sheet}>
@@ -31,6 +32,7 @@ export function AnswerSheet({ questions }: { questions: TestItem[] }) {
       <Segmented label="Вид" options={VIEW_OPTIONS} value={view} onChange={setView} />
       <div className={styles.count}>
         {visible.length} {plural(visible.length, 'вопрос', 'вопроса', 'вопросов')}
+        {hasMistakes && <span className={styles.legend}> · <span className={styles.legendDot} /> красный номер — в прошлый раз ответил неправильно</span>}
       </div>
 
       <ol className={styles.list}>

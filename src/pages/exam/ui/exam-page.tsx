@@ -3,7 +3,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Link, Navigate } from 'react-router';
-import { daysLabel, daysUntil, ExamIcon, formatExamDate, useExamParam, type Exam } from '@/entities/exam';
+import { ExamIcon, ExamTimer, formatExamDate, useExamParam, type Exam } from '@/entities/exam';
 import { computeStats, useProgress } from '@/entities/progress';
 import { getGuide, getQuestions } from '@/entities/question';
 import { ResetProgressButton } from '@/features/reset-progress';
@@ -50,7 +50,6 @@ export function ExamPage() {
   const questions = getQuestions(exam.id);
   const ids = questions.map((q) => q.id);
   const stats = computeStats(ids, progress);
-  const days = daysUntil(exam);
 
   return (
     <div className={styles.page} data-subject={exam.id}>
@@ -62,17 +61,16 @@ export function ExamPage() {
       />
 
       <Card className={styles.info}>
+        <ExamTimer exam={exam} />
         <div className={styles.facts}>
-          <span><CalendarDays size={16} aria-hidden /> {formatExamDate(exam)}, {exam.time} · <b>{daysLabel(days)}</b></span>
+          <span><CalendarDays size={16} aria-hidden /> {formatExamDate(exam)}, {exam.time}</span>
           <span><MapPin size={16} aria-hidden /> {exam.room}</span>
           <span><Users size={16} aria-hidden /> {exam.teachers}</span>
         </div>
         <ProgressBar value={stats.percent} label="Выучено" />
         <StatGrid
           items={[
-            { value: stats.total, label: 'всего' },
-            { value: stats.fresh, label: 'новых' },
-            { value: stats.due, label: 'повторить' },
+            { value: stats.total, label: 'вопросов' },
             { value: stats.learned, label: 'выучено' },
           ]}
         />
