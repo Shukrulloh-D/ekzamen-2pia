@@ -7,13 +7,12 @@ import { ALL_EXAMS, routes, type StudyMode } from '@/shared/config/routes';
 import { PageHeader } from '@/shared/ui';
 import { StudySession } from '@/widgets/study-session';
 
-const MODES: readonly StudyMode[] = ['smart', 'mistakes', 'all', 'mixed', 'custom', 'cram'];
+const MODES: readonly StudyMode[] = ['smart', 'mistakes', 'all', 'custom', 'cram'];
 
 const TITLES: Record<StudyMode, string> = {
   smart: 'Учить',
   mistakes: 'Работа над ошибками',
   all: 'Все вопросы',
-  mixed: 'Смешанная тренировка',
   custom: 'Тест',
   cram: 'Последний день',
 };

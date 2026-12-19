@@ -11,3 +11,7 @@
 .hard { border-bottom-color: var(--partial); } .hard .label { color: var(--partial); }
 .good { border-bottom-color: var(--accent); } .good .label { color: var(--accent); }
 .easy { border-bottom-color: var(--good); } .easy .label { color: var(--good); }
+
+/* Мягкий ховер: видно, что сюда можно нажать. */
+.button { transition: transform .15s ease, background .15s ease; }
+@media (hover: hover) { .button:hover { transform: translateY(-2px); background: var(--card-2); } }

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { useRememberStudyRoute } from '@/features/resume-study';
+import { AppFooter } from '@/widgets/app-footer';
 import { AppHeader } from '@/widgets/app-header';
 import styles from './app-layout.module.css';
 
@@ -19,6 +20,7 @@ export function AppLayout() {
       <main className={styles.main}>
         <Outlet />
       </main>
+      <AppFooter />
     </>
   );
 }

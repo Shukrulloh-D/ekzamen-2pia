@@ -8,3 +8,7 @@
 .q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 15px; }
 .meta { font-size: 12px; color: var(--muted); }
 .chevron { flex: none; color: var(--muted); }
+
+/* Мягкий ховер: видно, что сюда можно нажать. */
+.item { transition: padding-left .15s ease; }
+@media (hover: hover) { .item:hover { padding-left: 4px; } .item:hover .chevron { color: var(--accent); } }

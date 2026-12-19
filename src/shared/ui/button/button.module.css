@@ -4,7 +4,12 @@
   font: 600 16px/1.2 var(--font-body); cursor: pointer; text-align: center;
   color: var(--ink); background: var(--card);
 }
-.button:active { opacity: .85; }
+.button { transition: filter .15s ease, transform .15s ease, box-shadow .15s ease; }
+@media (hover: hover) {
+  .button:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 6px 16px rgb(0 0 0 / .25); }
+  .ghost:hover { color: var(--ink); box-shadow: none; }
+}
+.button:active { opacity: .85; transform: none; }
 .wide { display: flex; width: 100%; }
 .primary { background: var(--accent); color: var(--on-accent); }
 .soft { background: var(--accent-soft); color: var(--accent); }

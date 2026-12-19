@@ -57,10 +57,6 @@ export function getActivity(): ActivityState {
   return state;
 }
 
-export function replaceActivity(next: ActivityState) {
-  commit(next);
-}
-
 export function useActivity(): ActivityState {
   return useSyncExternalStore(
     (listener) => {

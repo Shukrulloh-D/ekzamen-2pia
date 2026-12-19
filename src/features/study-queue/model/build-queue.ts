@@ -23,15 +23,13 @@ export function buildQueue(
       return shuffle(pool.filter((q) => records[q.id]?.lastWrong));
     case 'all':
       return shuffle(pool);
-    case 'smart':
-    case 'mixed': {
+    case 'smart': {
       // Сначала то, что пора повторить (самое слабое раньше), потом новое.
       const due = pool
         .filter((q) => records[q.id] && records[q.id].due <= now)
         .sort((a, b) => records[a.id].box - records[b.id].box);
       const fresh = shuffle(pool.filter((q) => !records[q.id]));
-      const queue = [...due, ...fresh].slice(0, SMART_SESSION_SIZE);
-      return config.mode === 'mixed' ? shuffle(queue) : queue;
+      return [...due, ...fresh].slice(0, SMART_SESSION_SIZE);
     }
     case 'cram': {
       // Чем больше ошибок, ниже коробка и дольше не повторял — тем выше в списке. Новые — в конце.
