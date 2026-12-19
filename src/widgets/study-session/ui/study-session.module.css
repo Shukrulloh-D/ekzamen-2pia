@@ -9,3 +9,12 @@
 .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-weight: 700; min-height: 18px; }
 .subject { color: var(--subject-ink, var(--ink)); background: var(--accent-soft); padding: 1px 8px; border-radius: 99px; }
 .again { color: var(--bad); }
+.meta { align-items: center; }
+.spacer { flex: 1; }
+.flag {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted); font: 600 13px var(--font-body);
+}
+.flagOn { border-color: var(--partial); color: var(--partial); background: var(--partial-soft); }
+.clock { display: inline-flex; align-items: center; gap: 4px; font: 700 14px var(--font-mono); color: var(--ink); }
+.clockLow { color: var(--bad); }

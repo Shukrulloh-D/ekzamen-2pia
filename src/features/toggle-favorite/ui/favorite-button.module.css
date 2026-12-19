@@ -1,0 +1,5 @@
+.button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; cursor: pointer;
+  border: 1px solid transparent; background: none; color: var(--muted); font: 600 14px var(--font-body);
+}
+.active { color: var(--partial); }

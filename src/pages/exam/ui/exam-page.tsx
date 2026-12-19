@@ -1,12 +1,13 @@
 import {
-  BookOpen, CalendarDays, CircleAlert, Layers, ListChecks, MapPin, Repeat, ScrollText, Sparkles, Ticket, Users,
+  BookOpen, CalendarDays, Flame, CircleAlert, Layers, ListChecks, MapPin, Repeat, ScrollText, Sparkles, Ticket, Users,
   type LucideIcon,
 } from 'lucide-react';
 import { Link, Navigate } from 'react-router';
-import { ExamIcon, ExamTimer, formatExamDate, useExamParam, type Exam } from '@/entities/exam';
+import { daysUntil, ExamIcon, ExamTimer, formatExamDate, useExamParam, type Exam } from '@/entities/exam';
 import { computeStats, useProgress } from '@/entities/progress';
 import { getGuide, getQuestions } from '@/entities/question';
 import { ResetProgressButton } from '@/features/reset-progress';
+import { CRAM_SESSION_SIZE } from '@/features/study-queue';
 import { routes } from '@/shared/config/routes';
 import { cn } from '@/shared/lib';
 import { Card, EmptyState, PageHeader, ProgressBar, StatGrid } from '@/shared/ui';
@@ -85,6 +86,15 @@ export function ExamPage() {
         <>
           {questions.length < 5 && (
             <p className={styles.warn}><CircleAlert size={16} aria-hidden /> Пока тут только пример. Настоящие вопросы добавим, как только будет список.</p>
+          )}
+          {daysUntil(exam) >= 0 && daysUntil(exam) <= 3 && (
+            <Link to={routes.study(exam.id, 'cram')} className={styles.cram}>
+              <Flame size={22} aria-hidden />
+              <span>
+                <b>Последний день</b>
+                <span className={styles.cramHint}>{CRAM_SESSION_SIZE} самых важных: ошибки, слабые и давно не повторённые</span>
+              </span>
+            </Link>
           )}
           <nav className={styles.actions} aria-label="Режимы подготовки">
             {actionsFor(exam, stats.mistakes, Boolean(getGuide(exam.id))).map((action) => (

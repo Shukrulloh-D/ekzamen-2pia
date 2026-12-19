@@ -1,8 +1,11 @@
 import { ArrowUp, CircleCheck, Eye, EyeOff, Lightbulb } from 'lucide-react';
 import { useDeferredValue, useState } from 'react';
+import { Link } from 'react-router';
 import { useProgress } from '@/entities/progress';
 import type { TestItem } from '@/entities/question';
 import { matchesQuery, SearchInput } from '@/features/search-questions';
+import { FavoriteButton } from '@/features/toggle-favorite';
+import { routes } from '@/shared/config/routes';
 import { cn, plural } from '@/shared/lib';
 import { Segmented, type SegmentedOption } from '@/shared/ui';
 import styles from './answer-sheet.module.css';
@@ -39,8 +42,9 @@ export function AnswerSheet({ questions }: { questions: TestItem[] }) {
         {visible.map((q) => (
           <li key={q.id} className={styles.item} id={q.id}>
             <div className={styles.qRow}>
-              <span className={cn(styles.num, progress.records[q.id]?.lastWrong && styles.numWrong)}>{q.n}</span>
-              <span className={styles.q}>{q.q}</span>
+              <Link to={routes.topic(q.examId, q.id)} className={cn(styles.num, progress.records[q.id]?.lastWrong && styles.numWrong)} aria-label={`Открыть вопрос ${q.n}`}>{q.n}</Link>
+              <Link to={routes.topic(q.examId, q.id)} className={styles.q}>{q.q}</Link>
+              <FavoriteButton questionId={q.id} />
             </div>
             {view === 'full' ? (
               <ul className={styles.options}>

@@ -4,7 +4,7 @@ import { readJson, writeJson } from '@/shared/lib';
 
 const KEY = 'ekz2pia-last-route-v1';
 /** Какие страницы считаются «местом обучения», куда можно вернуться. */
-const STUDY_PAGES = /^\/(study|notes|ticket|answers|test)\//;
+const STUDY_PAGES = /^\/(study|notes|ticket|answers|test|topic)\//;
 
 /** Запоминает последнюю учебную страницу (вызывается один раз в layout). */
 export function useRememberStudyRoute() {

@@ -3,4 +3,8 @@
   max-width: var(--page-w); margin: 0 auto; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px;
 }
-.logo { font: 700 18px var(--font-body); white-space: nowrap; }
+.logo { font: 700 17px var(--font-body); white-space: nowrap; }
+@media (max-width: 400px) { .logo { font-size: 15px; } }
+.right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.stats { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--muted); }
+.stats:hover { color: var(--ink); background: var(--card); }

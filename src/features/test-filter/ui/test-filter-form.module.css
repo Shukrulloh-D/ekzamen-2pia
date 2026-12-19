@@ -6,3 +6,4 @@
   width: 90px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
   font: 16px var(--font-body);
 }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }

@@ -5,9 +5,11 @@ import { AnswersPage } from '@/pages/answers';
 import { ExamPage } from '@/pages/exam';
 import { HomePage } from '@/pages/home';
 import { NotesPage } from '@/pages/notes';
+import { StatsPage } from '@/pages/stats';
 import { StudyPage } from '@/pages/study';
 import { TestSetupPage } from '@/pages/test-setup';
 import { TicketPage } from '@/pages/ticket';
+import { TopicPage } from '@/pages/topic';
 import { AppLayout } from './layout/app-layout';
 import { useServiceWorker } from './pwa/use-service-worker';
 
@@ -27,6 +29,8 @@ export function App() {
           {/* Старый адрес конспекта из первой версии сайта. */}
           <Route path="read/:examId" element={<LegacyNotesRedirect />} />
           <Route path="ticket/:examId" element={<TicketPage />} />
+          <Route path="topic/:examId/:questionId" element={<TopicPage />} />
+          <Route path="stats" element={<StatsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
