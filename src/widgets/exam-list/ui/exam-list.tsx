@@ -1,4 +1,4 @@
-import { Play, RotateCw } from 'lucide-react';
+import { CalendarDays, MapPin, Play, RotateCw } from 'lucide-react';
 import { Link } from 'react-router';
 import { daysUntil, ExamIcon, exams, type Exam } from '@/entities/exam';
 import { computeStats, useProgress } from '@/entities/progress';
@@ -33,7 +33,12 @@ function ExamTile({ exam }: { exam: Exam }) {
       <Link to={routes.exam(exam.id)} className={styles.open}>
         <div className={styles.icon}><ExamIcon examId={exam.id} size={22} /></div>
         <div className={styles.name}>{exam.name}</div>
-        <div className={styles.when}>{shortDate} · {shortDays(days)}</div>
+        <div className={styles.when}>
+          <CalendarDays size={13} aria-hidden /> {shortDate}, {exam.time}
+        </div>
+        <div className={styles.when}>
+          <MapPin size={13} aria-hidden /> {exam.room} · {shortDays(days)}
+        </div>
         <div className={styles.bottom}>
           <div className={styles.statsRow}>
             <b className={styles.percent}>{stats.mastery}%</b>

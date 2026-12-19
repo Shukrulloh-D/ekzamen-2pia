@@ -1,11 +1,17 @@
-/* Плашка в синей шапке. Чем ближе экзамен, тем она краснее. */
+/* «Будильник» в шапке. Чем ближе экзамен, тем он краснее. */
+.root { position: relative; min-width: 0; }
 .chip {
-  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
-  padding: 5px 10px; border-radius: 99px; font: 500 13px/1.2 var(--font-body); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%;
+  padding: 5px 10px; border: 0; border-radius: 99px; cursor: pointer;
+  font: 500 13px/1.2 var(--font-body); white-space: nowrap;
   background: var(--accent-soft); color: var(--accent);
+  transition: transform .15s ease, filter .15s ease;
 }
+@media (hover: hover) { button.chip:hover { transform: translateY(-1px); filter: brightness(1.12); } }
 .name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .when { font-weight: 700; font-variant-numeric: tabular-nums; }
+.chevron { flex: none; transition: transform .2s ease; }
+.flip { transform: rotate(180deg); }
 .calm { background: var(--accent-soft); color: var(--accent); }
 .soon { background: #f2c14e; color: #2a1d00; }
 .close { background: #f08a4b; color: #2a1200; }
@@ -16,6 +22,15 @@
 }
 @media (max-width: 400px) { .chip { font-size: 12px; padding: 5px 8px; } }
 
-
-.chip { transition: transform .15s ease, filter .15s ease; }
-@media (hover: hover) { a.chip:hover { transform: translateY(-1px); filter: brightness(1.12); } }
+.menu {
+  position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; min-width: 260px; width: max-content; max-width: calc(100vw - 32px);
+  padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  box-shadow: 0 16px 40px rgb(0 0 0 / .45); animation: drop .15s ease;
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; font-size: 14px; transition: background .15s ease; }
+.row:hover { background: var(--card-2); }
+.rowName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { flex: none; width: 10px; height: 10px; padding: 0; border-radius: 50%; animation: none; }
+.dot.calm { background: var(--accent); }
+.row .when { margin-left: 16px; }
