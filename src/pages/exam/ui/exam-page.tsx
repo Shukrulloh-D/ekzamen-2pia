@@ -65,7 +65,7 @@ function actionsFor(exam: Exam, mistakes: number, hasGuide: boolean): Action[] {
         to: routes.testSetup(id),
         icon: ListChecks,
         title: "Тест",
-        hint: "Сам выбираешь, сколько вопросов и какие, как в Ассистенте. Обычно 20 норм — выбрал и погнал",
+        hint: "Сам выбираешь, сколько вопросов и какие, как в Ассистенте. Обычно 20 норм — выбрал и ебашишь",
       },
       {
         to: routes.answers(id),
