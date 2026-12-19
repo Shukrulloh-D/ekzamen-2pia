@@ -29,3 +29,4 @@
 }
 .legend { font-weight: 500; }
 .legendDot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--bad); vertical-align: -1px; }
+.explain summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }

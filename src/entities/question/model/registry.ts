@@ -1,20 +1,21 @@
 import type { ExamId } from '@/entities/exam';
 import { databasesQuestions } from '../content/databases';
 import { philosophyQuestions } from '../content/philosophy';
+import { philosophyExplanations } from '../content/philosophy-explain';
 import { programmingCppQuestions } from '../content/programming-cpp';
 import { programmingGuide } from '../content/programming-guide';
 import { programmingVbQuestions } from '../content/programming-vb';
 import { webQuestions } from '../content/web';
-import type { Question, TestQuestion, TradQuestion } from './types';
+import type { Explanation, Question, TestQuestion, TradQuestion } from './types';
 
-const asTest = (examId: ExamId, list: TestQuestion[]): Question[] =>
-  list.map((q) => ({ ...q, kind: 'test', examId }));
+const asTest = (examId: ExamId, list: TestQuestion[], explanations: Record<number, Explanation> = {}): Question[] =>
+  list.map((q) => ({ ...q, kind: 'test', examId, explanation: q.n ? explanations[q.n] : undefined }));
 const asTrad = (examId: ExamId, list: TradQuestion[]): Question[] =>
   list.map((q) => ({ ...q, kind: 'trad', examId }));
 
 /** Банк вопросов по предметам. Новый предмет: файл в content/ + строка здесь. */
 const BANK: Record<ExamId, Question[]> = {
-  philosophy: asTest('philosophy', philosophyQuestions),
+  philosophy: asTest('philosophy', philosophyQuestions, philosophyExplanations),
   programming: asTrad('programming', [...programmingVbQuestions, ...programmingCppQuestions]),
   web: asTest('web', webQuestions),
   databases: asTrad('databases', databasesQuestions),
