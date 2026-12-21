@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, CircleCheck, Eye, Lightbulb, Mic } from 'luc
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { ExamIcon, useExamParam } from '@/entities/exam';
-import { AnswerBody, ExplanationBox, getQuestions, questionLabel, RichText } from '@/entities/question';
+import { AnswerBody, CodeBlock, ExplanationBox, getQuestions, questionLabel, RichText } from '@/entities/question';
 import { FavoriteButton } from '@/features/toggle-favorite';
 import { routes } from '@/shared/config/routes';
 import { Button, Card, PageHeader } from '@/shared/ui';
@@ -43,6 +43,7 @@ export function TopicPage() {
       </div>
 
       <h2 className={styles.question}>{question.q}</h2>
+      {question.kind === 'test' && question.code && <CodeBlock code={question.code} />}
 
       {recall && !revealed && (
         <Card className={styles.recall}>

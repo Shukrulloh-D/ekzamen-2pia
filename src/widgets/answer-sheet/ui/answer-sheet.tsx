@@ -31,7 +31,7 @@ export function AnswerSheet({ questions }: { questions: TestItem[] }) {
 
   return (
     <div className={styles.sheet}>
-      <SearchInput value={query} onChange={setQuery} placeholder="Номер или слово: Кант, буддизм, 120…" />
+      <SearchInput value={query} onChange={setQuery} placeholder={questions[0]?.examId === 'web' ? 'Номер или слово: padding, form, 21…' : 'Номер или слово: Кант, буддизм, 120…'} />
       <Segmented label="Вид" options={VIEW_OPTIONS} value={view} onChange={setView} />
       <div className={styles.count}>
         {visible.length} {plural(visible.length, 'вопрос', 'вопроса', 'вопросов')}

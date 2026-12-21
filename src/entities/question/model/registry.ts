@@ -1,11 +1,14 @@
 import type { ExamId } from '@/entities/exam';
-import { databasesQuestions } from '../content/databases';
+import { databasesIntroQuestions } from '../content/databases';
+import { databasesGuide } from '../content/databases-guide';
+import { databasesTheoryQuestions } from '../content/databases-theory';
 import { philosophyQuestions } from '../content/philosophy';
 import { philosophyExplanations } from '../content/philosophy-explain';
 import { programmingCppQuestions } from '../content/programming-cpp';
 import { programmingGuide } from '../content/programming-guide';
 import { programmingVbQuestions } from '../content/programming-vb';
 import { webQuestions } from '../content/web';
+import { webExplanations } from '../content/web-explain';
 import type { Explanation, Question, TestQuestion, TradQuestion } from './types';
 
 const asTest = (examId: ExamId, list: TestQuestion[], explanations: Record<number, Explanation> = {}): Question[] =>
@@ -17,13 +20,14 @@ const asTrad = (examId: ExamId, list: TradQuestion[]): Question[] =>
 const BANK: Record<ExamId, Question[]> = {
   philosophy: asTest('philosophy', philosophyQuestions, philosophyExplanations),
   programming: asTrad('programming', [...programmingVbQuestions, ...programmingCppQuestions]),
-  web: asTest('web', webQuestions),
-  databases: asTrad('databases', databasesQuestions),
+  web: asTest('web', webQuestions, webExplanations),
+  databases: asTrad('databases', [...databasesIntroQuestions, ...databasesTheoryQuestions]),
 };
 
 /** Советы «как готовиться и сдавать» по предмету. */
 const GUIDES: Partial<Record<ExamId, string>> = {
   programming: programmingGuide,
+  databases: databasesGuide,
 };
 
 export function getQuestions(examId: ExamId): Question[] {

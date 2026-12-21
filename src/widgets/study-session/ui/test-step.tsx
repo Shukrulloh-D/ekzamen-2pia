@@ -1,6 +1,6 @@
 import { ArrowRight, CircleCheck, CircleX, Lightbulb } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { ExplanationBox, type TestItem } from '@/entities/question';
+import { CodeBlock, ExplanationBox, type TestItem } from '@/entities/question';
 import type { CheckMode } from '@/features/study-queue';
 import { cn, shuffle } from '@/shared/lib';
 import { Button } from '@/shared/ui';
@@ -41,6 +41,7 @@ export function TestStep({ question, check, onDone }: TestStepProps) {
   return (
     <div className={styles.step}>
       <h2 className={styles.question}>{question.q}</h2>
+      {question.code && <CodeBlock code={question.code} />}
 
       <div className={styles.options}>
         {order.map((index, position) => {

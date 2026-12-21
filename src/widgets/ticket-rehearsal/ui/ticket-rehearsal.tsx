@@ -10,13 +10,17 @@ import styles from './ticket-rehearsal.module.css';
 
 const PREP_SECONDS = 20 * 60;
 
-/** Билет: по одному вопросу из каждого раздела (VB, C++) + задача без номера. */
+/**
+ * Билет: два вопроса из разных разделов (программирование: VB + C++, БД: два случайных раздела из восьми)
+ * + задача без номера, если задачи есть.
+ */
 function drawTicket(questions: TradItem[]): TradItem[] {
   const theory = questions.filter((q) => q.n);
   const tasks = questions.filter((q) => !q.n);
-  const parts = [...new Set(theory.map((q) => q.part))];
+  const parts = shuffle([...new Set(theory.map((q) => q.part))]).slice(0, 2);
   let picked = parts.map((part) => shuffle(theory.filter((q) => q.part === part))[0]);
   if (picked.length < 2) picked = shuffle(theory).slice(0, 2);
+  picked.sort((a, b) => (a.n ?? 0) - (b.n ?? 0));
   if (tasks.length) picked.push(shuffle(tasks)[0]);
   return picked;
 }

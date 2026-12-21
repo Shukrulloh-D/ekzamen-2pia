@@ -4,3 +4,4 @@ export { partTitle, questionLabel } from './lib/label';
 export { AnswerBody } from './ui/answer-body';
 export { RichText } from './ui/rich-text';
 export { ExplanationBox } from './ui/explanation-box';
+export { CodeBlock } from './ui/code-block';
