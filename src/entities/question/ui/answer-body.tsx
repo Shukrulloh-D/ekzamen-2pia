@@ -1,14 +1,21 @@
-import { Code2, HelpCircle, MessageCircle } from 'lucide-react';
+import { Code2, HelpCircle, Lightbulb, MessageCircle } from 'lucide-react';
 import { diagrams } from '../content/diagrams';
 import type { TradQuestion } from '../model/types';
 import styles from './answer-body.module.css';
 import { RichText } from './rich-text';
 
-/** Развёрнутый ответ на билет: с чего начать → схема → ответ → код → доп. вопросы. */
+/** Развёрнутый ответ на билет: по-простому → с чего начать → схема → ответ → код → доп. вопросы. */
 export function AnswerBody({ question }: { question: TradQuestion }) {
   const diagram = question.img ? diagrams[question.img] : undefined;
   return (
     <div className={styles.body}>
+      {question.simple && (
+        <section className={styles.simple}>
+          <div className={styles.label}><Lightbulb size={16} aria-hidden /> Если по-простому</div>
+          <RichText text={question.simple} />
+        </section>
+      )}
+
       {question.short && (
         <section className={styles.say}>
           <div className={styles.label}><MessageCircle size={16} aria-hidden /> Начни ответ так</div>
