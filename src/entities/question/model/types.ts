@@ -32,6 +32,8 @@ export interface TradQuestion {
   /** Раздел: «VB», «C++», «Задача». */
   part?: string;
   q: string;
+  /** «Если по-простому»: суть на пальцах, чтобы понять (подставляется из *-explain.ts). */
+  simple?: string;
   /** С чего начать ответ — 2–4 предложения. */
   short?: string;
   /** Основной ответ. */
