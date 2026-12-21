@@ -6,6 +6,8 @@ export interface TestQuestion {
   /** Номер вопроса в списке преподавателя. */
   n?: number;
   q: string;
+  /** Кусок кода к вопросу (показывается отдельным блоком под вопросом). */
+  code?: string;
   options: string[];
   answer: number;
   explain?: string;

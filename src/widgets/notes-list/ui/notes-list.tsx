@@ -28,7 +28,7 @@ export function NotesList({ questions, guide }: NotesListProps) {
         </details>
       )}
 
-      <SearchInput value={query} onChange={setQuery} placeholder="Номер или слово: массив, for, класс…" />
+      <SearchInput value={query} onChange={setQuery} placeholder={questions[0]?.examId === 'databases' ? 'Номер или слово: ключ, 3НФ, запрос…' : 'Номер или слово: массив, for, класс…'} />
 
       {visible.length === 0 && <EmptyState emoji="🔍" title="Ничего не нашлось">Попробуй другое слово или номер билета.</EmptyState>}
 

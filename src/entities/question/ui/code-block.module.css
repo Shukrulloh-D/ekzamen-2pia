@@ -1,0 +1,5 @@
+.code {
+  margin: 0; padding: 14px; border-radius: var(--radius); overflow-x: auto;
+  background: #0a0e14; color: #e6edf3; font: 14px/1.5 var(--font-mono); white-space: pre;
+  box-shadow: inset 0 0 0 2px #2c2638; text-align: left;
+}
