@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, CircleCheck, Eye, Lightbulb, Mic } from 'luc
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { ExamIcon, useExamParam } from '@/entities/exam';
-import { AnswerBody, CodeBlock, ExplanationBox, getQuestions, questionLabel, RichText } from '@/entities/question';
+import { AnswerBody, CodeBlock, ExplanationBox, getQuestions, questionLabel, RichText, WithYears } from '@/entities/question';
 import { FavoriteButton } from '@/features/toggle-favorite';
 import { routes } from '@/shared/config/routes';
 import { Button, Card, PageHeader } from '@/shared/ui';
@@ -57,12 +57,12 @@ export function TopicPage() {
           <AnswerBody question={question} />
         ) : (
           <div className={styles.testAnswer}>
-            <div className={styles.correct}><CircleCheck size={18} /> {question.options[question.answer]}</div>
-            {question.explanation ? <ExplanationBox explanation={question.explanation} /> : question.explain && <RichText text={question.explain} />}
+            <div className={styles.correct}><CircleCheck size={18} /> <span><WithYears text={question.options[question.answer]} /></span></div>
+            {question.explanation ? <ExplanationBox explanation={question.explanation} known={question.options[question.answer]} /> : question.explain && <RichText text={question.explain} />}
             {question.note && <div className={styles.note}><Lightbulb size={16} /> <span>{question.note}</span></div>}
             <details className={styles.others}>
               <summary>Остальные варианты</summary>
-              <ul>{question.options.map((o, i) => i !== question.answer && <li key={i}>{o}</li>)}</ul>
+              <ul>{question.options.map((o, i) => i !== question.answer && <li key={i}><WithYears text={o} /></li>)}</ul>
             </details>
           </div>
         )

@@ -2,7 +2,7 @@ import { ArrowUp, CircleCheck, Eye, EyeOff, Lightbulb } from 'lucide-react';
 import { useDeferredValue, useState } from 'react';
 import { Link } from 'react-router';
 import { useProgress } from '@/entities/progress';
-import { ExplanationBox, type TestItem } from '@/entities/question';
+import { ExplanationBox, WithYears, type TestItem } from '@/entities/question';
 import { matchesQuery, SearchInput } from '@/features/search-questions';
 import { FavoriteButton } from '@/features/toggle-favorite';
 import { routes } from '@/shared/config/routes';
@@ -43,7 +43,7 @@ export function AnswerSheet({ questions }: { questions: TestItem[] }) {
           <li key={q.id} className={styles.item} id={q.id}>
             <div className={styles.qRow}>
               <Link to={routes.topic(q.examId, q.id)} className={cn(styles.num, progress.records[q.id]?.lastWrong && styles.numWrong)} aria-label={`Открыть вопрос ${q.n}`}>{q.n}</Link>
-              <Link to={routes.topic(q.examId, q.id)} className={styles.q}>{q.q}</Link>
+              <Link to={routes.topic(q.examId, q.id)} className={styles.q}><WithYears text={q.q} /></Link>
               <FavoriteButton questionId={q.id} />
             </div>
             {view === 'full' ? (
@@ -51,7 +51,7 @@ export function AnswerSheet({ questions }: { questions: TestItem[] }) {
                 {q.options.map((option, i) => (
                   <li key={i} className={cn(styles.option, i === q.answer && styles.correct)}>
                     <span className={styles.letter}>{LETTERS[i]}</span>
-                    <span>{option}</span>
+                    <span><WithYears text={option} known={q.q} /></span>
                     {i === q.answer && <CircleCheck size={18} className={styles.check} aria-label="правильный ответ" />}
                   </li>
                 ))}
@@ -59,13 +59,13 @@ export function AnswerSheet({ questions }: { questions: TestItem[] }) {
             ) : (
               <div className={cn(styles.option, styles.correct)}>
                 <CircleCheck size={18} aria-hidden />
-                <span>{q.options[q.answer]}</span>
+                <span><WithYears text={q.options[q.answer]} known={q.q} /></span>
               </div>
             )}
             {q.explanation && view === 'full' && (
               <details className={styles.explain}>
                 <summary>Объяснение простыми словами</summary>
-                <ExplanationBox explanation={q.explanation} />
+                <ExplanationBox explanation={q.explanation} known={[q.q, ...q.options].join('\n')} />
               </details>
             )}
             {q.note && (

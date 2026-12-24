@@ -24,9 +24,15 @@
 }
 .cram svg { color: var(--bad); flex: none; }
 .cram b { display: block; }
+.cheats {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radius);
+  background: var(--subject-soft); border: 1px solid var(--line); color: var(--ink);
+}
+.cheats svg { color: var(--subject); flex: none; }
+.cheats b { display: block; }
 .cramHint { font-size: 13px; color: var(--muted); }
 
 /* Мягкий ховер: видно, что сюда можно нажать. */
-.action, .cram { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
-@media (hover: hover) { .action:hover, .cram:hover { border-color: var(--subject); transform: translateY(-2px); box-shadow: 0 10px 28px rgb(0 0 0 / .35); } }
+.action, .cram, .cheats { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+@media (hover: hover) { .action:hover, .cram:hover, .cheats:hover { border-color: var(--subject); transform: translateY(-2px); box-shadow: 0 10px 28px rgb(0 0 0 / .35); } }
 .action:active { transform: none; opacity: .85; }

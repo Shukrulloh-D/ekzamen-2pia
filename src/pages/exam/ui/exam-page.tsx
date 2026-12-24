@@ -5,6 +5,7 @@ import {
   CircleAlert,
   Layers,
   ListChecks,
+  Lightbulb,
   MapPin,
   Repeat,
   ScrollText,
@@ -21,7 +22,7 @@ import {
   type Exam,
 } from "@/entities/exam";
 import { computeStats, useProgress } from "@/entities/progress";
-import { getGuide, getQuestions } from "@/entities/question";
+import { getCheats, getGuide, getQuestions } from "@/entities/question";
 import { ResetProgressButton } from "@/features/reset-progress";
 import { CRAM_SESSION_SIZE } from "@/features/study-queue";
 import { routes } from "@/shared/config/routes";
@@ -181,6 +182,19 @@ export function ExamPage() {
               ),
             )}
           </nav>
+          {getCheats(exam.id).length > 0 && (
+            <Link to={routes.cheats(exam.id)} className={styles.cheats}>
+              <Lightbulb size={22} aria-hidden />
+              <span>
+                <b>Шпаргалка</b>
+                <span className={styles.cramHint}>
+                  {exam.id === "philosophy"
+                    ? "Кто что сказал, кто когда жил и что легко перепутать"
+                    : "Самое важное коротко и что легко перепутать"}
+                </span>
+              </span>
+            </Link>
+          )}
         </>
       )}
 
