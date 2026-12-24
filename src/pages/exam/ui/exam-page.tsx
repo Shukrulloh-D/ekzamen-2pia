@@ -1,40 +1,14 @@
-import {
-  BookOpen,
-  CalendarDays,
-  Flame,
-  CircleAlert,
-  Layers,
-  ListChecks,
-  MapPin,
-  Repeat,
-  ScrollText,
-  Sparkles,
-  Ticket,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import { Link, Navigate } from "react-router";
-import {
-  daysUntil,
-  ExamIcon,
-  formatExamDate,
-  useExamParam,
-  type Exam,
-} from "@/entities/exam";
-import { computeStats, useProgress } from "@/entities/progress";
-import { getGuide, getQuestions } from "@/entities/question";
-import { ResetProgressButton } from "@/features/reset-progress";
-import { CRAM_SESSION_SIZE } from "@/features/study-queue";
-import { routes } from "@/shared/config/routes";
-import { cn } from "@/shared/lib";
-import {
-  Card,
-  EmptyState,
-  PageHeader,
-  ProgressBar,
-  StatGrid,
-} from "@/shared/ui";
-import styles from "./exam-page.module.css";
+import { BookOpen, ListChecks, Play, Repeat, ScrollText, Ticket, Zap, type LucideIcon } from 'lucide-react';
+import { Link, Navigate } from 'react-router';
+import { formatExamDate, useExamParam, type Exam } from '@/entities/exam';
+import { computeStats, useProgress } from '@/entities/progress';
+import { getQuestions } from '@/entities/question';
+import { ResetProgressButton } from '@/features/reset-progress';
+import { routes } from '@/shared/config/routes';
+import { cn } from '@/shared/lib';
+import { Card, LinkButton, PageHeader, ProgressBar } from '@/shared/ui';
+import { ThemeList } from '@/widgets/theme-list';
+import styles from './exam-page.module.css';
 
 interface Action {
   to: string;
@@ -44,57 +18,26 @@ interface Action {
   disabled?: boolean;
 }
 
-function actionsFor(exam: Exam, mistakes: number, hasGuide: boolean): Action[] {
+function actionsFor(exam: Exam, mistakes: number): Action[] {
   const id = exam.id;
   const mistakesAction: Action = {
-    to: routes.study(id, "mistakes"),
+    to: routes.study(id, 'mistakes'),
     icon: Repeat,
-    title: `Ошибки (${mistakes})`,
-    hint: mistakes ? "Вопросы, где ты ошибся. Добей их" : "Ошибок пока нет, красава",
+    title: 'Ошибки',
+    hint: mistakes ? `Добей их: ${mistakes}` : 'Пока нет, красава',
     disabled: mistakes === 0,
   };
-  if (exam.type === "test") {
+  if (exam.type === 'test') {
     return [
-      {
-        to: routes.study(id, "smart"),
-        icon: Sparkles,
-        title: "Учить",
-        hint: "По 20 вопросов за раз. Ошибся — вопрос будет попадаться чаще, ответил верно — реже",
-      },
-      {
-        to: routes.testSetup(id),
-        icon: ListChecks,
-        title: "Тест",
-        hint: "Сам выбираешь, сколько вопросов и какие, как в Ассистенте. Обычно 20 норм — выбрал и ебашишь",
-      },
-      {
-        to: routes.answers(id),
-        icon: ScrollText,
-        title: "Все ответы",
-        hint: "Все вопросы сразу с правильными ответами. Листай или ищи по слову",
-      },
+      { to: routes.testSetup(id), icon: ListChecks, title: 'Пробный тест', hint: 'Без подсказок, оценка в конце' },
       mistakesAction,
+      { to: routes.cheats(id), icon: Zap, title: 'Шпаргалка', hint: 'Самое важное коротко' },
+      { to: routes.answers(id), icon: ScrollText, title: 'Все ответы', hint: 'Листай или ищи по слову' },
     ];
   }
   return [
-    {
-      to: routes.notes(id),
-      icon: BookOpen,
-      title: "Конспект",
-      hint: hasGuide ? "Ответы на 52 вопроса, 12 задачек и советы" : "Все ответы",
-    },
-    {
-      to: routes.study(id, "smart"),
-      icon: Layers,
-      title: "Карточки",
-      hint: "Вспомни ответ сам, потом открой и сверь",
-    },
-    {
-      to: routes.ticket(id),
-      icon: Ticket,
-      title: "Билет",
-      hint: "Как на экзамене: случайный билет из 3 вопросов, отвечаешь сам",
-    },
+    { to: routes.notes(id), icon: BookOpen, title: 'Конспект', hint: 'Ответы на все вопросы' },
+    { to: routes.ticket(id), icon: Ticket, title: 'Билет', hint: 'Случайный, как на экзамене' },
     mistakesAction,
   ];
 }
@@ -104,91 +47,45 @@ export function ExamPage() {
   const progress = useProgress();
   if (!exam) return <Navigate to={routes.home()} replace />;
 
-  const questions = getQuestions(exam.id);
-  const ids = questions.map((q) => q.id);
+  const ids = getQuestions(exam.id).map((q) => q.id);
   const stats = computeStats(ids, progress);
+  const started = stats.fresh < stats.total;
 
   return (
     <div className={styles.page} data-subject={exam.id}>
-      <PageHeader
-        title={exam.name}
-        backTo={routes.home()}
-        icon={<ExamIcon examId={exam.id} size={24} />}
-        subtitle={exam.type === "test" ? "Тест" : "Билеты"}
-      />
+      <PageHeader title={exam.name} subtitle={`${formatExamDate(exam)}, ${exam.time}, ${exam.room}`} backTo={routes.home()} />
 
-      <Card className={styles.info}>
-        <div className={styles.facts}>
-          <span>
-            <CalendarDays size={16} aria-hidden /> {formatExamDate(exam)},{" "}
-            {exam.time}
-          </span>
-          <span>
-            <MapPin size={16} aria-hidden /> {exam.room}
-          </span>
-          <span>
-            <Users size={16} aria-hidden /> {exam.teachers}
-          </span>
-        </div>
+      <Card className={styles.main}>
+        <div className={styles.known}>Знаешь <b>{stats.learned}</b> из {stats.total}</div>
         <ProgressBar value={stats.mastery} label="Освоено" />
-        <StatGrid
-          items={[
-            { value: stats.total, label: "вопросов" },
-            { value: stats.learned, label: "выучено" },
-            { value: `${stats.mastery}%`, label: "освоено" },
-          ]}
-        />
+        <LinkButton to={routes.study(exam.id, 'smart')} wide icon={<Play size={18} />}>
+          {started ? 'Учить дальше' : 'Начать учить'}
+        </LinkButton>
+        <p className={styles.hint}>
+          {exam.type === 'test'
+            ? 'По 20 вопросов за подход. Где ошибся, вернётся скорее.'
+            : 'По 20 карточек. Вспомни ответ сам, потом открой и сверь.'}
+        </p>
       </Card>
 
-      {questions.length === 0 ? (
-        <EmptyState emoji="🗂️" title="Вопросов пока нет">
-          Как только появится список вопросов, они окажутся здесь.
-        </EmptyState>
-      ) : (
-        <>
-          {questions.length < 5 && (
-            <p className={styles.warn}>
-              <CircleAlert size={16} aria-hidden /> Пока тут только пример.
-              Настоящие вопросы добавим, как только будет список.
-            </p>
-          )}
-          {daysUntil(exam) >= 0 && daysUntil(exam) <= 3 && (
-            <Link to={routes.study(exam.id, "cram")} className={styles.cram}>
-              <Flame size={22} aria-hidden />
-              <span>
-                <b>Последний день</b>
-                <span className={styles.cramHint}>
-                  {CRAM_SESSION_SIZE} самых важных: ошибки, слабые и давно не
-                  повторённые
-                </span>
-              </span>
-            </Link>
-          )}
-          <nav className={styles.actions} aria-label="Режимы подготовки">
-            {actionsFor(exam, stats.mistakes, Boolean(getGuide(exam.id))).map(
-              (action) => (
-                <Link
-                  key={action.title}
-                  to={action.to}
-                  className={cn(
-                    styles.action,
-                    action.disabled && styles.disabled,
-                  )}
-                  aria-disabled={action.disabled || undefined}
-                >
-                  <span className={styles.actionIcon}>
-                    <action.icon size={22} aria-hidden />
-                  </span>
-                  <span className={styles.actionTitle}>{action.title}</span>
-                  <span className={styles.actionHint}>{action.hint}</span>
-                </Link>
-              ),
-            )}
-          </nav>
-        </>
-      )}
+      <nav className={styles.actions} aria-label="Режимы подготовки">
+        {actionsFor(exam, stats.mistakes).map((action) => (
+          <Link
+            key={action.title}
+            to={action.to}
+            className={cn(styles.action, action.disabled && styles.disabled)}
+            aria-disabled={action.disabled || undefined}
+            tabIndex={action.disabled ? -1 : undefined}
+          >
+            <action.icon size={22} className={styles.actionIcon} aria-hidden />
+            <span className={styles.actionTitle}>{action.title}</span>
+            <span className={styles.actionHint}>{action.hint}</span>
+          </Link>
+        ))}
+      </nav>
 
-      <ResetProgressButton subjectName={exam.name} questionIds={ids} />
+      <ThemeList examId={exam.id} />
+      {started && <ResetProgressButton subjectName={exam.name} questionIds={ids} />}
     </div>
   );
 }

@@ -11,5 +11,4 @@ export interface Exam {
   time: string;
   room: string;
   type: ExamType;
-  teachers: string;
 }

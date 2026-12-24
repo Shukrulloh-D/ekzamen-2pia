@@ -62,7 +62,7 @@ function NoteItem({ question }: { question: TradItem }) {
         <div className={styles.body}>
           <AnswerBody question={question} />
           <Link to={routes.topic(question.examId, question.id)} className={styles.open}>
-            <Maximize2 size={14} /> Открыть отдельно: «Понять тему» и «Расскажи преподавателю»
+            <Maximize2 size={14} /> Открыть отдельно и рассказать вслух
           </Link>
         </div>
       )}

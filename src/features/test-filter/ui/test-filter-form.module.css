@@ -6,4 +6,5 @@
   width: 90px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
   font: 16px var(--font-body);
 }
-.hint { margin: 0; font-size: 13px; color: var(--muted); }
+.more summary { padding: 8px 2px; cursor: pointer; color: var(--muted); font-size: 15px; }
+.moreBody { display: grid; gap: 18px; padding: 10px 2px; }

@@ -4,7 +4,7 @@ import styles from './grade-buttons.module.css';
 
 const GRADES: Array<{ grade: Grade; label: string; hint: string }> = [
   { grade: 'again', label: 'Не знал', hint: 'сейчас' },
-  { grade: 'hard', label: 'Сложно', hint: '6 ч' },
+  { grade: 'hard', label: 'Сложно', hint: 'скоро' },
   { grade: 'good', label: 'Почти', hint: 'дни' },
   { grade: 'easy', label: 'Знаю', hint: 'реже' },
 ];

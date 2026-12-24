@@ -1,36 +1,29 @@
-.sheet { display: grid; gap: 14px; }
-.controls { display: grid; gap: 10px; }
-.count { font-size: 13px; color: var(--muted); font-weight: 700; }
-.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sheet { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 .item {
   padding: 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
-  display: grid; gap: 10px; content-visibility: auto; contain-intrinsic-size: auto 260px;
-  scroll-margin-top: calc(var(--header-h) + 70px);
+  display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); content-visibility: auto; contain-intrinsic-size: auto 190px;
 }
 .qRow { display: flex; gap: 10px; align-items: flex-start; }
 .num {
-  flex: none; min-width: 36px; height: 28px; padding: 0 6px; border-radius: 9px; display: grid; place-items: center;
-  font: 700 13px var(--font-display); background: var(--subject); color: var(--on-accent);
+  flex: none; min-width: 34px; height: 24px; padding: 0 6px; border-radius: 8px; display: grid; place-items: center;
+  font: 600 13px var(--font-body); background: var(--subject-soft); color: var(--subject-ink);
 }
-.numWrong { background: var(--bad); }
-.q { flex: 1; font-weight: 700; line-height: 1.4; }
-.options { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.option { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 10px; font-size: 15px; line-height: 1.4; color: var(--muted); }
-.letter { flex: none; font: 700 12px/1.7 var(--font-display); width: 16px; }
-.correct { background: var(--good-soft); color: var(--ink); font-weight: 700; }
-.correct svg { flex: none; color: var(--good); margin-top: 1px; }
-.check { margin-left: auto; }
-.note { display: flex; gap: 6px; font-size: 13px; color: var(--muted); line-height: 1.45; }
-.note svg { flex: none; margin-top: 2px; color: var(--partial); }
+.numWrong { background: var(--bad-soft); color: var(--bad); }
+.q { flex: 1; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.answer { display: flex; align-items: flex-start; gap: 8px; font-weight: 700; line-height: 1.4; }
+.answer span { min-width: 0; overflow-wrap: anywhere; }
+.answer svg { flex: none; color: var(--good); margin-top: 2px; }
+.remember { margin: 0; font-size: 14px; color: var(--partial); line-height: 1.45; }
+.more { font-size: 15px; line-height: 1.5; }
+.more summary { display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; cursor: pointer; list-style: none; font-size: 14px; color: var(--muted); }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary svg { transform: rotate(180deg); }
+.more p { margin: 6px 0 0; }
+.more .others { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
 .toTop {
   position: fixed; right: max(16px, calc(50vw - var(--page-w) / 2 + 16px)); bottom: max(16px, env(safe-area-inset-bottom));
   width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; cursor: pointer;
-  background: var(--accent); color: var(--on-accent); border: 1px solid var(--line);
+  background: var(--accent); color: var(--on-accent); border: 0;
 }
-.legend { font-weight: 500; }
-.legendDot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--bad); vertical-align: -1px; }
-.explain summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
-
-/* Мягкий ховер: видно, что сюда можно нажать. */
-.num { transition: transform .15s ease, filter .15s ease; }
-@media (hover: hover) { a.num:hover { transform: scale(1.06); filter: brightness(1.15); } }
+@media (hover: hover) { .more summary:hover { color: var(--ink); } }

@@ -48,7 +48,7 @@ export function TicketRehearsal({ questions }: { questions: TradItem[] }) {
 
   const grade = (id: string, value: Grade) => {
     const exam = findExam(questions[0]?.examId);
-    gradeQuestion(id, value, exam && examStartMs(exam));
+    gradeQuestion([id], value, exam && examStartMs(exam));
     setGraded((g) => ({ ...g, [id]: value }));
   };
 
@@ -60,7 +60,7 @@ export function TicketRehearsal({ questions }: { questions: TradItem[] }) {
           <span className={cn(styles.timer, left < 0 && styles.over)}><Timer size={18} aria-hidden /> {formatTime(left)}</span>
         </div>
         <p className={styles.hint}>
-          Как на экзамене: 20 минут пишешь на листке план, определения и код. Потом рассказываешь вслух, будто преподу, и только после этого открываешь ответы.
+          20 минут пишешь на листке план, определения и код. Потом рассказываешь вслух, как на экзамене, и только после этого открываешь ответы.
         </p>
         <ol className={styles.questions}>
           {ticket.map((q) => (
