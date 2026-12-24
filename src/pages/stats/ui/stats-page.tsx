@@ -1,27 +1,26 @@
 import { BarChart3 } from 'lucide-react';
 import { exams, ExamIcon, type ExamId } from '@/entities/exam';
 import { computeStats, useActivity, useProgress } from '@/entities/progress';
-import { getQuestions, partTitle, type Question } from '@/entities/question';
+import { getQuestions, getThemes, partTitle, type Question } from '@/entities/question';
 import { routes } from '@/shared/config/routes';
 import { Card, PageHeader, ProgressBar, StatGrid } from '@/shared/ui';
 import { DailyChart } from '@/widgets/daily-chart';
 import styles from './stats-page.module.css';
 
-/** Тематические блоки: разделы билетов (VB, C++, задачи) или номера по 50 для тестов. */
-function blocksOf(questions: Question[]): Array<{ title: string; ids: string[] }> {
-  const parts = [...new Set(questions.map((q) => (q.kind === 'trad' ? q.part ?? '' : '')))];
-  if (parts.length > 1 || (parts[0] ?? '') !== '') {
-    return parts.map((part) => ({
-      title: partTitle(part),
-      ids: questions.filter((q) => q.kind === 'trad' && (q.part ?? '') === part).map((q) => q.id),
+/** Тематические блоки: темы теста или разделы билетов. */
+function blocksOf(examId: ExamId, questions: Question[]): Array<{ title: string; ids: string[] }> {
+  const themes = getThemes(examId);
+  if (themes.length > 0) {
+    return themes.map((theme) => ({
+      title: theme.title,
+      ids: questions.filter((q) => q.kind === 'test' && q.theme === theme.id).map((q) => q.id),
     }));
   }
-  const blocks = [];
-  for (let from = 0; from < questions.length; from += 50) {
-    const chunk = questions.slice(from, from + 50);
-    blocks.push({ title: `№ ${chunk[0].n ?? from + 1}–${chunk[chunk.length - 1].n ?? from + chunk.length}`, ids: chunk.map((q) => q.id) });
-  }
-  return blocks;
+  const parts = [...new Set(questions.map((q) => (q.kind === 'trad' ? q.part ?? '' : '')))];
+  return parts.map((part) => ({
+    title: partTitle(part),
+    ids: questions.filter((q) => q.kind === 'trad' && (q.part ?? '') === part).map((q) => q.id),
+  }));
 }
 
 export function StatsPage() {
@@ -64,7 +63,7 @@ export function StatsPage() {
               <p className={styles.tests}>Тестов пройдено: <b>{examTests.length}</b> · средний результат последних: <b>{testAvg}%</b></p>
             )}
             <div className={styles.blocks}>
-              {blocksOf(questions).map((block) => {
+              {blocksOf(exam.id, questions).map((block) => {
                 const s = computeStats(block.ids, progress);
                 return (
                   <div key={block.title} className={styles.block}>
@@ -77,7 +76,7 @@ export function StatsPage() {
           </Card>
         );
       })}
-      <p className={styles.hint}>«Освоено» растёт только от ответов, а не от открытия вопроса. «Выучено» — после нескольких верных ответов с перерывами.</p>
+      <p className={styles.hint}>Вопрос выучен, когда ты верно ответил на него в двух разных подходах.</p>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { examStartMs, findExam } from '@/entities/exam';
 import { gradeQuestion, type Grade } from '@/entities/progress';
-import { questionLabel, type Question } from '@/entities/question';
+import { getThemes, questionLabel, sameQuestionIds, type Question } from '@/entities/question';
 import type { CheckMode } from '@/features/study-queue';
 import { cn } from '@/shared/lib';
 import { EmptyState, LinkButton, ProgressBar } from '@/shared/ui';
@@ -19,19 +19,17 @@ interface StudySessionProps {
   check: CheckMode;
   /** Ограничение по времени в минутах для режима «как на экзамене» (0 — без лимита). */
   minutes?: number;
-  /** Смешанная сессия по нескольким предметам — показываем, откуда вопрос. */
-  showSubject?: boolean;
   backTo: string;
   mistakesTo?: string;
-  allTo?: string;
 }
 
 /**
  * Прохождение очереди вопросов.
- * «Учусь»: ответ сразу, ошибки возвращаются в конец один раз.
+ * «Учусь»: ответ сразу, ошибки возвращаются в конец один раз. Верный ответ со второй попытки ошибку не снимает:
+ * её надо вспомнить ещё раз позже.
  * «Как на экзамене»: без подсказок, таймер, отметка «Не уверен», оценка в конце.
  */
-export function StudySession({ makeQueue, check, minutes = 0, showSubject, backTo, mistakesTo, allTo }: StudySessionProps) {
+export function StudySession({ makeQueue, check, minutes = 0, backTo, mistakesTo }: StudySessionProps) {
   const [queue, setQueue] = useState(makeQueue);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<SessionAnswer[]>([]);
@@ -52,9 +50,9 @@ export function StudySession({ makeQueue, check, minutes = 0, showSubject, backT
 
   if (queue.length === 0) {
     return (
-      <EmptyState emoji="🎉" title="Сейчас повторять нечего">
-        <p>Всё, что было на сегодня, пройдено. Загляни позже или пройди всё вперемешку.</p>
-        {allTo && <LinkButton to={allTo}>Все вопросы</LinkButton>}
+      <EmptyState emoji="🎉" title="Тут пусто">
+        <p>Все ошибки разобраны.</p>
+        <LinkButton to={backTo}>Назад</LinkButton>
       </EmptyState>
     );
   }
@@ -79,7 +77,8 @@ export function StudySession({ makeQueue, check, minutes = 0, showSubject, backT
 
   const finishStep = (grade: Grade, chosen?: number) => {
     const exam = findExam(question.examId);
-    gradeQuestion(question.id, grade, exam && examStartMs(exam));
+    const isRetry = retried.has(question.id);
+    if (!isRetry || grade === 'again') gradeQuestion(sameQuestionIds(question.id), grade, exam && examStartMs(exam));
     setAnswers((list) => [...list, { question, grade, chosen }]);
     // В режиме «учусь» ошибка вернётся в конец очереди — закрепить сразу.
     if (grade === 'again' && check === 'learn' && !retried.has(question.id)) {
@@ -99,7 +98,7 @@ export function StudySession({ makeQueue, check, minutes = 0, showSubject, backT
     });
 
   return (
-    <div className={styles.session} data-subject={showSubject ? question.examId : undefined}>
+    <div className={styles.session}>
       <div className={styles.top}>
         <Link to={backTo} className={styles.close} aria-label="Закончить">
           <X size={20} strokeWidth={2.5} />
@@ -110,8 +109,7 @@ export function StudySession({ makeQueue, check, minutes = 0, showSubject, backT
         <span className={styles.counter}>{index + 1}/{queue.length}</span>
       </div>
       <div className={styles.meta}>
-        {showSubject && <span className={styles.subject}>{findExam(question.examId)?.name}</span>}
-        {questionLabel(question) && <span>{questionLabel(question)}</span>}
+        <span>{(check === 'learn' && themeTitle(question)) || questionLabel(question)}</span>
         {retried.has(question.id) && answers.some((a) => a.question.id === question.id) && <span className={styles.again}>ещё раз</span>}
         <span className={styles.spacer} />
         {deadline > 0 && <Countdown deadline={deadline} onEnd={() => setTimeUp(true)} />}
@@ -129,6 +127,11 @@ export function StudySession({ makeQueue, check, minutes = 0, showSubject, backT
       )}
     </div>
   );
+}
+
+/** Название темы вопроса (у тестовых предметов). */
+function themeTitle(q: Question): string | undefined {
+  return q.kind === 'test' ? getThemes(q.examId).find((t) => t.id === q.theme)?.title : undefined;
 }
 
 /** Оставшееся время экзамена; по нулю завершает сессию. */

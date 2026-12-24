@@ -1,15 +1,15 @@
-import { ChevronLeft, ChevronRight, CircleCheck, Eye, Lightbulb, Mic } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, Lightbulb, Mic } from 'lucide-react';
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { ExamIcon, useExamParam } from '@/entities/exam';
-import { AnswerBody, CodeBlock, ExplanationBox, getQuestions, questionLabel, RichText } from '@/entities/question';
+import { AnswerBody, getQuestions, questionLabel, type TradItem } from '@/entities/question';
 import { FavoriteButton } from '@/features/toggle-favorite';
 import { routes } from '@/shared/config/routes';
 import { Button, Card, PageHeader } from '@/shared/ui';
 import styles from './topic-page.module.css';
 
 /**
- * Один вопрос на экране: «Понять тему» (всё открыто) или «Расскажи преподавателю»
+ * Один билет на экране: «Понять тему» (всё открыто) или «Расскажи сам»
  * (сначала отвечаешь сам вслух, потом открываешь ответ). Листается стрелками.
  */
 export function TopicPage() {
@@ -18,32 +18,31 @@ export function TopicPage() {
   const [recall, setRecall] = useState(false);
   const [revealed, setRevealed] = useState(false);
   if (!exam) return <Navigate to={routes.home()} replace />;
+  if (exam.type === 'test') return <Navigate to={routes.answers(exam.id)} replace />;
 
-  const questions = getQuestions(exam.id);
+  const questions = getQuestions(exam.id).filter((q): q is TradItem => q.kind === 'trad');
   const index = questions.findIndex((q) => q.id === questionId);
   if (index < 0) return <Navigate to={routes.exam(exam.id)} replace />;
   const question = questions[index];
   const prev = questions[index - 1];
   const next = questions[index + 1];
-  const backTo = exam.type === 'test' ? routes.answers(exam.id) : routes.notes(exam.id);
   const showAnswer = !recall || revealed;
 
   return (
     <div className={styles.page} data-subject={exam.id} key={question.id}>
-      <PageHeader title={questionLabel(question) || 'Вопрос'} subtitle={exam.name} backTo={backTo} icon={<ExamIcon examId={exam.id} />} />
+      <PageHeader title={questionLabel(question) || 'Вопрос'} subtitle={exam.name} backTo={routes.notes(exam.id)} icon={<ExamIcon examId={exam.id} />} />
 
       <div className={styles.modes}>
         <button type="button" aria-pressed={!recall} className={styles.mode} onClick={() => setRecall(false)}>
           <Lightbulb size={16} /> Понять тему
         </button>
         <button type="button" aria-pressed={recall} className={styles.mode} onClick={() => { setRecall(true); setRevealed(false); }}>
-          <Mic size={16} /> Расскажи преподавателю
+          <Mic size={16} /> Расскажи сам
         </button>
         <FavoriteButton questionId={question.id} />
       </div>
 
       <h2 className={styles.question}>{question.q}</h2>
-      {question.kind === 'test' && question.code && <CodeBlock code={question.code} />}
 
       {recall && !revealed && (
         <Card className={styles.recall}>
@@ -52,21 +51,7 @@ export function TopicPage() {
         </Card>
       )}
 
-      {showAnswer && (
-        question.kind === 'trad' ? (
-          <AnswerBody question={question} />
-        ) : (
-          <div className={styles.testAnswer}>
-            <div className={styles.correct}><CircleCheck size={18} /> {question.options[question.answer]}</div>
-            {question.explanation ? <ExplanationBox explanation={question.explanation} /> : question.explain && <RichText text={question.explain} />}
-            {question.note && <div className={styles.note}><Lightbulb size={16} /> <span>{question.note}</span></div>}
-            <details className={styles.others}>
-              <summary>Остальные варианты</summary>
-              <ul>{question.options.map((o, i) => i !== question.answer && <li key={i}>{o}</li>)}</ul>
-            </details>
-          </div>
-        )
-      )}
+      {showAnswer && <AnswerBody question={question} />}
 
       <nav className={styles.nav}>
         {prev ? (

@@ -3,18 +3,35 @@ import type { ExamId } from '@/entities/exam';
 /** Тестовый вопрос: варианты ответа, answer — индекс правильного (с нуля). */
 export interface TestQuestion {
   id: string;
-  /** Номер вопроса в списке преподавателя. */
+  /** Номер вопроса в списке. */
   n?: number;
   q: string;
   /** Кусок кода к вопросу (показывается отдельным блоком под вопросом). */
   code?: string;
   options: string[];
   answer: number;
-  explain?: string;
-  /** Пояснение к спорному ключу. */
+  /** Где в вопросе ловушка. */
   note?: string;
+  /** id темы (подставляется из themes.ts). */
+  theme?: string;
   /** Объяснение простыми словами и зацепка для памяти (подставляется из *-explain.ts). */
   explanation?: Explanation;
+}
+
+/** Тема тестового предмета. */
+export interface Theme {
+  id: string;
+  title: string;
+  /** Кого и что тут встретишь. */
+  hint: string;
+  /** Номера вопросов (n). */
+  numbers: number[];
+}
+
+/** Раздел шпаргалки: пары «увидел — вспомни». */
+export interface CheatSection {
+  title: string;
+  rows: Array<[string, string]>;
 }
 
 /** Объяснение вопроса «по-человечески». */
@@ -39,7 +56,7 @@ export interface TradQuestion {
   /** Основной ответ. */
   a?: string;
   code?: string;
-  /** Ключ схемы из diagrams.ts. */
+  /** Имя схемы из diagrams.ts. */
   img?: string;
   /** Возможные дополнительные вопросы: [вопрос, ответ]. */
   ask?: Array<[string, string]>;

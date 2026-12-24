@@ -1,53 +1,34 @@
 import { Navigate, useLocation, useParams, useSearchParams } from 'react-router';
-import { ExamIcon, findExam, upcomingExams, type ExamId } from '@/entities/exam';
+import { useExamParam } from '@/entities/exam';
 import { getActivity, getProgress } from '@/entities/progress';
 import { getQuestions } from '@/entities/question';
 import { buildQueue, configFromSearch } from '@/features/study-queue';
-import { ALL_EXAMS, routes, type StudyMode } from '@/shared/config/routes';
-import { PageHeader } from '@/shared/ui';
+import { routes, type StudyMode } from '@/shared/config/routes';
 import { StudySession } from '@/widgets/study-session';
 
-const MODES: readonly StudyMode[] = ['smart', 'mistakes', 'all', 'custom', 'cram'];
-
-const TITLES: Record<StudyMode, string> = {
-  smart: 'Учить',
-  mistakes: 'Работа над ошибками',
-  all: 'Все вопросы',
-  custom: 'Тест',
-  cram: 'Последний день',
-};
+const MODES: readonly StudyMode[] = ['smart', 'mistakes', 'all', 'custom'];
 
 export function StudyPage() {
-  const { examId, mode } = useParams();
+  const exam = useExamParam();
+  const { mode } = useParams();
   const [searchParams] = useSearchParams();
   const location = useLocation();
 
-  const isAll = examId === ALL_EXAMS;
-  const exam = findExam(examId);
-  if ((!exam && !isAll) || !MODES.includes(mode as StudyMode)) return <Navigate to={routes.home()} replace />;
+  if (!exam) return <Navigate to={routes.home()} replace />;
+  // Незнакомый или старый режим из сохранённой ссылки — обычное «Учить».
+  if (!MODES.includes(mode as StudyMode)) return <Navigate to={routes.study(exam.id, 'smart')} replace />;
 
-  const studyMode = mode as StudyMode;
-  const config = configFromSearch(studyMode, searchParams);
-  const examIds: ExamId[] = exam ? [exam.id] : upcomingExams().map((e) => e.id);
-  const pool = examIds.flatMap((id) => getQuestions(id));
-  const backTo = exam ? (studyMode === 'custom' ? routes.testSetup(exam.id) : routes.exam(exam.id)) : routes.home();
+  const config = configFromSearch(mode as StudyMode, searchParams);
 
   return (
-    <div data-subject={exam?.id}>
-      <PageHeader
-        title={TITLES[studyMode]}
-        subtitle={exam ? exam.name : 'Все предметы вперемешку'}
-        icon={exam ? <ExamIcon examId={exam.id} /> : undefined}
-      />
+    <div data-subject={exam.id}>
       <StudySession
         key={location.key}
-        makeQueue={() => buildQueue(pool, config, getProgress(), getActivity().favorites)}
+        makeQueue={() => buildQueue(getQuestions(exam.id), config, getProgress(), getActivity().favorites)}
         check={config.check}
         minutes={config.minutes}
-        showSubject={isAll}
-        backTo={backTo}
-        mistakesTo={routes.study(examId ?? ALL_EXAMS, 'mistakes')}
-        allTo={routes.study(examId ?? ALL_EXAMS, 'all')}
+        backTo={config.theme ? routes.theme(exam.id, config.theme) : routes.exam(exam.id)}
+        mistakesTo={mode === 'mistakes' ? undefined : routes.study(exam.id, 'mistakes')}
       />
     </div>
   );

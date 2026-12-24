@@ -1,5 +1,5 @@
-export type { Explanation, Question, TestItem, TradItem, TestQuestion, TradQuestion } from './model/types';
-export { getGuide, getQuestions } from './model/registry';
+export type { CheatSection, Explanation, Question, TestItem, TradItem, TestQuestion, Theme, TradQuestion } from './model/types';
+export { getCheats, getGuide, getQuestions, getThemes, sameQuestionIds, withoutRepeats } from './model/registry';
 export { partTitle, questionLabel } from './lib/label';
 export { AnswerBody } from './ui/answer-body';
 export { RichText } from './ui/rich-text';

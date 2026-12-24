@@ -8,10 +8,13 @@ const RECORDS_KEY = 'ekz2pia-progress-v1';
 
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
-/** Через сколько дней повторить вопрос в коробке 1..5 (под сжатые сроки сессии). */
-const BOX_INTERVAL_DAYS = [0, 0, 1, 2, 4, 5];
-/** С этой коробки вопрос считается выученным: нужно 3 успешных ответа с перерывами (или 2 «знаю хорошо»). */
-export const LEARNED_BOX = 4;
+/** Через сколько часов повторить вопрос в коробке 0..5. */
+const BOX_HOURS = [0, 0, 24, 48, 96, 120];
+/** То же, когда до экзамена меньше 4 дней: иначе второй круг не успеть. */
+const BOX_HOURS_SOON = [0, 0, 3, 12, 24, 24];
+const SOON_MS = 4 * DAY_MS;
+/** С этой коробки вопрос выучен: два верных ответа с перерывом (или одно «Знаю» на карточке). */
+export const LEARNED_BOX = 3;
 
 let state: ProgressState = {
   records: readJson<Record<string, ProgressRecord>>(RECORDS_KEY, {}),
@@ -34,14 +37,23 @@ export const emptyRecord = (): ProgressRecord => ({ box: 0, due: 0, seen: 0, wro
 /**
  * Записать ответ и запланировать повторение.
  * - «Не знал»: назад в первую коробку, вопрос вернётся в ближайшей тренировке.
- * - «Сложно»: коробка не растёт, повтор через 6 часов.
- * - «Почти знал» / верно в тесте: коробка +1 (повтор через 1, 2, 4, 5 дней).
+ * - «Сложно»: коробка не растёт, повтор через несколько часов.
+ * - «Почти знал» / верно в тесте: коробка +1.
  * - «Знаю хорошо»: коробка +2.
- * deadline — начало экзамена: повтор не планируется позже, чем за 12 часов до него.
+ * ids — вопрос и его повторы в списке: ответ засчитывается всем сразу.
+ * deadline — начало экзамена: чем он ближе, тем чаще повторы; позже чем за 12 часов до него повтор не ставится.
  */
-export function gradeQuestion(id: string, grade: Grade, deadline?: number) {
+export function gradeQuestion(ids: string[], grade: Grade, deadline?: number) {
   const now = Date.now();
-  const record = { ...(state.records[id] ?? emptyRecord()), last: now };
+  const records = { ...state.records };
+  for (const id of ids) records[id] = nextRecord(records[id], grade, now, deadline);
+  commit({ records });
+  recordAnswer(grade === 'good' || grade === 'easy');
+}
+
+function nextRecord(previous: ProgressRecord | undefined, grade: Grade, now: number, deadline?: number): ProgressRecord {
+  const record = { ...(previous ?? emptyRecord()), last: now };
+  const soon = deadline !== undefined && deadline - now < SOON_MS;
   record.seen += 1;
 
   let interval: number;
@@ -53,11 +65,11 @@ export function gradeQuestion(id: string, grade: Grade, deadline?: number) {
   } else if (grade === 'hard') {
     record.box = Math.max(1, record.box);
     record.lastWrong = true;
-    interval = 6 * HOUR_MS;
+    interval = (soon ? 3 : 6) * HOUR_MS;
   } else {
     record.box = Math.min(5, Math.max(1, record.box) + (grade === 'easy' ? 2 : 1));
     record.lastWrong = false;
-    interval = BOX_INTERVAL_DAYS[record.box] * DAY_MS;
+    interval = (soon ? BOX_HOURS_SOON : BOX_HOURS)[record.box] * HOUR_MS;
   }
 
   let due = now + interval;
@@ -66,9 +78,7 @@ export function gradeQuestion(id: string, grade: Grade, deadline?: number) {
     if (latest > now) due = Math.min(due, latest);
   }
   record.due = due;
-
-  commit({ records: { ...state.records, [id]: record } });
-  recordAnswer(grade === 'good' || grade === 'easy');
+  return record;
 }
 
 export function resetProgress(ids: string[]) {

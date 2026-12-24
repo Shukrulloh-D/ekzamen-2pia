@@ -6,8 +6,7 @@
 }
 .bar { flex: 1; }
 .counter { font: 700 14px var(--font-display); min-width: 52px; text-align: right; }
-.meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-weight: 700; min-height: 18px; }
-.subject { color: var(--subject-ink, var(--ink)); background: var(--accent-soft); padding: 1px 8px; border-radius: 99px; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); min-height: 18px; }
 .again { color: var(--bad); }
 .meta { align-items: center; }
 .spacer { flex: 1; }

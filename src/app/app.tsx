@@ -2,12 +2,14 @@ import './styles/global.css';
 import './styles/subjects.css';
 import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router';
 import { AnswersPage } from '@/pages/answers';
+import { CheatsPage } from '@/pages/cheats';
 import { ExamPage } from '@/pages/exam';
 import { HomePage } from '@/pages/home';
 import { NotesPage } from '@/pages/notes';
 import { StatsPage } from '@/pages/stats';
 import { StudyPage } from '@/pages/study';
 import { TestSetupPage } from '@/pages/test-setup';
+import { ThemePage } from '@/pages/theme';
 import { TicketPage } from '@/pages/ticket';
 import { TopicPage } from '@/pages/topic';
 import { AppLayout } from './layout/app-layout';
@@ -25,6 +27,8 @@ export function App() {
           <Route path="study/:examId/:mode" element={<StudyPage />} />
           <Route path="test/:examId" element={<TestSetupPage />} />
           <Route path="answers/:examId" element={<AnswersPage />} />
+          <Route path="theme/:examId/:themeId" element={<ThemePage />} />
+          <Route path="cheats/:examId" element={<CheatsPage />} />
           <Route path="notes/:examId" element={<NotesPage />} />
           {/* Старый адрес конспекта из первой версии сайта. */}
           <Route path="read/:examId" element={<LegacyNotesRedirect />} />
