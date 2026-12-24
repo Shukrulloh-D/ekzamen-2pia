@@ -14,8 +14,6 @@ export interface StudyConfig {
   from: number;
   to: number;
   pool: QuestionPool;
-  /** Тема (id из themes.ts), пусто — все темы. */
-  theme: string;
   order: QuestionOrder;
   check: CheckMode;
   /** Ограничение по времени в минутах (0 — без ограничения). */
@@ -24,6 +22,8 @@ export interface StudyConfig {
 
 /** Обычная «умная» сессия: не больше стольких вопросов за раз. */
 export const SMART_SESSION_SIZE = 20;
+/** «Последний день»: столько самых важных вопросов. */
+export const CRAM_SESSION_SIZE = 30;
 
 export const defaultCustomConfig = (maxNumber: number): StudyConfig => ({
   mode: 'custom',
@@ -31,9 +31,8 @@ export const defaultCustomConfig = (maxNumber: number): StudyConfig => ({
   from: 1,
   to: maxNumber,
   pool: 'all',
-  theme: '',
   order: 'random',
-  check: 'exam',
+  check: 'learn',
   minutes: 0,
 });
 
@@ -52,7 +51,6 @@ export function configFromSearch(mode: StudyMode, params: URLSearchParams): Stud
     from: int(params.get('from'), 1),
     to: int(params.get('to'), Number.MAX_SAFE_INTEGER),
     pool: pick(params.get('pool'), ['all', 'new', 'unlearned', 'mistakes', 'favorites'] as const, 'all'),
-    theme: params.get('theme') ?? '',
     order: pick(params.get('order'), ['random', 'sequential'] as const, 'random'),
     check: pick(params.get('check'), ['learn', 'exam'] as const, 'learn'),
     minutes: int(params.get('minutes'), 0),
@@ -65,7 +63,6 @@ export function configToSearch(config: StudyConfig): string {
     from: String(config.from),
     to: String(config.to),
     pool: config.pool,
-    theme: config.theme,
     order: config.order,
     check: config.check,
     minutes: String(config.minutes),

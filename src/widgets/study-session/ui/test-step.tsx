@@ -1,6 +1,6 @@
-import { CircleCheck, CircleX } from 'lucide-react';
+import { ArrowRight, CircleCheck, CircleX, Lightbulb } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { CodeBlock, type TestItem } from '@/entities/question';
+import { CodeBlock, ExplanationBox, type TestItem } from '@/entities/question';
 import type { CheckMode } from '@/features/study-queue';
 import { cn, shuffle } from '@/shared/lib';
 import { Button } from '@/shared/ui';
@@ -13,8 +13,8 @@ interface TestStepProps {
 }
 
 /**
- * Один тестовый вопрос. Варианты всегда в случайном порядке, чтобы запоминался ответ, а не буква.
- * С клавиатуры: 1–5 — выбрать, Enter — дальше.
+ * Один тестовый вопрос: варианты в случайном порядке, клавиши 1–5 и Enter тоже работают.
+ * Варианты пронумерованы цифрами, а не буквами: буквы A–E в пояснениях — это буквы из списка вопросов.
  */
 export function TestStep({ question, check, onDone }: TestStepProps) {
   const order = useMemo(() => shuffle(question.options.map((_, i) => i)), [question]);
@@ -30,13 +30,9 @@ export function TestStep({ question, check, onDone }: TestStepProps) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.repeat) return;
       const digit = Number(event.key);
       if (!answered && digit >= 1 && digit <= order.length) choose(order[digit - 1]);
-      if (answered && event.key === 'Enter') {
-        event.preventDefault(); // иначе Enter ещё и нажмёт кнопку в фокусе
-        onDone(chosen);
-      }
+      if (answered && event.key === 'Enter') onDone(chosen);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -44,37 +40,38 @@ export function TestStep({ question, check, onDone }: TestStepProps) {
 
   return (
     <div className={styles.step}>
-      <h1 className={styles.question}>{question.q}</h1>
+      <h2 className={styles.question}>{question.q}</h2>
       {question.code && <CodeBlock code={question.code} />}
 
       <div className={styles.options}>
-        {order.map((index) => {
+        {order.map((index, position) => {
           const state = !answered ? '' : index === question.answer ? styles.right : index === chosen ? styles.wrong : styles.dim;
           return (
             <button key={index} type="button" className={cn(styles.option, state)} onClick={() => choose(index)} disabled={answered}>
+              <span className={styles.letter}>{position + 1}</span>
               <span className={styles.text}>{question.options[index]}</span>
-              {answered && index === question.answer && <CircleCheck size={20} className={styles.mark} aria-label="верный ответ" />}
-              {answered && index === chosen && !isRight && <CircleX size={20} className={styles.mark} aria-label="твой ответ" />}
+              {answered && index === question.answer && <CircleCheck size={20} className={styles.mark} />}
+              {answered && index === chosen && !isRight && <CircleX size={20} className={styles.mark} />}
             </button>
           );
         })}
       </div>
 
       {answered && (
-        <>
-          {/* Ошибся — объяснение сразу открыто, ответил верно — не мешает идти дальше. */}
-          <details className={styles.why} open={!isRight}>
-            <summary>Почему так</summary>
-            {question.explanation && <p>{question.explanation.simple}</p>}
-            {question.note && <p>{question.note}</p>}
-          </details>
-          <div className={cn(styles.dock, isRight ? styles.dockOk : styles.dockNo)} role="status">
-            <div>
-              <b>{isRight ? 'Верно!' : 'Запомни:'}</b> {question.explanation?.remember}
-            </div>
-            <Button wide onClick={() => onDone(chosen)}>Дальше</Button>
+        <div className={styles.after}>
+          <div className={cn(styles.verdict, isRight ? styles.verdictOk : styles.verdictNo)}>
+            <b>{isRight ? 'Верно!' : 'Неверно.'}</b> {question.explain}
           </div>
-        </>
+          {question.explanation && <ExplanationBox explanation={question.explanation} />}
+          {question.note && (
+            <div className={styles.note}>
+              <Lightbulb size={18} aria-hidden /> <span>{question.note}</span>
+            </div>
+          )}
+          <Button wide icon={<ArrowRight size={18} />} onClick={() => onDone(chosen)} autoFocus>
+            Дальше
+          </Button>
+        </div>
       )}
     </div>
   );

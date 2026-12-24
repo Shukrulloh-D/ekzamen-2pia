@@ -1,7 +1,0 @@
-.page { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
-.title { margin: 0 0 6px; font-size: 17px; }
-.rows { margin: 0; }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.35; }
-.row:first-child { border-top: 0; }
-.row dt { color: var(--muted); overflow-wrap: anywhere; }
-.row dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }

@@ -14,7 +14,7 @@ export function AnswersPage() {
     <div data-subject={exam.id}>
       <PageHeader
         title="Все ответы"
-        subtitle={exam.name}
+        subtitle={`${exam.name} · правильный вариант подсвечен`}
         backTo={routes.exam(exam.id)}
         icon={<ScrollText size={24} />}
       />

@@ -23,4 +23,3 @@
 .reviewTitle { display: flex; align-items: center; gap: 8px; }
 .info { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; font-size: 15px; background: var(--partial-soft); }
 .info svg { flex: none; margin-top: 2px; }
-.remember { font-size: 14px; line-height: 1.45; color: var(--partial); }
