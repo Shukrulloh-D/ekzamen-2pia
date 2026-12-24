@@ -1,38 +1,64 @@
-import { ChevronRight } from 'lucide-react';
+import { CalendarDays, MapPin, Play, RotateCw } from 'lucide-react';
 import { Link } from 'react-router';
-import { daysUntil, ExamIcon, exams, formatExamDate, nextExam, type Exam } from '@/entities/exam';
+import { daysUntil, ExamIcon, exams, type Exam } from '@/entities/exam';
 import { computeStats, useProgress } from '@/entities/progress';
 import { getQuestions } from '@/entities/question';
+import { lastStudyRoute } from '@/features/resume-study';
 import { routes } from '@/shared/config/routes';
 import { cn } from '@/shared/lib';
+import { ProgressBar } from '@/shared/ui';
 import styles from './exam-list.module.css';
 
-/** Остальные экзамены: ближайший показан отдельной карточкой выше. */
+/** Предметы на главной — плитки 2×2 с кнопкой «Начать» или «Продолжить». */
 export function ExamList() {
-  const next = nextExam();
   return (
-    <div className={styles.list}>
-      {exams.filter((exam) => exam !== next).map((exam) => (
-        <ExamRow key={exam.id} exam={exam} />
+    <div className={styles.grid}>
+      {exams.map((exam) => (
+        <ExamTile key={exam.id} exam={exam} />
       ))}
     </div>
   );
 }
 
-function ExamRow({ exam }: { exam: Exam }) {
+function ExamTile({ exam }: { exam: Exam }) {
   const progress = useProgress();
   const stats = computeStats(getQuestions(exam.id).map((q) => q.id), progress);
-  const past = daysUntil(exam) < 0;
+  const days = daysUntil(exam);
+  const shortDate = new Date(`${exam.date}T00:00:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+
+  const resumeTo = lastStudyRoute(exam.id);
 
   return (
-    <Link to={routes.exam(exam.id)} className={cn(styles.row, past && styles.past)} data-subject={exam.id}>
-      <span className={styles.icon}><ExamIcon examId={exam.id} size={22} /></span>
-      <span className={styles.text}>
-        <b>{exam.name}</b>
-        <span className={styles.meta}>{past ? 'Сдан' : `${formatExamDate(exam)}, ${exam.time}, ${exam.room}`}</span>
-      </span>
-      <span className={styles.meta}>{stats.learned}/{stats.total}</span>
-      <ChevronRight size={18} className={styles.chevron} aria-hidden />
-    </Link>
+    <div className={cn(styles.tile, days < 0 && styles.past)} data-subject={exam.id}>
+      <Link to={routes.exam(exam.id)} className={styles.open}>
+        <div className={styles.icon}><ExamIcon examId={exam.id} size={22} /></div>
+        <div className={styles.name}>{exam.name}</div>
+        <div className={styles.when}>
+          <CalendarDays size={13} aria-hidden /> {shortDate}, {exam.time}
+        </div>
+        <div className={styles.when}>
+          <MapPin size={13} aria-hidden /> {exam.room} · {shortDays(days)}
+        </div>
+        <div className={styles.bottom}>
+          <div className={styles.statsRow}>
+            <b className={styles.percent}>{stats.mastery}%</b>
+            <span className={styles.stats}>{stats.learned}/{stats.total} выучено</span>
+          </div>
+          <ProgressBar value={stats.mastery} label={`Освоено по предмету «${exam.name}»`} />
+        </div>
+      </Link>
+      <Link to={resumeTo ?? routes.study(exam.id, 'smart')} className={styles.go}>
+        {resumeTo ? <RotateCw size={16} aria-hidden /> : <Play size={16} aria-hidden />}
+        {resumeTo ? 'Продолжить' : 'Начать'}
+      </Link>
+    </div>
   );
+}
+
+/** Коротко, чтобы влезало в плитку: «7 дн.», «завтра», «сдан». */
+function shortDays(days: number): string {
+  if (days < 0) return 'сдан';
+  if (days === 0) return 'сегодня';
+  if (days === 1) return 'завтра';
+  return `${days} дн.`;
 }

@@ -10,28 +10,11 @@ export interface TestQuestion {
   code?: string;
   options: string[];
   answer: number;
+  explain?: string;
   /** Где в вопросе ловушка. */
   note?: string;
-  /** id темы (подставляется из themes.ts). */
-  theme?: string;
   /** Объяснение простыми словами и зацепка для памяти (подставляется из *-explain.ts). */
   explanation?: Explanation;
-}
-
-/** Тема тестового предмета. */
-export interface Theme {
-  id: string;
-  title: string;
-  /** Кого и что тут встретишь. */
-  hint: string;
-  /** Номера вопросов (n). */
-  numbers: number[];
-}
-
-/** Раздел шпаргалки: пары «увидел — вспомни». */
-export interface CheatSection {
-  title: string;
-  rows: Array<[string, string]>;
 }
 
 /** Объяснение вопроса «по-человечески». */

@@ -1,4 +1,4 @@
-import { CircleCheck, CircleX, Flag, Home, Play, Repeat, Timer } from 'lucide-react';
+import { CircleCheck, CircleX, Flag, Home, Repeat, RotateCcw, Timer } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { recordTest } from '@/entities/progress';
 import type { Question, TestItem } from '@/entities/question';
@@ -60,14 +60,6 @@ export function SessionResult({ answers, total, examMode, timeUp, flagged = [], 
         </div>
       </Card>
 
-      <div className={styles.actions}>
-        <Button wide icon={<Play size={18} />} onClick={onRestart}>Следующий подход</Button>
-        {bad > 0 && mistakesTo && (
-          <LinkButton to={mistakesTo} variant="soft" wide icon={<Repeat size={18} />}>Повторить ошибки</LinkButton>
-        )}
-        <LinkButton to={backTo} variant="ghost" wide icon={<Home size={18} />}>К предмету</LinkButton>
-      </div>
-
       {flagged.length > 0 && (
         <section className={styles.review}>
           <h2 className={styles.reviewTitle}><Flag size={18} /> Ты сомневался</h2>
@@ -98,11 +90,18 @@ export function SessionResult({ answers, total, examMode, timeUp, flagged = [], 
                 <div className={styles.yours}><CircleX size={16} /> {question.options[chosen]}</div>
               )}
               <div className={styles.correct}><CircleCheck size={16} /> {question.options[question.answer]}</div>
-              {question.explanation && <div className={styles.remember}>{question.explanation.remember}</div>}
             </Card>
           ))}
         </section>
       )}
+
+      <div className={styles.actions}>
+        {bad > 0 && mistakesTo && (
+          <LinkButton to={mistakesTo} wide icon={<Repeat size={18} />}>Прогнать ошибки ещё раз</LinkButton>
+        )}
+        <Button variant="soft" wide icon={<RotateCcw size={18} />} onClick={onRestart}>Ещё раунд</Button>
+        <LinkButton to={backTo} variant="ghost" wide icon={<Home size={18} />}>К предмету</LinkButton>
+      </div>
     </div>
   );
 }

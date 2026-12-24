@@ -1,5 +1,5 @@
 import { Play } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import type { ExamId } from "@/entities/exam";
 import { useActivity, useProgress } from "@/entities/progress";
@@ -39,8 +39,8 @@ const MINUTE_OPTIONS: SegmentedOption<number>[] = [
 ];
 
 const CHECK_OPTIONS: SegmentedOption<CheckMode>[] = [
-  { value: "learn", label: "Сразу" },
-  { value: "exam", label: "В конце, как на экзамене" },
+  { value: "learn", label: "Сразу показывать ответ" },
+  { value: "exam", label: "Ответы в конце, как на экзамене" },
 ];
 
 interface TestFilterFormProps {
@@ -48,7 +48,7 @@ interface TestFilterFormProps {
   questions: Question[];
 }
 
-/** Пробный тест: выбрал, сколько вопросов, и начал. Остальные настройки спрятаны. */
+/** Настройка теста: сколько вопросов, из какого диапазона и как проверять. */
 export function TestFilterForm({ examId, questions }: TestFilterFormProps) {
   const navigate = useNavigate();
   const progress = useProgress();
@@ -88,41 +88,69 @@ export function TestFilterForm({ examId, questions }: TestFilterFormProps) {
         />
       </Card>
 
-      <details className={styles.more}>
-        <summary>Настроить подробнее</summary>
-        <div className={styles.moreBody}>
-          <Field title="Когда показывать ответ">
-            <Segmented
-              label="Когда показывать ответ"
-              options={CHECK_OPTIONS}
-              value={config.check}
-              onChange={(check) => update({ check, minutes: check === "learn" ? 0 : config.minutes })}
-            />
-          </Field>
-          {config.check === "exam" && (
-            <Field title="Время">
-              <Segmented label="Время" options={MINUTE_OPTIONS} value={config.minutes} onChange={(minutes) => update({ minutes })} />
-            </Field>
-          )}
-          <Field title="Какие вопросы">
-            <Segmented label="Какие вопросы" options={POOL_OPTIONS} value={config.pool} onChange={(pool) => update({ pool })} />
-          </Field>
-          <Field title="Номера вопросов">
-            <div className={styles.range}>
-              <span>с</span>
-              <input
-                className={styles.number} type="number" inputMode="numeric" min={1} max={maxNumber} aria-label="С номера"
-                value={config.from} onChange={(e) => update({ from: Number(e.target.value) || 1 })}
-              />
-              <span>по</span>
-              <input
-                className={styles.number} type="number" inputMode="numeric" min={1} max={maxNumber} aria-label="По номер"
-                value={config.to} onChange={(e) => update({ to: Number(e.target.value) || maxNumber })}
-              />
-            </div>
-          </Field>
+      <Card className={styles.section}>
+        <h2 className={styles.title}>Какие вопросы</h2>
+        <Segmented
+          label="Какие вопросы"
+          options={POOL_OPTIONS}
+          value={config.pool}
+          onChange={(pool) => update({ pool })}
+        />
+      </Card>
+
+      <Card className={styles.section}>
+        <h2 className={styles.title}>Номера вопросов</h2>
+        <div className={styles.range}>
+          <span>с</span>
+          <input
+            className={styles.number}
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={maxNumber}
+            value={config.from}
+            onChange={(e) => update({ from: Number(e.target.value) || 1 })}
+          />
+          <span>по</span>
+          <input
+            className={styles.number}
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={maxNumber}
+            value={config.to}
+            onChange={(e) =>
+              update({ to: Number(e.target.value) || maxNumber })
+            }
+          />
         </div>
-      </details>
+      </Card>
+
+      <Card className={styles.section}>
+        <h2 className={styles.title}>Проверка</h2>
+        <Segmented
+          label="Проверка"
+          options={CHECK_OPTIONS}
+          value={config.check}
+          onChange={(check) =>
+            update({ check, minutes: check === "learn" ? 0 : config.minutes })
+          }
+        />
+        {config.check === "exam" && (
+          <>
+            <p className={styles.hint}>
+              Без подсказок, можно отметить «Не уверен», оценка и разбор ошибок
+              в конце.
+            </p>
+            <Segmented
+              label="Время"
+              options={MINUTE_OPTIONS}
+              value={config.minutes}
+              onChange={(minutes) => update({ minutes })}
+            />
+          </>
+        )}
+      </Card>
 
       <Button
         wide
@@ -136,15 +164,6 @@ export function TestFilterForm({ examId, questions }: TestFilterFormProps) {
           ? `Начать: ${willGet} ${plural(willGet, "вопрос", "вопроса", "вопросов")}`
           : "Нет вопросов в этом диапазоне"}
       </Button>
-    </div>
-  );
-}
-
-function Field({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className={styles.section}>
-      <h2 className={styles.title}>{title}</h2>
-      {children}
     </div>
   );
 }

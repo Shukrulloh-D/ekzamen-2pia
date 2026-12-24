@@ -1,61 +1,83 @@
-import { ArrowUp, ChevronDown, CircleCheck } from 'lucide-react';
+import { ArrowUp, CircleCheck, Eye, EyeOff, Lightbulb } from 'lucide-react';
 import { useDeferredValue, useState } from 'react';
+import { Link } from 'react-router';
 import { useProgress } from '@/entities/progress';
-import { CodeBlock, type TestItem } from '@/entities/question';
+import { ExplanationBox, type TestItem } from '@/entities/question';
 import { matchesQuery, SearchInput } from '@/features/search-questions';
 import { FavoriteButton } from '@/features/toggle-favorite';
-import { cn } from '@/shared/lib';
-import { EmptyState } from '@/shared/ui';
+import { routes } from '@/shared/config/routes';
+import { cn, plural } from '@/shared/lib';
+import { Segmented, type SegmentedOption } from '@/shared/ui';
 import styles from './answer-sheet.module.css';
 
-interface AnswerSheetProps {
-  questions: TestItem[];
-  /** Короткий список одной темы: без поиска и кнопки «Наверх». */
-  simple?: boolean;
-}
+type View = 'full' | 'compact';
 
-/** Вопросы с готовыми ответами: вопрос, ответ, зацепка. Объяснение и остальные варианты — по нажатию. */
-export function AnswerSheet({ questions, simple }: AnswerSheetProps) {
+const VIEW_OPTIONS: SegmentedOption<View>[] = [
+  { value: 'full', label: <><Eye size={16} /> Все варианты</> },
+  { value: 'compact', label: <><EyeOff size={16} /> Только ответ</> },
+];
+
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/** Шпаргалка-«читалка»: все вопросы с вариантами, правильный подсвечен. Листай и запоминай. */
+export function AnswerSheet({ questions }: { questions: TestItem[] }) {
   const [query, setQuery] = useState('');
+  const [view, setView] = useState<View>('full');
   const deferredQuery = useDeferredValue(query);
-  const { records } = useProgress();
+  const progress = useProgress();
+
   const visible = questions.filter((q) => matchesQuery(q, deferredQuery));
+  const hasMistakes = questions.some((q) => progress.records[q.id]?.lastWrong);
 
   return (
     <div className={styles.sheet}>
-      {!simple && (
-        <SearchInput value={query} onChange={setQuery} placeholder={questions[0]?.examId === 'web' ? 'Номер или слово: padding, form, 21…' : 'Номер или слово: Кант, буддизм, 120…'} />
-      )}
-      {visible.length === 0 && <EmptyState emoji="🔍" title="Ничего не нашлось">Попробуй другое слово или номер.</EmptyState>}
+      <SearchInput value={query} onChange={setQuery} placeholder={questions[0]?.examId === 'web' ? 'Номер или слово: padding, form, 21…' : 'Номер или слово: Кант, буддизм, 120…'} />
+      <Segmented label="Вид" options={VIEW_OPTIONS} value={view} onChange={setView} />
+      <div className={styles.count}>
+        {visible.length} {plural(visible.length, 'вопрос', 'вопроса', 'вопросов')}
+        {hasMistakes && <span className={styles.legend}> · <span className={styles.legendDot} /> красный номер — в прошлый раз ответил неправильно</span>}
+      </div>
 
       <ol className={styles.list}>
         {visible.map((q) => (
-          <li key={q.id} className={styles.item}>
+          <li key={q.id} className={styles.item} id={q.id}>
             <div className={styles.qRow}>
-              <span className={cn(styles.num, records[q.id]?.lastWrong && styles.numWrong)}>{q.n}</span>
-              <span className={styles.q}>{q.q}</span>
+              <Link to={routes.topic(q.examId, q.id)} className={cn(styles.num, progress.records[q.id]?.lastWrong && styles.numWrong)} aria-label={`Открыть вопрос ${q.n}`}>{q.n}</Link>
+              <Link to={routes.topic(q.examId, q.id)} className={styles.q}>{q.q}</Link>
               <FavoriteButton questionId={q.id} />
             </div>
-            {q.code && <CodeBlock code={q.code} />}
-            <div className={styles.answer}>
-              <CircleCheck size={18} aria-hidden /> <span>{q.options[q.answer]}</span>
-            </div>
-            {q.explanation && <p className={styles.remember}>{q.explanation.remember}</p>}
-            <details className={styles.more}>
-              <summary>Почему так <ChevronDown size={16} aria-hidden /></summary>
-              {q.explanation && <p>{q.explanation.simple}</p>}
-              {q.note && <p>{q.note}</p>}
-              <p className={styles.others}>Другие варианты: {q.options.filter((_, i) => i !== q.answer).map((o) => o.trim()).join('; ')}</p>
-            </details>
+            {view === 'full' ? (
+              <ul className={styles.options}>
+                {q.options.map((option, i) => (
+                  <li key={i} className={cn(styles.option, i === q.answer && styles.correct)}>
+                    <span className={styles.letter}>{LETTERS[i]}</span>
+                    <span>{option}</span>
+                    {i === q.answer && <CircleCheck size={18} className={styles.check} aria-label="правильный ответ" />}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className={cn(styles.option, styles.correct)}>
+                <CircleCheck size={18} aria-hidden />
+                <span>{q.options[q.answer]}</span>
+              </div>
+            )}
+            {q.explanation && view === 'full' && (
+              <details className={styles.explain}>
+                <summary>Объяснение простыми словами</summary>
+                <ExplanationBox explanation={q.explanation} />
+              </details>
+            )}
+            {q.note && (
+              <div className={styles.note}><Lightbulb size={16} aria-hidden /> <span>{q.note}</span></div>
+            )}
           </li>
         ))}
       </ol>
 
-      {!simple && (
-        <button type="button" className={styles.toTop} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Наверх">
-          <ArrowUp size={20} strokeWidth={2.5} />
-        </button>
-      )}
+      <button type="button" className={styles.toTop} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Наверх">
+        <ArrowUp size={20} strokeWidth={2.5} />
+      </button>
     </div>
   );
 }

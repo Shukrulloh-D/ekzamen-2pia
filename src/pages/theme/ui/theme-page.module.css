@@ -1,6 +1,0 @@
-.page { padding-bottom: 72px; }
-.hint { margin: 0 0 12px; color: var(--muted); }
-.dock {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-width: var(--page-w); margin: 0 auto;
-  padding: 20px 16px max(12px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 35%);
-}
