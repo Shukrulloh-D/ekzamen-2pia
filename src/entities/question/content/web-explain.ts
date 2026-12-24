@@ -96,7 +96,7 @@ export const webExplanations: Record<number, Explanation> = {
     remember: '<main> — главное содержимое, один на страницу.',
   },
   24: {
-    simple: 'Подсказку при наведении показывает атрибут title. alt — текст «вместо картинки», если она не загрузилась (и для незрячих). Нам нужно title="Подсказка" — это вариант A.',
+    simple: 'Подсказку при наведении показывает атрибут title. alt — текст «вместо картинки», если она не загрузилась (и для незрячих). Нам нужно title="Подсказка".',
     remember: 'title — подсказка при наведении, alt — замена картинки.',
   },
   25: {
@@ -120,7 +120,7 @@ export const webExplanations: Record<number, Explanation> = {
     remember: '<br> — перенос строки, <hr> — линия.',
   },
   30: {
-    simple: 'По-английски «адрес» — address, с двумя d. Тег <adress> с одной d — опечатка, такого тега нет. Вариант E (<address>) правильный и существует.',
+    simple: 'По-английски «адрес» — address, с двумя d. Тег <adress> с одной d — опечатка, такого тега нет. Вариант <address> правильный и существует.',
     remember: 'address — две d, две s.',
   },
   31: {
@@ -300,7 +300,7 @@ export const webExplanations: Record<number, Explanation> = {
     remember: 'clear: left, right, both, none — все есть.',
   },
   75: {
-    simple: 'float делает элемент «плавающим»: он прижимается влево или вправо, а остальное его обтекает. Так раньше ставили блоки в ряд. Вариант B — это описание clear, не float.',
+    simple: 'float делает элемент «плавающим»: он прижимается влево или вправо, а остальное его обтекает. Так раньше ставили блоки в ряд. Вариант про отмену обтекания — это описание clear, не float.',
     remember: 'float — плавающий блок, ставит рядом.',
   },
   76: {
@@ -376,7 +376,7 @@ export const webExplanations: Record<number, Explanation> = {
     remember: 'Форма: input, select, textarea.',
   },
   94: {
-    simple: 'У <input> есть type (тип поля), name (имя для сервера), size (ширина), value (значение), checked (отмечено ли, для галочек). Вариант D — самый полный и весь правильный. В E затесался selected — это атрибут <option>, не input.',
+    simple: 'У <input> есть type (тип поля), name (имя для сервера), size (ширина), value (значение), checked (отмечено ли, для галочек). Этот список — самый полный и весь правильный. В E затесался selected — это атрибут <option>, не input.',
     remember: 'input: type, name, size, value, checked. selected — у option.',
   },
   95: {
