@@ -2,6 +2,7 @@ import './styles/global.css';
 import './styles/subjects.css';
 import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router';
 import { AnswersPage } from '@/pages/answers';
+import { CheatsPage } from '@/pages/cheats';
 import { ExamPage } from '@/pages/exam';
 import { HomePage } from '@/pages/home';
 import { NotesPage } from '@/pages/notes';
@@ -25,6 +26,7 @@ export function App() {
           <Route path="study/:examId/:mode" element={<StudyPage />} />
           <Route path="test/:examId" element={<TestSetupPage />} />
           <Route path="answers/:examId" element={<AnswersPage />} />
+          <Route path="cheats/:examId" element={<CheatsPage />} />
           <Route path="notes/:examId" element={<NotesPage />} />
           {/* Старый адрес конспекта из первой версии сайта. */}
           <Route path="read/:examId" element={<LegacyNotesRedirect />} />

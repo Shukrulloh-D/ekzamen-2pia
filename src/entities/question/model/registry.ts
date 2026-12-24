@@ -1,4 +1,5 @@
 import type { ExamId } from '@/entities/exam';
+import { cheats } from '../content/cheats';
 import { databasesIntroQuestions } from '../content/databases';
 import { databasesGuide } from '../content/databases-guide';
 import { databasesTheoryQuestions } from '../content/databases-theory';
@@ -10,7 +11,7 @@ import { programmingGuide } from '../content/programming-guide';
 import { programmingVbQuestions } from '../content/programming-vb';
 import { webQuestions } from '../content/web';
 import { webExplanations } from '../content/web-explain';
-import type { Explanation, Question, TestQuestion, TradQuestion } from './types';
+import type { CheatSection, Explanation, Question, TestQuestion, TradQuestion } from './types';
 
 /** «Правильно: теоцентризм (вариант C).» Буква из списка вопросов, как в «Все ответы». */
 const rightAnswer = (q: TestQuestion) => `Правильно: ${q.options[q.answer].trim()} (вариант ${'ABCDE'[q.answer]}).`;
@@ -36,6 +37,10 @@ const GUIDES: Partial<Record<ExamId, string>> = {
 
 export function getQuestions(examId: ExamId): Question[] {
   return BANK[examId];
+}
+
+export function getCheats(examId: ExamId): CheatSection[] {
+  return cheats[examId] ?? [];
 }
 
 export function getGuide(examId: ExamId): string | undefined {

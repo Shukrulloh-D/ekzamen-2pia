@@ -10,7 +10,6 @@ export function HomePage() {
       <ExamList />
       <WeakTopics />
       <RecentActivity />
-      <p className={styles.footer}>Консультации — в 10:00 накануне экзамена.</p>
     </div>
   );
 }

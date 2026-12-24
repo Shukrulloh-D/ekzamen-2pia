@@ -25,6 +25,14 @@ export interface Explanation {
   remember: string;
 }
 
+/** Раздел шпаргалки: пары «увидел в вопросе» и «ответ». */
+export interface CheatSection {
+  title: string;
+  rows: Array<[cue: string, answer: string]>;
+  /** Не дописывать годы жизни к именам (они уже есть или мешают). */
+  plain?: boolean;
+}
+
 /** Вопрос традиционного экзамена (билет). Текст поддерживает **жирный** и переносы строк. */
 export interface TradQuestion {
   id: string;

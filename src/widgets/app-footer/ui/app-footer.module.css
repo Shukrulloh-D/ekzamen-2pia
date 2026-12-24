@@ -1,10 +1,24 @@
 .footer { max-width: var(--page-w); margin: 8px auto 0; padding: 20px 16px max(24px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); text-align: center; }
 .version {
-  display: inline-block; padding: 8px 14px; border-radius: 99px; cursor: pointer; list-style: none;
-  font-size: 14px; color: var(--muted); background: var(--card); border: 1px solid var(--line);
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 99px; cursor: pointer;
+  font: inherit; font-size: 14px; color: var(--muted); background: var(--card); border: 1px solid var(--line);
 }
-.version::-webkit-details-marker { display: none; }
-.list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; text-align: left; font-size: 14px; line-height: 1.45; color: var(--muted); }
-.list b { color: var(--ink); }
-.footer p { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
-@media (hover: hover) { .version:hover { color: var(--ink); border-color: var(--accent); } }
+.version svg { color: var(--accent); }
+.footer > p { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+.dialog {
+  width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 20px; text-align: left;
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink);
+  box-shadow: 0 20px 60px rgb(0 0 0 / .5);
+}
+.dialog::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(2px); }
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head h2 { margin: 0; font-size: 20px; }
+.close { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: var(--card-2); color: var(--muted); cursor: pointer; }
+.release { padding: 14px 0; border-top: 1px solid var(--line); }
+.head + .release { border-top: 0; }
+.release:last-child { padding-bottom: 0; }
+.release h3 { margin: 0 0 6px; font-size: 15px; }
+.release h3 span { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.release ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; line-height: 1.45; }
+.release li::marker { color: var(--accent); }
+@media (hover: hover) { .version:hover { color: var(--ink); border-color: var(--accent); } .close:hover { color: var(--ink); } }

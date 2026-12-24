@@ -2,7 +2,7 @@ import { CircleCheck, CircleX, Flag, Home, Repeat, RotateCcw, Timer } from 'luci
 import { useEffect, useRef, useState } from 'react';
 import { recordTest } from '@/entities/progress';
 import type { Question, TestItem } from '@/entities/question';
-import { questionLabel } from '@/entities/question';
+import { questionLabel, WithYears } from '@/entities/question';
 import { plural } from '@/shared/lib';
 import { Button, Card, LinkButton } from '@/shared/ui';
 import { pickMood } from '../model/mood';
@@ -87,9 +87,9 @@ export function SessionResult({ answers, total, examMode, timeUp, flagged = [], 
               <div className={styles.reviewMeta}>{questionLabel(question)}</div>
               <div className={styles.reviewQ}>{question.q}</div>
               {chosen !== undefined && (
-                <div className={styles.yours}><CircleX size={16} /> {question.options[chosen]}</div>
+                <div className={styles.yours}><CircleX size={16} /> <span><WithYears text={question.options[chosen]} /></span></div>
               )}
-              <div className={styles.correct}><CircleCheck size={16} /> {question.options[question.answer]}</div>
+              <div className={styles.correct}><CircleCheck size={16} /> <span><WithYears text={question.options[question.answer]} /></span></div>
             </Card>
           ))}
         </section>
