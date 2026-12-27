@@ -36,9 +36,9 @@ export function SpeedrunPage() {
         </div>
       </Card>
 
-      {themes.map((theme) => (
+      {themes.map((theme, i) => (
         <section key={theme.title} className={styles.theme}>
-          <h2 className={styles.themeTitle}>{theme.title}</h2>
+          <h2 className={styles.themeTitle}>{i + 1}. {theme.title.replace(/^\d+\.\s*/, '')}</h2>
           {theme.ids.map((id) => {
             const size = getQuiz(exam.id, id).length;
             const status = statusOf(id);
