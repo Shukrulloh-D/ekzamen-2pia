@@ -1,7 +1,7 @@
 import { ArrowRight, CircleCheck, CircleX, Lightbulb } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { CodeBlock, ExplanationBox, WithYears, type TestItem } from '@/entities/question';
-import type { CheckMode } from '@/features/study-queue';
+import type { CheckMode, OptionOrder } from '@/features/study-queue';
 import { cn, shuffle } from '@/shared/lib';
 import { Button } from '@/shared/ui';
 import styles from './test-step.module.css';
@@ -9,16 +9,20 @@ import styles from './test-step.module.css';
 interface TestStepProps {
   question: TestItem;
   check: CheckMode;
+  optionOrder: OptionOrder;
   onDone: (chosen: number) => void;
 }
 
 /**
- * Один тестовый вопрос: варианты в случайном порядке, клавиши 1–5 и Enter тоже работают.
- * Варианты пронумерованы цифрами, а не буквами: буквы A–E в пояснениях — это буквы из списка вопросов.
+ * Один тестовый вопрос: варианты вперемешку или как в списке, клавиши 1–5 и Enter тоже работают.
+ * Перемешанные варианты пронумерованы цифрами, а не буквами: буквы A–E в пояснениях — это буквы из списка вопросов.
  * Годы жизни у имён видны только после ответа: до ответа они бы подсказывали эпоху.
  */
-export function TestStep({ question, check, onDone }: TestStepProps) {
-  const order = useMemo(() => shuffle(question.options.map((_, i) => i)), [question]);
+export function TestStep({ question, check, optionOrder, onDone }: TestStepProps) {
+  const order = useMemo(() => {
+    const original = question.options.map((_, i) => i);
+    return optionOrder === 'random' ? shuffle(original) : original;
+  }, [question, optionOrder]);
   const [chosen, setChosen] = useState<number | null>(null);
   const answered = chosen !== null;
   const isRight = chosen === question.answer;
@@ -49,7 +53,7 @@ export function TestStep({ question, check, onDone }: TestStepProps) {
           const state = !answered ? '' : index === question.answer ? styles.right : index === chosen ? styles.wrong : styles.dim;
           return (
             <button key={index} type="button" className={cn(styles.option, state)} onClick={() => choose(index)} disabled={answered}>
-              <span className={styles.letter}>{position + 1}</span>
+              <span className={styles.letter}>{optionOrder === 'random' ? position + 1 : 'ABCDEFGH'[position]}</span>
               <span className={styles.text}>{answered ? <WithYears text={question.options[index]} /> : question.options[index]}</span>
               {answered && index === question.answer && <CircleCheck size={20} className={styles.mark} />}
               {answered && index === chosen && !isRight && <CircleX size={20} className={styles.mark} />}

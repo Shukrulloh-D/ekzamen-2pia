@@ -1,12 +1,24 @@
 import { LEARNED_BOX, type ProgressState } from '@/entities/progress';
 import type { Question } from '@/entities/question';
 import { shuffle } from '@/shared/lib';
-import { CRAM_SESSION_SIZE, SMART_SESSION_SIZE, type StudyConfig } from './config';
+import { CRAM_SESSION_SIZE, SMART_SESSION_SIZE, type QuestionPool, type StudyConfig } from './config';
 
 const DAY_MS = 86_400_000;
 
 /** Номер вопроса для диапазона «с … по …» (у задач без номера — после всех). */
 const numberOf = (q: Question, index: number) => q.n ?? 10_000 + index;
+
+/** Подходит ли вопрос под фильтр «Какие вопросы». */
+export function matchesPool(id: string, pool: QuestionPool, { records }: ProgressState, favorites: readonly string[]): boolean {
+  const record = records[id];
+  switch (pool) {
+    case 'all': return true;
+    case 'new': return !record;
+    case 'unlearned': return !record || record.box < LEARNED_BOX;
+    case 'mistakes': return Boolean(record?.lastWrong);
+    case 'favorites': return favorites.includes(id);
+  }
+}
 
 /** Собирает очередь вопросов для сессии по настройкам. */
 export function buildQueue(
@@ -48,16 +60,14 @@ export function buildQueue(
     case 'custom': {
       const filtered = pool.filter((q, i) => {
         const n = numberOf(q, i);
-        if (n < config.from || n > config.to) return false;
-        const record = records[q.id];
-        if (config.pool === 'new') return !record;
-        if (config.pool === 'unlearned') return !record || record.box < LEARNED_BOX;
-        if (config.pool === 'mistakes') return Boolean(record?.lastWrong);
-        if (config.pool === 'favorites') return favorites.includes(q.id);
-        return true;
+        return n >= config.from && n <= config.to && matchesPool(q.id, config.pool, progress, favorites);
       });
-      const ordered = config.order === 'random' ? shuffle(filtered) : filtered;
-      return config.count > 0 ? ordered.slice(0, config.count) : ordered;
+      const mixed = shuffle(filtered);
+      const picked = config.count > 0 ? mixed.slice(0, config.count) : mixed;
+      if (config.order === 'random') return picked;
+      // Без перемешивания: те же случайные вопросы, но по порядку номеров.
+      const chosen = new Set(picked);
+      return filtered.filter((q) => chosen.has(q));
     }
   }
 }
