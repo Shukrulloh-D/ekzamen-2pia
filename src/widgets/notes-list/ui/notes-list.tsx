@@ -1,10 +1,11 @@
-import { ChevronDown, Compass, Maximize2 } from 'lucide-react';
+import { Check, ChevronDown, Compass, Maximize2, Zap } from 'lucide-react';
 import { Link } from 'react-router';
 import { useDeferredValue, useState } from 'react';
-import { AnswerBody, partTitle, RichText, type TradItem } from '@/entities/question';
+import { quizStatus, useProgress } from '@/entities/progress';
+import { AnswerBody, getQuiz, partTitle, RichText, type TradItem } from '@/entities/question';
 import { matchesQuery, SearchInput } from '@/features/search-questions';
 import { routes } from '@/shared/config/routes';
-import { EmptyState } from '@/shared/ui';
+import { EmptyState, LinkButton } from '@/shared/ui';
 import styles from './notes-list.module.css';
 
 interface NotesListProps {
@@ -50,19 +51,25 @@ export function NotesList({ questions, guide }: NotesListProps) {
 
 function NoteItem({ question }: { question: TradItem }) {
   const [open, setOpen] = useState(false);
+  const quiz = getQuiz(question.examId, question.id);
+  const passed = quizStatus(quiz.map((q) => q.id), useProgress()) === 'passed';
   return (
     <details className={styles.item} onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary className={styles.summary}>
         <span className={styles.num}>{question.n ?? '★'}</span>
         <span className={styles.q}>{question.q}</span>
+        {passed && <Check size={18} strokeWidth={3} className={styles.passed} aria-label="мини-тест пройден" />}
         <ChevronDown size={18} className={styles.chevron} aria-hidden />
       </summary>
       {/* Ответ рендерится только когда открыт — страница с 64 билетами остаётся лёгкой. */}
       {open && (
         <div className={styles.body}>
           <AnswerBody question={question} />
+          {quiz.length > 0 && (
+            <LinkButton wide className={styles.quiz} to={routes.quiz(question.examId, question.id)} icon={<Zap size={18} />}>Мини-тест на {quiz.length}</LinkButton>
+          )}
           <Link to={routes.topic(question.examId, question.id)} className={styles.open}>
-            <Maximize2 size={14} /> Открыть отдельно: «Понять тему» и «Расскажи сам»
+            <Maximize2 size={14} /> Открыть отдельно и рассказать самому
           </Link>
         </div>
       )}
