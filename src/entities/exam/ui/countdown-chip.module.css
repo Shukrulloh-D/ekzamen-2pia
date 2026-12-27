@@ -34,3 +34,4 @@
 .dot { flex: none; width: 10px; height: 10px; padding: 0; border-radius: 50%; animation: none; }
 .dot.calm { background: var(--accent); }
 .row .when { margin-left: 16px; }
+.done { opacity: .5; }

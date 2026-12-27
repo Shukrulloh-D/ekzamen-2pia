@@ -43,6 +43,7 @@ export function StudyPage() {
         key={location.key}
         makeQueue={() => buildQueue(pool, config, getProgress(), getActivity().favorites)}
         check={config.check}
+        optionOrder={config.options}
         minutes={config.minutes}
         showSubject={isAll}
         backTo={backTo}
