@@ -4,6 +4,11 @@
  */
 export const VERSIONS: Array<{ version: string; date: string; items: string[] }> = [
   {
+    version: '3.9', date: '27 декабря', items: [
+      'Добавили «С нуля» по базам данных: 16 коротких глав с картинками, от первой таблицы до JOIN.',
+    ],
+  },
+  {
     version: '3.8', date: '27 декабря', items: [
       'Добавили раздел «С нуля» по WEB: 15 коротких глав с картинками и примерами, от тега до margin и padding.',
     ],
