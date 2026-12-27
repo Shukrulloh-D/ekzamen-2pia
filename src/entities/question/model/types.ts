@@ -33,6 +33,18 @@ export interface CheatSection {
   plain?: boolean;
 }
 
+/** Глава раздела «С нуля». Текст как в билетах: **жирный**, списки, код между строками ~~~. */
+export interface BasicsChapter {
+  id: string;
+  title: string;
+  text: string;
+  code?: string;
+  /** Имя схемы из diagrams.ts. */
+  img?: string;
+  /** Одна-две строки, которые стоит запомнить. */
+  remember?: string;
+}
+
 /** Вопрос традиционного экзамена (билет). Текст поддерживает **жирный** и переносы строк. */
 export interface TradQuestion {
   id: string;

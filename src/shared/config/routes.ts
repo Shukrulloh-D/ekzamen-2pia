@@ -9,6 +9,8 @@ export const routes = {
   testSetup: (examId: string) => `/test/${examId}`,
   answers: (examId: string) => `/answers/${examId}`,
   cheats: (examId: string) => `/cheats/${examId}`,
+  /** «С нуля»: предмет по главам. */
+  basics: (examId: string) => `/basics/${examId}`,
   notes: (examId: string) => `/notes/${examId}`,
   /** Спидран: темы с короткими тестами. */
   speedrun: (examId: string) => `/speedrun/${examId}`,
