@@ -1,3 +1,5 @@
+import { webDiagrams } from './diagrams-web';
+
 // Схемы-картинки к вопросам (inline SVG, подстраиваются под светлую/тёмную тему через CSS-переменные).
 // Ключ указывается в поле img вопроса.
 const AR = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="acc"/></marker></defs>`;
@@ -21,6 +23,7 @@ const tbl = (x: number, y: number, widths: number[], rows: string[][], h = 20) =
   }).join("")).join("");
 
 export const diagrams: Record<string, string> = {
+  ...webDiagrams,
   "vb-ide": svg(360, 230,
     box(4, 4, 352, 18, "Главное меню: File  Edit  View  Project  Run …", "hl", 3) +
     box(4, 26, 352, 18, "Панель инструментов: ▶ Start (F5)  ⏸  ■", "hl", 3) +
