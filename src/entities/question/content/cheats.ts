@@ -1,9 +1,11 @@
 import type { ExamId } from '@/entities/exam';
 import type { CheatSection } from '../model/types';
+import { databasesCheats } from './databases-cheats';
 import { lifeRow } from './philosophers';
 
 /** Шпаргалка: самое нужное парами «увидел в вопросе — вспомни ответ». Только то, что реально есть в тесте. */
 export const cheats: Partial<Record<ExamId, CheatSection[]>> = {
+  databases: databasesCheats,
   philosophy: [
     {
       title: 'Эпоха — что в центре',
