@@ -1,6 +1,7 @@
 import type { ExamId } from '@/entities/exam';
 import { cheats } from '../content/cheats';
 import { databasesIntroQuestions } from '../content/databases';
+import { databasesExplanations } from '../content/databases-explain';
 import { databasesGuide } from '../content/databases-guide';
 import { databasesTheoryQuestions } from '../content/databases-theory';
 import { philosophyQuestions } from '../content/philosophy';
@@ -26,7 +27,7 @@ const BANK: Record<ExamId, Question[]> = {
   philosophy: asTest('philosophy', philosophyQuestions, philosophyExplanations),
   programming: asTrad('programming', [...programmingVbQuestions, ...programmingCppQuestions], programmingExplanations),
   web: asTest('web', webQuestions, webExplanations),
-  databases: asTrad('databases', [...databasesIntroQuestions, ...databasesTheoryQuestions]),
+  databases: asTrad('databases', [...databasesIntroQuestions, ...databasesTheoryQuestions], databasesExplanations),
 };
 
 /** Советы «как готовиться и сдавать» по предмету. */
