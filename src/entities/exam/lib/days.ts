@@ -16,6 +16,14 @@ export function examStartMs(exam: Exam): number {
   return new Date(`${exam.date}T${exam.time}:00`).getTime();
 }
 
+/** Сколько длится экзамен, с запасом. */
+const EXAM_MS = 4 * 3_600_000;
+
+/** Экзамен уже позади. */
+export function isFinished(exam: Exam, now = new Date()): boolean {
+  return now.getTime() > examStartMs(exam) + EXAM_MS;
+}
+
 /** «через 5 дней», «завтра», «сегодня!», «сдан». */
 export function daysLabel(days: number): string {
   if (days < 0) return 'сдан';

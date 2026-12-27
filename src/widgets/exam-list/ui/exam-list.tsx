@@ -1,6 +1,6 @@
 import { CalendarDays, MapPin, Play, RotateCw } from 'lucide-react';
 import { Link } from 'react-router';
-import { daysUntil, ExamIcon, exams, type Exam } from '@/entities/exam';
+import { daysUntil, ExamIcon, examsInOrder, isFinished, type Exam } from '@/entities/exam';
 import { computeStats, useProgress } from '@/entities/progress';
 import { getQuestions } from '@/entities/question';
 import { lastStudyRoute } from '@/features/resume-study';
@@ -9,11 +9,11 @@ import { cn } from '@/shared/lib';
 import { ProgressBar } from '@/shared/ui';
 import styles from './exam-list.module.css';
 
-/** Предметы на главной — плитки 2×2 с кнопкой «Начать» или «Продолжить». */
+/** Предметы на главной — плитки 2×2, сданные в конце, с кнопкой «Начать» или «Продолжить». */
 export function ExamList() {
   return (
     <div className={styles.grid}>
-      {exams.map((exam) => (
+      {examsInOrder().map((exam) => (
         <ExamTile key={exam.id} exam={exam} />
       ))}
     </div>
@@ -24,12 +24,13 @@ function ExamTile({ exam }: { exam: Exam }) {
   const progress = useProgress();
   const stats = computeStats(getQuestions(exam.id).map((q) => q.id), progress);
   const days = daysUntil(exam);
+  const done = isFinished(exam);
   const shortDate = new Date(`${exam.date}T00:00:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
 
   const resumeTo = lastStudyRoute(exam.id);
 
   return (
-    <div className={cn(styles.tile, days < 0 && styles.past)} data-subject={exam.id}>
+    <div className={cn(styles.tile, done && styles.past)} data-subject={exam.id}>
       <Link to={routes.exam(exam.id)} className={styles.open}>
         <div className={styles.icon}><ExamIcon examId={exam.id} size={22} /></div>
         <div className={styles.name}>{exam.name}</div>
@@ -37,7 +38,7 @@ function ExamTile({ exam }: { exam: Exam }) {
           <CalendarDays size={13} aria-hidden /> {shortDate}, {exam.time}
         </div>
         <div className={styles.when}>
-          <MapPin size={13} aria-hidden /> {exam.room} · {shortDays(days)}
+          <MapPin size={13} aria-hidden /> {exam.room} · {done ? 'сдан' : shortDays(days)}
         </div>
         <div className={styles.bottom}>
           <div className={styles.statsRow}>
@@ -55,9 +56,8 @@ function ExamTile({ exam }: { exam: Exam }) {
   );
 }
 
-/** Коротко, чтобы влезало в плитку: «7 дн.», «завтра», «сдан». */
+/** Коротко, чтобы влезало в плитку: «7 дн.», «завтра». */
 function shortDays(days: number): string {
-  if (days < 0) return 'сдан';
   if (days === 0) return 'сегодня';
   if (days === 1) return 'завтра';
   return `${days} дн.`;

@@ -12,7 +12,7 @@ export function TestSetupPage() {
   return (
     <div data-subject={exam.id}>
       <PageHeader title="Тест" subtitle={exam.name} backTo={routes.exam(exam.id)} icon={<ListChecks size={24} />} />
-      <TestFilterForm examId={exam.id} questions={getQuestions(exam.id)} />
+      <TestFilterForm key={exam.id} examId={exam.id} questions={getQuestions(exam.id)} />
     </div>
   );
 }
