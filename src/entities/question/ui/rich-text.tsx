@@ -86,7 +86,7 @@ function toBlocks(text: string): Block[] {
 }
 
 /** **жирный** → <mark>. */
-function inline(text: string): ReactNode {
+export function inline(text: string): ReactNode {
   const parts = text.split(/\*\*(.+?)\*\*/g);
   return parts.map((part, i) =>
     i % 2 === 1 ? <mark key={i} className={styles.mark}>{part}</mark> : <Fragment key={i}>{part}</Fragment>,
