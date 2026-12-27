@@ -1,0 +1,22 @@
+.page { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.top { display: grid; gap: 12px; }
+.lead { margin: 0; color: var(--muted); font-size: 15px; }
+.count { font-size: 14px; font-weight: 700; }
+.buttons { display: grid; gap: 10px; }
+.theme { display: grid; gap: 8px; }
+.themeTitle { margin: 10px 2px 0; font: 700 16px var(--font-display); }
+.item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line); transition: border-color .2s ease;
+}
+.num {
+  flex: none; min-width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  font: 700 14px var(--font-display); background: var(--subject-soft); color: var(--subject);
+}
+.passed { background: var(--good-soft); color: var(--good); }
+.started { background: var(--partial-soft); color: var(--partial); }
+.text { display: grid; gap: 2px; min-width: 0; }
+.q { font-weight: 600; line-height: 1.35; }
+.size { font-size: 13px; color: var(--muted); }
+.arrow { margin-left: auto; flex: none; color: var(--muted); }
+@media (hover: hover) { .item:hover { border-color: var(--subject, var(--accent)); } }

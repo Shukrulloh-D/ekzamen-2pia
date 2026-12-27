@@ -1,9 +1,11 @@
 import { Fragment, type ReactNode } from 'react';
+import { CodeBlock } from './code-block';
 import styles from './rich-text.module.css';
 
 /**
  * Превращает текст ответа в аккуратную вёрстку:
  * строки «• …» → список, «1. …» → нумерованный пункт,
+ * строки между ~~~ → блок кода,
  * строка целиком **жирная** → подзаголовок, **слово** → выделение маркером.
  */
 export function RichText({ text }: { text: string }) {
@@ -12,6 +14,7 @@ export function RichText({ text }: { text: string }) {
     <div className={styles.rich}>
       {blocks.map((block, i) => {
         if (block.type === 'heading') return <h4 key={i} className={styles.heading}>{inline(block.text)}</h4>;
+        if (block.type === 'code') return <CodeBlock key={i} code={block.lines.join('\n')} />;
         if (block.type === 'list') {
           return (
             <ul key={i} className={styles.list}>
@@ -40,6 +43,7 @@ export function RichText({ text }: { text: string }) {
 type Block =
   | { type: 'heading'; text: string }
   | { type: 'paragraph'; text: string }
+  | { type: 'code'; lines: string[] }
   | { type: 'list'; items: string[] }
   | { type: 'steps'; items: Array<{ num: string; text: string }> };
 
@@ -49,8 +53,18 @@ const HEADING = /^\*\*[^*]+\*\*:?$/;
 
 function toBlocks(text: string): Block[] {
   const blocks: Block[] = [];
+  let code: string[] | null = null;
   for (const raw of text.split('\n')) {
     const line = raw.trimEnd();
+    if (line.trim() === '~~~') {
+      if (code) blocks.push({ type: 'code', lines: code });
+      code = code ? null : [];
+      continue;
+    }
+    if (code) {
+      code.push(line);
+      continue;
+    }
     if (!line.trim()) continue;
     const last = blocks[blocks.length - 1];
     if (HEADING.test(line.trim())) {
@@ -72,7 +86,7 @@ function toBlocks(text: string): Block[] {
 }
 
 /** **жирный** → <mark>. */
-function inline(text: string): ReactNode {
+export function inline(text: string): ReactNode {
   const parts = text.split(/\*\*(.+?)\*\*/g);
   return parts.map((part, i) =>
     i % 2 === 1 ? <mark key={i} className={styles.mark}>{part}</mark> : <Fragment key={i}>{part}</Fragment>,

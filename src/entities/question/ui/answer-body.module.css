@@ -4,7 +4,7 @@
   font: 700 12px/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
 }
 .simple { padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
-.say { padding: 12px 14px; border-radius: 10px; background: var(--good-soft); }
+.say { display: grid; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--good-soft); }
 .figure { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 .code {
   margin: 0; padding: 14px; border-radius: var(--radius); overflow-x: auto;
@@ -15,3 +15,14 @@
 .ask { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; background: var(--card); }
 .ask summary { cursor: pointer; font-weight: 700; }
 .ask[open] summary { margin-bottom: 8px; }
+
+.more { border: 1px solid var(--line); border-radius: 14px; background: var(--card-2); transition: border-color .2s ease; }
+.more > summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary svg { flex: none; color: var(--accent); }
+.moreText { display: grid; }
+.moreText > span { font-size: 13px; color: var(--muted); }
+.more > summary .chevron { margin-left: auto; color: var(--muted); transition: transform .2s; }
+.more[open] > summary .chevron { transform: rotate(180deg); }
+.moreBody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); padding: 2px 14px 16px; }
+@media (hover: hover) { .more:hover { border-color: var(--accent); } }

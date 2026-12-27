@@ -10,6 +10,10 @@ export const routes = {
   answers: (examId: string) => `/answers/${examId}`,
   cheats: (examId: string) => `/cheats/${examId}`,
   notes: (examId: string) => `/notes/${examId}`,
+  /** Спидран: темы с короткими тестами. */
+  speedrun: (examId: string) => `/speedrun/${examId}`,
+  /** Мини-тест к одному вопросу билета; MIXED_QUIZ — случайные задания из всех тем. */
+  quiz: (examId: string, questionId: string) => `/quiz/${examId}/${questionId}`,
   ticket: (examId: string) => `/ticket/${examId}`,
   topic: (examId: string, questionId: string) => `/topic/${examId}/${questionId}`,
   stats: () => '/stats',
@@ -17,3 +21,5 @@ export const routes = {
 
 /** Идентификатор «все предметы сразу» для смешанной тренировки. */
 export const ALL_EXAMS = 'all';
+/** Мини-тест вперемешку по всем темам (вместо id вопроса). */
+export const MIXED_QUIZ = 'mix';
