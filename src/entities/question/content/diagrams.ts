@@ -2,8 +2,10 @@
 // Ключ указывается в поле img вопроса.
 import { arr, box, dia, poly, svg, tbl, txt } from "./diagram-kit";
 import { diagramsProgramming } from "./diagrams-programming";
+import { webDiagrams } from "./diagrams-web";
 
 export const diagrams: Record<string, string> = {
+  ...webDiagrams,
   ...diagramsProgramming,
   "vb-ide": svg(360, 230,
     box(4, 4, 352, 18, "Главное меню: File  Edit  View  Project  Run …", "hl", 3) +
