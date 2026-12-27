@@ -2,6 +2,7 @@ import {
   BookOpen,
   CalendarDays,
   Flame,
+  GraduationCap,
   CircleAlert,
   Layers,
   ListChecks,
@@ -23,7 +24,7 @@ import {
   type Exam,
 } from "@/entities/exam";
 import { computeStats, useProgress } from "@/entities/progress";
-import { getCheats, getQuestions, getQuizThemes } from "@/entities/question";
+import { getBasics, getCheats, getQuestions, getQuizThemes } from "@/entities/question";
 import { ResetProgressButton } from "@/features/reset-progress";
 import { CRAM_SESSION_SIZE } from "@/features/study-queue";
 import { routes } from "@/shared/config/routes";
@@ -193,6 +194,17 @@ export function ExamPage() {
               ),
             )}
           </nav>
+          {getBasics(exam.id).length > 0 && (
+            <Link to={routes.basics(exam.id)} className={styles.cheats}>
+              <GraduationCap size={22} aria-hidden />
+              <span>
+                <b>С нуля</b>
+                <span className={styles.cramHint}>
+                  Ничего не знаешь по предмету? Начни отсюда, всё по порядку
+                </span>
+              </span>
+            </Link>
+          )}
           {getCheats(exam.id).length > 0 && (
             <Link to={routes.cheats(exam.id)} className={styles.cheats}>
               <Lightbulb size={22} aria-hidden />

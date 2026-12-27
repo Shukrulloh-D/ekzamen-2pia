@@ -1,4 +1,7 @@
 import type { ExamId } from '@/entities/exam';
+import { databasesBasics } from '../content/basics-databases';
+import { programmingBasics } from '../content/basics-programming';
+import { webBasics } from '../content/basics-web';
 import { cheats } from '../content/cheats';
 import { databasesIntroQuestions } from '../content/databases';
 import { databasesExplanations } from '../content/databases-explain';
@@ -19,7 +22,7 @@ import { programmingZero } from '../content/programming-zero';
 import { webQuestions } from '../content/web';
 import { webExplanations } from '../content/web-explain';
 import { partTitle } from '../lib/label';
-import type { CheatSection, Explanation, Question, QuizTheme, TestItem, TestQuestion, TradQuestion } from './types';
+import type { BasicsChapter, CheatSection, Explanation, Question, QuizTheme, TestItem, TestQuestion, TradQuestion } from './types';
 
 /** «Правильно: теоцентризм (вариант C).» Буква из списка вопросов, как в «Все ответы». */
 const rightAnswer = (q: TestQuestion) => `Правильно: ${q.options[q.answer].trim()} (вариант ${'ABCDE'[q.answer]}).`;
@@ -102,6 +105,17 @@ export function getQuestions(examId: ExamId): Question[] {
 
 export function getCheats(examId: ExamId): CheatSection[] {
   return cheats[examId] ?? [];
+}
+
+/** Раздел «С нуля»: главы по порядку (пусто, если их ещё нет). */
+const BASICS: Partial<Record<ExamId, BasicsChapter[]>> = {
+  programming: programmingBasics,
+  web: webBasics,
+  databases: databasesBasics,
+};
+
+export function getBasics(examId: ExamId): BasicsChapter[] {
+  return BASICS[examId] ?? [];
 }
 
 export function getGuide(examId: ExamId): string | undefined {
