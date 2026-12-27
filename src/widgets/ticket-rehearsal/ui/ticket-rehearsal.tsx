@@ -1,8 +1,8 @@
-import { Dices, Eye, Timer } from 'lucide-react';
+import { Dices, Eye, KeyRound, Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { examStartMs, findExam } from '@/entities/exam';
 import { gradeQuestion, type Grade } from '@/entities/progress';
-import { AnswerBody, type TradItem } from '@/entities/question';
+import { AnswerBody, KeyPoints, type TradItem } from '@/entities/question';
 import { GradeButtons } from '@/features/grade-answer';
 import { cn, shuffle } from '@/shared/lib';
 import { Button, Card } from '@/shared/ui';
@@ -29,6 +29,7 @@ function drawTicket(questions: TradItem[]): TradItem[] {
 export function TicketRehearsal({ questions }: { questions: TradItem[] }) {
   const [ticket, setTicket] = useState(() => drawTicket(questions));
   const [revealed, setRevealed] = useState(false);
+  const [hinted, setHinted] = useState(false);
   const [left, setLeft] = useState(PREP_SECONDS);
   const [graded, setGraded] = useState<Record<string, Grade>>({});
 
@@ -41,6 +42,7 @@ export function TicketRehearsal({ questions }: { questions: TradItem[] }) {
   const redraw = () => {
     setTicket(drawTicket(questions));
     setRevealed(false);
+    setHinted(false);
     setLeft(PREP_SECONDS);
     setGraded({});
     window.scrollTo({ top: 0 });
@@ -64,10 +66,16 @@ export function TicketRehearsal({ questions }: { questions: TradItem[] }) {
         </p>
         <ol className={styles.questions}>
           {ticket.map((q) => (
-            <li key={q.id}>{q.q}{q.n && <span className={styles.num}> (№ {q.n})</span>}</li>
+            <li key={q.id}>
+              {q.q}{q.n && <span className={styles.num}> (№ {q.n})</span>}
+              {hinted && !revealed && q.points && <div className={styles.points}><KeyPoints points={q.points} /></div>}
+            </li>
           ))}
         </ol>
         <div className={styles.actions}>
+          {!revealed && !hinted && ticket.some((q) => q.points) && (
+            <Button wide variant="soft" icon={<KeyRound size={18} />} onClick={() => setHinted(true)}>Подсказка: опорные слова</Button>
+          )}
           {!revealed && <Button wide icon={<Eye size={18} />} onClick={() => setRevealed(true)}>Показать ответы</Button>}
           <Button wide variant="soft" icon={<Dices size={18} />} onClick={redraw}>Другой билет</Button>
         </div>
