@@ -11,3 +11,4 @@
 .answer { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 .answerTitle { margin: 0; padding: 14px; border-radius: 12px; text-align: center; background: var(--subject-soft, var(--accent-soft)); font: 700 18px/1.35 var(--font-body); }
 .saved { margin: 0; text-align: center; color: var(--good); font-weight: 700; }
+.points { margin-top: 8px; font-weight: 400; font-size: 15px; }

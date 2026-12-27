@@ -11,6 +11,7 @@ import {
   ScrollText,
   Sparkles,
   Ticket,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { Link, Navigate } from "react-router";
@@ -22,7 +23,7 @@ import {
   type Exam,
 } from "@/entities/exam";
 import { computeStats, useProgress } from "@/entities/progress";
-import { getCheats, getGuide, getQuestions } from "@/entities/question";
+import { getCheats, getQuestions, getQuizThemes } from "@/entities/question";
 import { ResetProgressButton } from "@/features/reset-progress";
 import { CRAM_SESSION_SIZE } from "@/features/study-queue";
 import { routes } from "@/shared/config/routes";
@@ -44,7 +45,7 @@ interface Action {
   disabled?: boolean;
 }
 
-function actionsFor(exam: Exam, mistakes: number, hasGuide: boolean): Action[] {
+function actionsFor(exam: Exam, mistakes: number, hasQuiz: boolean): Action[] {
   const id = exam.id;
   const mistakesAction: Action = {
     to: routes.study(id, "mistakes"),
@@ -81,21 +82,31 @@ function actionsFor(exam: Exam, mistakes: number, hasGuide: boolean): Action[] {
       to: routes.notes(id),
       icon: BookOpen,
       title: "Конспект",
-      hint: hasGuide ? "Ответы на 52 вопроса, 12 задачек и советы" : "Все ответы",
+      hint: "Что написать на листке, а под кнопкой объяснение с нуля",
     },
+    ...(hasQuiz
+      ? [
+          {
+            to: routes.speedrun(id),
+            icon: Zap,
+            title: "Спидран",
+            hint: "Короткие тесты с объяснениями по каждому вопросу",
+          },
+        ]
+      : []),
     {
       to: routes.study(id, "smart"),
       icon: Layers,
-      title: "Карточки",
-      hint: "Вспомни ответ сам, потом открой и сверь",
+      title: "Расскажи сам",
+      hint: "Вспомни ответ по опорным словам, потом открой и сверь",
     },
     {
       to: routes.ticket(id),
       icon: Ticket,
       title: "Билет",
-      hint: "Как на экзамене: случайный билет из 3 вопросов, отвечаешь сам",
+      hint: "Как на экзамене: тянешь билет, 20 минут пишешь, рассказываешь",
     },
-    mistakesAction,
+    ...(hasQuiz && mistakes === 0 ? [] : [mistakesAction]),
   ];
 }
 
@@ -162,7 +173,7 @@ export function ExamPage() {
             </Link>
           )}
           <nav className={styles.actions} aria-label="Режимы подготовки">
-            {actionsFor(exam, stats.mistakes, Boolean(getGuide(exam.id))).map(
+            {actionsFor(exam, stats.mistakes, getQuizThemes(exam.id).length > 0).map(
               (action) => (
                 <Link
                   key={action.title}

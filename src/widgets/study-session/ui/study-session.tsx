@@ -26,6 +26,11 @@ interface StudySessionProps {
   backTo: string;
   mistakesTo?: string;
   allTo?: string;
+  backLabel?: string;
+  /** Куда идти после сессии: следующая тема спидрана. */
+  next?: { to: string; label: string };
+  /** Где прочитать тему, если тест не пошёл. */
+  readTo?: string;
 }
 
 /**
@@ -33,7 +38,7 @@ interface StudySessionProps {
  * «Учусь»: ответ сразу, ошибки возвращаются в конец один раз.
  * «Как на экзамене»: без подсказок, таймер, отметка «Не уверен», оценка в конце.
  */
-export function StudySession({ makeQueue, check, optionOrder = 'random', minutes = 0, showSubject, backTo, mistakesTo, allTo }: StudySessionProps) {
+export function StudySession({ makeQueue, check, optionOrder = 'random', minutes = 0, showSubject, backTo, mistakesTo, allTo, backLabel, next, readTo }: StudySessionProps) {
   const [queue, setQueue] = useState(makeQueue);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<SessionAnswer[]>([]);
@@ -71,6 +76,9 @@ export function StudySession({ makeQueue, check, optionOrder = 'random', minutes
         flagged={queue.filter((q) => flagged.has(q.id))}
         backTo={backTo}
         mistakesTo={mistakesTo}
+        backLabel={backLabel}
+        next={next}
+        readTo={readTo}
         onRestart={restart}
       />
     );

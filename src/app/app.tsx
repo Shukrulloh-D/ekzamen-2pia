@@ -6,6 +6,8 @@ import { CheatsPage } from '@/pages/cheats';
 import { ExamPage } from '@/pages/exam';
 import { HomePage } from '@/pages/home';
 import { NotesPage } from '@/pages/notes';
+import { QuizPage } from '@/pages/quiz';
+import { SpeedrunPage } from '@/pages/speedrun';
 import { StatsPage } from '@/pages/stats';
 import { StudyPage } from '@/pages/study';
 import { TestSetupPage } from '@/pages/test-setup';
@@ -30,6 +32,8 @@ export function App() {
           <Route path="notes/:examId" element={<NotesPage />} />
           {/* Старый адрес конспекта из первой версии сайта. */}
           <Route path="read/:examId" element={<LegacyNotesRedirect />} />
+          <Route path="speedrun/:examId" element={<SpeedrunPage />} />
+          <Route path="quiz/:examId/:questionId" element={<QuizPage />} />
           <Route path="ticket/:examId" element={<TicketPage />} />
           <Route path="topic/:examId/:questionId" element={<TopicPage />} />
           <Route path="stats" element={<StatsPage />} />
