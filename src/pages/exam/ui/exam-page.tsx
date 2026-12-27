@@ -161,7 +161,8 @@ export function ExamPage() {
               Настоящие вопросы добавим, как только будет список.
             </p>
           )}
-          {daysUntil(exam) >= 0 && daysUntil(exam) <= 3 && (
+          {/* Билеты вслепую по карточкам новичку не помогут: до последнего дня пусть идёт спидран. */}
+          {daysUntil(exam) >= 0 && daysUntil(exam) <= (exam.type === "trad" ? 1 : 3) && (
             <Link to={routes.study(exam.id, "cram")} className={styles.cram}>
               <Flame size={22} aria-hidden />
               <span>

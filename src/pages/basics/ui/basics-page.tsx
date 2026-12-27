@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { Link, Navigate } from 'react-router';
 import { useExamParam } from '@/entities/exam';
-import { BasicsBody, getBasics } from '@/entities/question';
+import { BasicsBody, getBasics, getQuizThemes } from '@/entities/question';
 import { routes } from '@/shared/config/routes';
 import { PageHeader } from '@/shared/ui';
 import styles from './basics-page.module.css';
@@ -14,7 +14,9 @@ export function BasicsPage() {
 
   const next = exam.type === 'test'
     ? { to: routes.testSetup(exam.id), text: 'Прочитал? Проверь себя в тесте' }
-    : { to: routes.notes(exam.id), text: 'Прочитал? Открывай конспект' };
+    : getQuizThemes(exam.id).length > 0
+      ? { to: routes.speedrun(exam.id), text: 'Прочитал? Проверь себя в спидране' }
+      : { to: routes.notes(exam.id), text: 'Прочитал? Открывай конспект' };
 
   return (
     <div className={styles.page} data-subject={exam.id}>

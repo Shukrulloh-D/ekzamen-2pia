@@ -67,7 +67,7 @@ export function TicketRehearsal({ questions }: { questions: TradItem[] }) {
         <ol className={styles.questions}>
           {ticket.map((q) => (
             <li key={q.id}>
-              {q.q}{q.n && <span className={styles.num}> (№ {q.n})</span>}
+              {q.q} <span className={styles.num}>({q.n ? `№ ${q.n}` : 'для практики, в списке вопросов её нет'})</span>
               {hinted && !revealed && q.points && <div className={styles.points}><KeyPoints points={q.points} /></div>}
             </li>
           ))}
