@@ -1,4 +1,4 @@
-import { CircleCheck, CircleX, Flag, Home, Repeat, RotateCcw, Timer } from 'lucide-react';
+import { ArrowRight, BookOpen, CircleCheck, CircleX, Flag, Home, Repeat, RotateCcw, Timer } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { recordTest } from '@/entities/progress';
 import type { Question, TestItem } from '@/entities/question';
@@ -19,11 +19,14 @@ interface SessionResultProps {
   flagged?: Question[];
   backTo: string;
   mistakesTo?: string;
+  backLabel?: string;
+  next?: { to: string; label: string };
+  readTo?: string;
   onRestart: () => void;
 }
 
 /** Итог сессии: счёт, настроение и разбор ошибок. */
-export function SessionResult({ answers, total, examMode, timeUp, flagged = [], backTo, mistakesTo, onRestart }: SessionResultProps) {
+export function SessionResult({ answers, total, examMode, timeUp, flagged = [], backTo, mistakesTo, backLabel = 'К предмету', next, readTo, onRestart }: SessionResultProps) {
   // Повторно заданные (после ошибки) вопросы считаем по первой попытке.
   const firstTry = dedupe(answers);
   const good = firstTry.filter((a) => a.grade === 'good' || a.grade === 'easy').length;
@@ -96,11 +99,13 @@ export function SessionResult({ answers, total, examMode, timeUp, flagged = [], 
       )}
 
       <div className={styles.actions}>
+        {next && <LinkButton to={next.to} wide icon={<ArrowRight size={18} />}>{next.label}</LinkButton>}
+        {readTo && bad > 0 && <LinkButton to={readTo} variant="soft" wide icon={<BookOpen size={18} />}>Прочитать тему</LinkButton>}
         {bad > 0 && mistakesTo && (
           <LinkButton to={mistakesTo} wide icon={<Repeat size={18} />}>Прогнать ошибки ещё раз</LinkButton>
         )}
         <Button variant="soft" wide icon={<RotateCcw size={18} />} onClick={onRestart}>Ещё раунд</Button>
-        <LinkButton to={backTo} variant="ghost" wide icon={<Home size={18} />}>К предмету</LinkButton>
+        <LinkButton to={backTo} variant="ghost" wide icon={<Home size={18} />}>{backLabel}</LinkButton>
       </div>
     </div>
   );

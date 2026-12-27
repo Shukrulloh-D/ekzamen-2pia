@@ -6,7 +6,10 @@
 }
 .guide summary::-webkit-details-marker, .summary::-webkit-details-marker { display: none; }
 .chevron { margin-left: auto; flex: none; color: var(--muted); transition: transform .2s; }
-details[open] > summary .chevron { }
+.item[open] > .summary .chevron, .guide[open] > summary .chevron { transform: rotate(180deg); }
+.passed { flex: none; margin-left: auto; color: var(--good); }
+.passed + .chevron { margin-left: 0; }
+.quiz { margin-top: 16px; }
 .guideBody, .body { padding: 0 14px 16px; }
 .part { display: grid; gap: 10px; }
 .partTitle { margin: 10px 2px 0; font: 700 16px var(--font-display); display: flex; align-items: center; gap: 8px; }
