@@ -1,9 +1,14 @@
 .form { display: grid; gap: 12px; }
-.section { display: grid; gap: 10px; }
+.section { display: grid; gap: 12px; }
 .title { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted); }
-.range { display: flex; align-items: center; gap: 10px; }
+.sub { display: grid; gap: 8px; }
+.hint { font-size: 13px; color: var(--muted); }
+.range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: grid; gap: 6px; min-width: 0; }
 .number {
-  width: 90px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
-  font: 16px var(--font-body);
+  width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font: 600 18px var(--font-body);
 }
-.hint { margin: 0; font-size: 13px; color: var(--muted); }
+.count { font-size: 13px; opacity: .65; font-variant-numeric: tabular-nums; }
+/* Кнопка всегда под рукой, даже если настройки не влезли в экран. */
+.start { position: sticky; bottom: 0; padding: 8px 0 calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); }

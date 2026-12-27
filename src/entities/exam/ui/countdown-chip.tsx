@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { routes } from '@/shared/config/routes';
 import { cn } from '@/shared/lib';
-import { examStartMs, urgencyOf } from '../lib/days';
-import { upcomingExams } from '../model/selectors';
+import { examStartMs, isFinished, urgencyOf } from '../lib/days';
+import { examsInOrder, upcomingExams } from '../model/selectors';
 import type { Exam } from '../model/types';
 import styles from './countdown-chip.module.css';
 
@@ -15,7 +15,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 /** «6д 04:12:33» — сколько осталось до начала экзамена. */
 function timeLeft(exam: Exam, now: number): { days: number; text: string } {
-  const left = Math.max(0, examStartMs(exam) - now);
+  const left = examStartMs(exam) - now;
+  if (left <= 0) return { days: 0, text: 'идёт сейчас' };
   const days = Math.floor(left / DAY);
   const clock = `${pad(Math.floor((left % DAY) / HOUR))}:${pad(Math.floor((left % HOUR) / 60000))}:${pad(Math.floor((left % 60000) / SECOND))}`;
   return { days, text: days > 0 ? `${days}д ${clock}` : clock };
@@ -50,7 +51,7 @@ export function CountdownChip() {
     };
   }, [open]);
 
-  const [next, ...rest] = upcomingExams();
+  const [next] = upcomingExams();
   if (!next) {
     return (
       <span className={cn(styles.chip, styles.calm)}>
@@ -75,18 +76,19 @@ export function CountdownChip() {
         <Icon size={16} aria-hidden className={styles.icon} />
         <span className={styles.name}>{next.name}</span>
         <b className={styles.when}>{left.text}</b>
-        {rest.length > 0 && <ChevronDown size={14} aria-hidden className={cn(styles.chevron, open && styles.flip)} />}
+        <ChevronDown size={14} aria-hidden className={cn(styles.chevron, open && styles.flip)} />
       </button>
 
       {open && (
         <div className={styles.menu}>
-          {[next, ...rest].map((exam) => {
+          {examsInOrder().map((exam) => {
+            const done = isFinished(exam);
             const t = timeLeft(exam, now);
             return (
-              <Link key={exam.id} to={routes.exam(exam.id)} className={styles.row} onClick={() => setOpen(false)}>
-                <span className={cn(styles.dot, styles[urgencyOf(t.days)])} />
+              <Link key={exam.id} to={routes.exam(exam.id)} className={cn(styles.row, done && styles.done)} onClick={() => setOpen(false)}>
+                <span className={cn(styles.dot, styles[done ? 'calm' : urgencyOf(t.days)])} />
                 <span className={styles.rowName}>{exam.name}</span>
-                <b className={styles.when}>{t.text}</b>
+                <b className={styles.when}>{done ? 'сдан' : t.text}</b>
               </Link>
             );
           })}

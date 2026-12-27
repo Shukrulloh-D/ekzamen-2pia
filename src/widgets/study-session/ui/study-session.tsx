@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { examStartMs, findExam } from '@/entities/exam';
 import { gradeQuestion, type Grade } from '@/entities/progress';
 import { questionLabel, type Question } from '@/entities/question';
-import type { CheckMode } from '@/features/study-queue';
+import type { CheckMode, OptionOrder } from '@/features/study-queue';
 import { cn } from '@/shared/lib';
 import { EmptyState, LinkButton, ProgressBar } from '@/shared/ui';
 import type { SessionAnswer } from '../model/types';
@@ -17,6 +17,8 @@ interface StudySessionProps {
   /** Собирает новую очередь (вызывается при старте и при «Ещё раунд»). */
   makeQueue: () => Question[];
   check: CheckMode;
+  /** Порядок вариантов ответа в тесте. */
+  optionOrder?: OptionOrder;
   /** Ограничение по времени в минутах для режима «как на экзамене» (0 — без лимита). */
   minutes?: number;
   /** Смешанная сессия по нескольким предметам — показываем, откуда вопрос. */
@@ -31,7 +33,7 @@ interface StudySessionProps {
  * «Учусь»: ответ сразу, ошибки возвращаются в конец один раз.
  * «Как на экзамене»: без подсказок, таймер, отметка «Не уверен», оценка в конце.
  */
-export function StudySession({ makeQueue, check, minutes = 0, showSubject, backTo, mistakesTo, allTo }: StudySessionProps) {
+export function StudySession({ makeQueue, check, optionOrder = 'random', minutes = 0, showSubject, backTo, mistakesTo, allTo }: StudySessionProps) {
   const [queue, setQueue] = useState(makeQueue);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<SessionAnswer[]>([]);
@@ -124,7 +126,7 @@ export function StudySession({ makeQueue, check, minutes = 0, showSubject, backT
       </div>
 
       {question.kind === 'test' ? (
-        <TestStep key={`${question.id}-${index}`} question={question} check={check} onDone={(chosen) => finishStep(chosen === question.answer ? 'good' : 'again', chosen)} />
+        <TestStep key={`${question.id}-${index}`} question={question} check={check} optionOrder={optionOrder} onDone={(chosen) => finishStep(chosen === question.answer ? 'good' : 'again', chosen)} />
       ) : (
         <CardStep key={`${question.id}-${index}`} question={question} onDone={(grade) => finishStep(grade)} />
       )}

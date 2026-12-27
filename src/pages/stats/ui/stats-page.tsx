@@ -1,5 +1,5 @@
 import { BarChart3 } from 'lucide-react';
-import { exams, ExamIcon, type ExamId } from '@/entities/exam';
+import { ExamIcon, examsInOrder, type ExamId } from '@/entities/exam';
 import { computeStats, useActivity, useProgress } from '@/entities/progress';
 import { getQuestions, partTitle, type Question } from '@/entities/question';
 import { routes } from '@/shared/config/routes';
@@ -37,7 +37,7 @@ export function StatsPage() {
         <DailyChart />
       </Card>
 
-      {exams.map((exam) => {
+      {examsInOrder().map((exam) => {
         const questions = getQuestions(exam.id);
         if (questions.length < 5) return null;
         const stats = computeStats(questions.map((q) => q.id), progress);

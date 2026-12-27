@@ -1,3 +1,4 @@
+export { Checkbox } from './checkbox/checkbox';
 export { Button, LinkButton } from './button/button';
 export { Card } from './card/card';
 export { EmptyState } from './empty-state/empty-state';

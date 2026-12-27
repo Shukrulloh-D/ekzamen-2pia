@@ -1,6 +1,6 @@
 import { ChevronRight, Repeat } from 'lucide-react';
 import { Link } from 'react-router';
-import { exams } from '@/entities/exam';
+import { upcomingExams } from '@/entities/exam';
 import { useProgress } from '@/entities/progress';
 import { getQuestions, questionLabel } from '@/entities/question';
 import { routes } from '@/shared/config/routes';
@@ -10,10 +10,10 @@ import styles from './weak-topics.module.css';
 
 const LIMIT = 5;
 
-/** Вопросы, на которых человек ошибается чаще всего. */
+/** Вопросы, на которых человек ошибается чаще всего. Сданные предметы больше не напоминают о себе. */
 export function WeakTopics() {
   const { records } = useProgress();
-  const weak = exams
+  const weak = upcomingExams()
     .flatMap((exam) => getQuestions(exam.id))
     .filter((q) => records[q.id]?.lastWrong)
     .sort((a, b) => records[b.id].wrong - records[a.id].wrong)
